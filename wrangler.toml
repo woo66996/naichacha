@@ -1,0 +1,26 @@
+# Cloudflare Pages / Workers 部署配置文件
+name = "baby-formula-recall-checker"
+compatibility_date = "2025-04-01"
+pages_build_output_dir = "dist"
+
+# ============================================================================
+# 1. Cloudflare KV 持久化存储绑定（可选但强烈推荐）
+# ----------------------------------------------------------------------------
+# 在 Cloudflare Dashboard -> Workers & Pages -> KV 中创建一个 Namespace：
+# 名称例如：RECALL_STORE_KV
+# 然后将下方注释取消，并填入生成的 id（或在 Pages 项目后台 Settings -> Functions -> KV namespace bindings 中直接绑定变量名 RECALL_STORE_KV）：
+#
+# [[kv_namespaces]]
+# binding = "RECALL_STORE_KV"
+# id = "在此填入你的_KV_NAMESPACE_ID"
+# ============================================================================
+
+# ============================================================================
+# 2. 环境变量说明
+# ----------------------------------------------------------------------------
+# - GEMINI_API_KEY: 用于「拍罐底识别批号」与「条形码照片识别」，请在 Cloudflare Pages 后台
+#   Settings -> Environment variables 中以 Secret (加密环境变量) 形式添加。
+# - ADMIN_API_TOKEN: （阶段 P2 家里日常维护使用）用于保护增量追加新召回公告的管理接口。
+# ============================================================================
+[vars]
+FRESHNESS_THRESHOLD_MS = "1800000"

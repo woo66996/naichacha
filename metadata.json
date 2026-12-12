@@ -1,0 +1,6 @@
+{
+  "name": "你 / BB 喝的奶粉安全吗？ — Baby Formula Recall Checker",
+  "description": "面向全球家长的官方奶粉召回公告核验工具。通过品牌、产品名称、销售国家、批次号与保质期检索核对 FDA、UK FSA 等官方原始召回公告。",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

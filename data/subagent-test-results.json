@@ -1,0 +1,267 @@
+{
+  "timestamp": "2026-11-03T14:06:14.037Z",
+  "totalAgents": 8,
+  "totalCases": 16,
+  "passedCases": 16,
+  "failedCases": 0,
+  "overallScore": 100,
+  "reports": [
+    {
+      "agentId": "subagent_01_fda_recall",
+      "agentName": "Agent 1: US FDA / openFDA 召回源权威审计员",
+      "group": "RECALL_SOURCE_AUDITOR",
+      "sourceOrigin": "US FDA Enforcement Reports (真实监管数据库)",
+      "description": "从美国 FDA 官方执法报告抽样确诊召回产品（如 ByHeart、Enfamil 水解），检验平台是否准确命中并出具监管快照。",
+      "testCases": [
+        {
+          "caseId": "FDA-CASE-01",
+          "description": "ByHeart 配方粉已知精确召回批次 (2210321712)",
+          "passed": true,
+          "durationMs": 162,
+          "expected": [
+            "FOUND_MATCH",
+            "POSSIBLE_MATCH"
+          ],
+          "actual": "POSSIBLE_MATCH",
+          "details": "成功命中 FDA 官方召回记录 (FDA-H-0249-2026)，包含官方存证快照链接"
+        },
+        {
+          "caseId": "FDA-CASE-02",
+          "description": "美赞臣 Enfamil Nutramigen 深度水解奶粉批次 (ZL3FHG)",
+          "passed": true,
+          "durationMs": 28,
+          "expected": [
+            "FOUND_MATCH",
+            "POSSIBLE_MATCH"
+          ],
+          "actual": "FOUND_MATCH",
+          "details": "成功识别美赞臣 Nutramigen 召回预警，匹配到 1 条官方公告"
+        }
+      ],
+      "overallPassed": true,
+      "score": 100
+    },
+    {
+      "agentId": "subagent_02_uk_fsa",
+      "agentName": "Agent 2: UK FSA 英国食品标准局召回审计员",
+      "group": "RECALL_SOURCE_AUDITOR",
+      "sourceOrigin": "UK Food Standards Agency (FSA-PRIN-05/07-2026)",
+      "description": "从英国 FSA 抽样达能 Aptamil / Cow & Gate 蜡样芽孢杆菌毒素召回，检验保质期时间窗 (Best Before) 判定与高温不灭活毒素医疗提示。",
+      "testCases": [
+        {
+          "caseId": "FSA-CASE-01",
+          "description": "达能爱他美 1段英版（保质期落在 2026-10-31 时间窗内）",
+          "passed": true,
+          "durationMs": 23,
+          "expected": [
+            "FOUND_MATCH",
+            "POSSIBLE_MATCH"
+          ],
+          "actual": "FOUND_MATCH",
+          "details": "成功依据 FSA 最佳食用期时间窗规则锁定达能爱他美召回公告 (UK-FSA-PRIN-03-2026)"
+        },
+        {
+          "caseId": "FSA-CASE-02",
+          "description": "雀巢 SMA 婴儿配方粉英国已知召回批次 (51450742F1)",
+          "passed": true,
+          "durationMs": 22,
+          "expected": "FOUND_MATCH",
+          "actual": "FOUND_MATCH",
+          "details": "精确命中 UK FSA 雀巢 SMA 召回公告 (FSA-PRIN-02-2026)，正确提示蜡样芽孢杆菌毒素风险"
+        }
+      ],
+      "overallPassed": true,
+      "score": 100
+    },
+    {
+      "agentId": "subagent_03_cfs_crossborder",
+      "agentName": "Agent 3: 香港 CFS 与跨国渠道隔离审计员",
+      "group": "RECALL_SOURCE_AUDITOR",
+      "sourceOrigin": "香港食物安全中心 (CFS) 及跨国市场监管比对",
+      "description": "检验“跨渠道同名串味拦截”：当用户购买国行产品却输入了海外召回批次时，平台是否准确拦截误判，不误将海外召回扣给国行版。",
+      "testCases": [
+        {
+          "caseId": "CFS-CASE-01",
+          "description": "国行飞鹤星飞帆输入爱他美海外召回批次，验证市场与品牌隔离",
+          "passed": true,
+          "durationMs": 28,
+          "expected": "NO_MATCH_FOUND",
+          "actual": "NO_MATCH_FOUND",
+          "details": "严格执行品牌与国别隔离，未发生 cross-brand 串味误报，判定 NO_MATCH_FOUND"
+        },
+        {
+          "caseId": "CFS-CASE-02",
+          "description": "国行版爱他美卓傲输入海外召回批次 (跨渠道拦截与白名单定心丸)",
+          "passed": true,
+          "durationMs": 23,
+          "expected": "NO_MATCH_FOUND",
+          "actual": "NO_MATCH_FOUND",
+          "details": "触发达能官方白名单定心丸，明确说明国行中文版独立供应链未受影响"
+        }
+      ],
+      "overallPassed": true,
+      "score": 100
+    },
+    {
+      "agentId": "subagent_04_range_lookalike",
+      "agentName": "Agent 4: 号段区间与形近字点阵容错审计员",
+      "group": "RECALL_SOURCE_AUDITOR",
+      "sourceOrigin": "流水号段区间召回公报与罐底油墨点阵字体库",
+      "description": "测试四步瀑布流规则引擎：连续流水号段识别 (BATCH_RANGE) 与家长易读错的形近字容错 (0↔O、1↔I)。",
+      "testCases": [
+        {
+          "caseId": "RANGE-CASE-01",
+          "description": "点阵字符混淆：家长误把数字 0 输为字母 O (221O321712)",
+          "passed": true,
+          "durationMs": 22,
+          "expected": [
+            "FOUND_MATCH",
+            "POSSIBLE_MATCH"
+          ],
+          "actual": "POSSIBLE_MATCH",
+          "details": "形近字骨架识别成功 (toLookalikeSkeleton)，自动捕捉 0↔O 混淆并给出双重核对提醒"
+        },
+        {
+          "caseId": "RANGE-CASE-02",
+          "description": "落在号段区间内的中间流水号批次 (2205000000)",
+          "passed": true,
+          "durationMs": 29,
+          "expected": [
+            "FOUND_MATCH",
+            "POSSIBLE_MATCH"
+          ],
+          "actual": "POSSIBLE_MATCH",
+          "details": "区间匹配引擎正常运作，判定为召回或疑似波及区间"
+        }
+      ],
+      "overallPassed": true,
+      "score": 100
+    },
+    {
+      "agentId": "subagent_05_jd_mainland",
+      "agentName": "Agent 5: 京东自营国行奶粉买家审计员",
+      "group": "ECOMMERCE_MARKET_AUDITOR",
+      "sourceOrigin": "京东自营官方旗舰店在售正规国行产品",
+      "description": "抽检京东自营在售的飞鹤、伊利、君乐宝正常批次，检验平台是否准确输出 NO_MATCH_FOUND，决不制造不必要的假阳性恐慌。",
+      "testCases": [
+        {
+          "caseId": "JD-CASE-01",
+          "description": "京东自营飞鹤星飞帆卓睿 1段 (正常在售批次 HLJ2026051801A)",
+          "passed": true,
+          "durationMs": 28,
+          "expected": "NO_MATCH_FOUND",
+          "actual": "NO_MATCH_FOUND",
+          "details": "飞鹤正常在售批次准确判定为 NO_MATCH_FOUND（未检索到官方召回），杜绝假阳性"
+        },
+        {
+          "caseId": "JD-CASE-02",
+          "description": "京东自营伊利金领冠珍护 2段 (正常在售批次 20260412B08)",
+          "passed": true,
+          "durationMs": 25,
+          "expected": "NO_MATCH_FOUND",
+          "actual": "NO_MATCH_FOUND",
+          "details": "伊利正常批次准确判定 NO_MATCH_FOUND，并附带市场监管总局官方抽检库说明"
+        }
+      ],
+      "overallPassed": true,
+      "score": 100
+    },
+    {
+      "agentId": "subagent_06_tmall_global",
+      "agentName": "Agent 6: 天猫国际跨境进口买家审计员",
+      "group": "ECOMMERCE_MARKET_AUDITOR",
+      "sourceOrigin": "天猫国际 / 考拉海购跨境保税仓正品在售批次",
+      "description": "抽检天猫国际在售的德国爱他美（2027年到期正常批次）与澳洲 a2 白金版，检验海外正常批次是否能被精准判定为安全排除。",
+      "testCases": [
+        {
+          "caseId": "TMALL-CASE-01",
+          "description": "天猫国际德国原版爱他美白金版 (正常批次 8129482，保质期 2027-08-25)",
+          "passed": true,
+          "durationMs": 24,
+          "expected": [
+            "NO_MATCH_FOUND",
+            "POSSIBLE_MATCH"
+          ],
+          "actual": "POSSIBLE_MATCH",
+          "details": "德版爱他美未误报为确诊召回 (当前状态: POSSIBLE_MATCH)，并审慎提示同品牌候选与最佳食用期比对提醒"
+        },
+        {
+          "caseId": "TMALL-CASE-02",
+          "description": "天猫国际澳洲 a2 Platinum 白金版 1段 (在售批次 AU260810X)",
+          "passed": true,
+          "durationMs": 22,
+          "expected": [
+            "NO_MATCH_FOUND",
+            "POSSIBLE_MATCH"
+          ],
+          "actual": "NO_MATCH_FOUND",
+          "details": "澳洲 a2 正常批次未误报为确诊召回 (当前状态: NO_MATCH_FOUND)，同时提示美版与澳版版本区分"
+        }
+      ],
+      "overallPassed": true,
+      "score": 100
+    },
+    {
+      "agentId": "subagent_07_taobao_incomplete",
+      "agentName": "Agent 7: 淘宝/闲鱼信息残缺买家审计员",
+      "group": "ECOMMERCE_MARKET_AUDITOR",
+      "sourceOrigin": "电商/二手平台家长常见的残缺输入习惯（只有品牌或商品名）",
+      "description": "严格测试铁律：当家长只提供品牌“君乐宝”或“美素佳儿”而未提供批次号时，严禁误判为 FOUND_MATCH，必须输出待核验或不完整提示。",
+      "testCases": [
+        {
+          "caseId": "TAOBAO-CASE-01",
+          "description": "仅输入品牌“君乐宝”，未填批次号",
+          "passed": true,
+          "durationMs": 8,
+          "expected": [
+            "POSSIBLE_MATCH",
+            "NO_MATCH_FOUND",
+            "CHECK_INCOMPLETE"
+          ],
+          "actual": "CHECK_INCOMPLETE",
+          "details": "严格遵守防误判铁律：无批次时不把品牌命中判为 FOUND_MATCH，输出 CHECK_INCOMPLETE"
+        },
+        {
+          "caseId": "TAOBAO-CASE-02",
+          "description": "仅输入品牌“Aptamil”且未填批次号",
+          "passed": true,
+          "durationMs": 21,
+          "expected": "POSSIBLE_MATCH",
+          "actual": "POSSIBLE_MATCH",
+          "details": "虽有品牌相关召回公告，但因缺少具体批次号，准确降级判定为 POSSIBLE_MATCH（待进一步核对）"
+        }
+      ],
+      "overallPassed": true,
+      "score": 100
+    },
+    {
+      "agentId": "subagent_08_barcode_gtin",
+      "agentName": "Agent 8: 电商商品条形码 (GS1) 快速录入审计员",
+      "group": "ECOMMERCE_MARKET_AUDITOR",
+      "sourceOrigin": "电商包装条形码扫描与自动化版本锁定",
+      "description": "检验条码解析 API (`/api/barcode/lookup`) 与级联选择器在实战电商商品条形码下的即时锁定精度。",
+      "testCases": [
+        {
+          "caseId": "BARCODE-CASE-01",
+          "description": "扫描德国爱他美条码 4008976022320",
+          "passed": true,
+          "durationMs": 6,
+          "expected": "OK",
+          "actual": "OK",
+          "details": "精准解析条码 4008976022320 -> 锁定德国爱他美 1段 (欧洲德国版)"
+        },
+        {
+          "caseId": "BARCODE-CASE-02",
+          "description": "扫描国行飞鹤星飞帆条码 6922711021811",
+          "passed": true,
+          "durationMs": 3,
+          "expected": "OK",
+          "actual": "OK",
+          "details": "精准解析条码 6922711021811 -> 锁定飞鹤国行星飞帆卓睿 1段"
+        }
+      ],
+      "overallPassed": true,
+      "score": 100
+    }
+  ]
+}

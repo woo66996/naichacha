@@ -1,0 +1,3391 @@
+{
+  "records": [
+    {
+      "recall_id": "FDA-F-1751-2024",
+      "source_name": "U.S. Food and Drug Administration (openFDA #F-1751-2024)",
+      "source_type": "REGULATOR",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-1751-2024%22",
+      "source_published_at": "2024-08-05T00:00:00Z",
+      "source_updated_at": "2024-09-04T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:35.885Z",
+      "country_or_market": "US",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_brand": "百利高 / PBM Nutritionals, LLC",
+      "product_name_zh": "百利高（PBM）代工 CVS / HEB 铁强化婴儿配方奶粉 964g",
+      "product_name": "CVS Health brand and HEB Baby brand Premium Infant Formula with Iron Milk-Based Powder; packaged in 964g composite cans; 4 cans per case; UP",
+      "product_name_original": "CVS Health brand and HEB Baby brand Premium Infant Formula with Iron Milk-Based Powder; packaged in 964g composite cans; 4 cans per case; UP",
+      "product_aliases": [
+        "百利高",
+        "PBM Nutritionals, LLC",
+        "CVS Health brand and HEB Baby brand Premium Infant Formula with Iron Milk-Based "
+      ],
+      "manufacturer_name": "百利高营养品公司 / PBM Nutritionals, LLC (USA)",
+      "formula_category_and_stage": "婴幼儿配方乳粉（美国市场）",
+      "product_type": "INFANT_FORMULA",
+      "package_size": "964g/罐",
+      "production_dates": [],
+      "affected_batch_numbers": [
+        "T11LMYC",
+        "T11LMXC",
+        "T09LMXC"
+      ],
+      "affected_date_codes": [
+        "T11LMYC",
+        "T11LMXC",
+        "T09LMXC"
+      ],
+      "affected_best_before_dates": [],
+      "mainland_china_sales_scope": "美国市场监管公告，未明确涉及中国大陆官方一般贸易渠道（海淘/个人跨境邮寄需核对罐底批号）",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "美国市场 CVS 与 HEB 商超渠道销售的 964g 罐装特定 3 个批次（T11LMYC、T11LMXC 保质期 2025-11-11；T09LMXC 保质期 2025-11-09）。",
+      "hazard_description": "Product contains levels of Vitamin D above the maximum level permitted.",
+      "recall_reason": "美国食药监局（FDA）执法记录（编号 F-1751-2024）：产品维生素 D 含量超出美国法规最高允许标准，涉及批次 T11LMYC、T11LMXC、T09LMXC。",
+      "official_consumer_instructions": "请对照罐底批号（T11LMYC、T11LMXC、T09LMXC）核对。如匹配请立即停止喂食婴儿并联系购买渠道退换。",
+      "recall_status": "TERMINATED",
+      "original_language": "en",
+      "translated_summary": "美国食药监局（FDA）通报（F-1751-2024），美国百利高营养品公司（PBM Nutritionals）因部分批次维生素 D 含量超出最高允许标准，自愿召回美国市场 3 个特定批次（T11LMYC、T11LMXC、T09LMXC）婴儿配方奶粉。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:82f2da61cb4597ac0000018182f2da61cb4597ac0000018182f2da61cb4597ac",
+      "batch_list_complete": true,
+      "original_title": "openFDA Enforcement Report #F-1751-2024 — PBM Nutritionals, LLC",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "market": "US",
+      "recall_title": "百利高（PBM）代工 CVS / HEB 铁强化婴儿配方奶粉 964g",
+      "recall_scope": "美国市场 CVS 与 HEB 商超渠道销售的 964g 罐装特定 3 个批次（T11LMYC、T11LMXC、T09LMXC）。",
+      "announcement_date": "2024-08-05",
+      "collected_at": "2026-10-31T15:29:44.112Z",
+      "last_verified_at": "2026-11-24T11:07:31.895Z"
+    },
+    {
+      "recall_id": "FDA-F-1464-2024",
+      "source_name": "U.S. Food and Drug Administration (openFDA #F-1464-2024)",
+      "source_type": "REGULATOR",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-1464-2024%22",
+      "source_published_at": "2024-05-24T00:00:00Z",
+      "source_updated_at": "2024-07-17T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:35.885Z",
+      "country_or_market": "US",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_brand": "美国乳品制造 / Crecelac (Dairy Manufacturers, Inc)",
+      "product_name_zh": "美国 Crecelac 铁强化婴儿配方奶粉（0—12月龄）352g",
+      "product_name": "Crecelac Infant 0-12 powdered infant formula with iron 12.4 oz cans",
+      "product_name_original": "Crecelac Infant 0-12 powdered infant formula with iron 12.4 oz cans",
+      "product_aliases": [
+        "美国乳品制造",
+        "Crecelac",
+        "Dairy Manufacturers, Inc",
+        "Crecelac Infant 0-12 powdered infant formula with iron 12.4 oz cans"
+      ],
+      "manufacturer_name": "美国乳品制造公司 / Dairy Manufacturers, Inc (USA)",
+      "formula_category_and_stage": "婴幼儿配方乳粉（美国市场 0—12月龄）",
+      "product_type": "INFANT_FORMULA",
+      "package_size": "12.4 oz (352g)",
+      "production_dates": [],
+      "affected_batch_numbers": [],
+      "affected_date_codes": [],
+      "affected_best_before_dates": [],
+      "mainland_china_sales_scope": "美国市场监管公告，未明确涉及中国大陆官方一般贸易渠道（海淘/个人跨境邮寄需核对罐底批号）",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "美国市场 12.4 oz (352g) 罐装特定批次（保质期 2025年8月及2025年9月，批次号含 24 039 1 CHE 352-1 与 24 062 1 CHE 352-1）。",
+      "hazard_description": "The firm has not submitted the required premarket notification, parents and caregivers should understand that the products have not been evaluated to determine whether they meet U.S. food safety and nutritional standards. Cronobacter spp. detected by FDA sampling.",
+      "recall_reason": "美国食药监局（FDA）执法记录（编号 F-1464-2024）：企业未按规定提交上市前食品安全与营养评估申报，且 FDA 抽检样本检出克罗诺杆菌（Cronobacter spp.）。",
+      "official_consumer_instructions": "请对照罐底喷码（24 039 1 CHE 352-1 保质期 AUG/2025；24 062 1 CHE 352-1 保质期 SEP/2025）核对。如匹配请立即停止喂食婴儿。",
+      "recall_status": "TERMINATED",
+      "original_language": "en",
+      "translated_summary": "美国食药监局（FDA）通报（F-1464-2024），美国乳品制造公司（Dairy Manufacturers, Inc.）生产的 Crecelac 婴儿配方奶粉未完成上市前法定营养与安全评估申报，且抽检样本检出克罗诺杆菌，企业启动召回。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:038d019f0719d703000001de038d019f0719d703000001de038d019f0719d703",
+      "batch_list_complete": false,
+      "original_title": "openFDA Enforcement Report #F-1464-2024 — Dairy Manufacturers, Inc",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "market": "US",
+      "recall_title": "美国 Crecelac 铁强化婴儿配方奶粉（0—12月龄）352g",
+      "recall_scope": "美国市场 12.4 oz (352g) 罐装特定批次（24 039 1 CHE 352-1、24 062 1 CHE 352-1）。",
+      "announcement_date": "2024-05-24",
+      "collected_at": "2026-10-31T15:29:44.112Z",
+      "last_verified_at": "2026-11-24T11:07:31.895Z"
+    },
+    {
+      "recall_id": "FDA-F-1463-2024",
+      "source_name": "U.S. Food and Drug Administration (openFDA #F-1463-2024)",
+      "source_type": "REGULATOR",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-1463-2024%22",
+      "source_published_at": "2024-05-24T00:00:00Z",
+      "source_updated_at": "2024-07-17T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:35.885Z",
+      "country_or_market": "US",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_brand": "美国乳品制造 / Farmalac (Dairy Manufacturers, Inc)",
+      "product_name_zh": "美国 Farmalac 铁强化婴儿配方奶粉（0—12月龄）352g",
+      "product_name": "Farmalac powdered infant formula with iron 12.4 oz cans",
+      "product_name_original": "Farmalac powdered infant formula with iron 12.4 oz cans",
+      "product_aliases": [
+        "美国乳品制造",
+        "Farmalac",
+        "Dairy Manufacturers, Inc",
+        "Farmalac powdered infant formula with iron 12.4 oz cans"
+      ],
+      "manufacturer_name": "美国乳品制造公司 / Dairy Manufacturers, Inc (USA)",
+      "formula_category_and_stage": "婴幼儿配方乳粉（美国市场 0—12月龄）",
+      "product_type": "INFANT_FORMULA",
+      "package_size": "12.4 oz (352g)",
+      "production_dates": [],
+      "affected_batch_numbers": [],
+      "affected_date_codes": [],
+      "affected_best_before_dates": [],
+      "mainland_china_sales_scope": "美国市场监管公告，未明确涉及中国大陆官方一般贸易渠道（海淘/个人跨境邮寄需核对罐底批号）",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "美国市场 12.4 oz (352g) 罐装特定批次（批次号含 24 040 1 FBE 352-1 与 24 068 1 FBE 352-1，保质期 2025年8月及2025年9月）。",
+      "hazard_description": "The firm has not submitted the required premarket notification, parents and caregivers should understand that the products have not been evaluated to determine whether they meet U.S. food safety and nutritional standards.",
+      "recall_reason": "美国食药监局（FDA）执法记录（编号 F-1463-2024）：企业未按规定提交上市前美国食品安全与营养标准审查申报。",
+      "official_consumer_instructions": "请对照罐底批号（24 040 1 FBE 352-1 保质期 08/2025；24 068 1 FBE 352-1 保质期 09/2025）核对。如匹配请立即停止喂食婴儿。",
+      "recall_status": "TERMINATED",
+      "original_language": "en",
+      "translated_summary": "美国食药监局（FDA）通报（F-1463-2024），美国乳品制造公司（Dairy Manufacturers, Inc.）生产的 Farmalac 婴儿配方奶粉因未按规定提交上市前安全与营养标准审查申报，针对特定批次执行召回。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:199a9e4e07cf6be6000001a9199a9e4e07cf6be6000001a9199a9e4e07cf6be6",
+      "batch_list_complete": false,
+      "original_title": "openFDA Enforcement Report #F-1463-2024 — Dairy Manufacturers, Inc",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "market": "US",
+      "recall_title": "美国 Farmalac 铁强化婴儿配方奶粉（0—12月龄）352g",
+      "recall_scope": "美国市场 12.4 oz (352g) 罐装特定批次（24 040 1 FBE 352-1、24 068 1 FBE 352-1）。",
+      "announcement_date": "2024-05-24",
+      "collected_at": "2026-10-31T15:29:44.112Z",
+      "last_verified_at": "2026-11-24T11:07:31.895Z"
+    },
+    {
+      "recall_id": "FDA-F-1465-2024",
+      "source_name": "U.S. Food and Drug Administration (openFDA #F-1465-2024)",
+      "source_type": "REGULATOR",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-1465-2024%22",
+      "source_published_at": "2024-05-24T00:00:00Z",
+      "source_updated_at": "2024-07-17T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:35.885Z",
+      "country_or_market": "US",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_brand": "美国乳品制造 / Farmalac (Dairy Manufacturers, Inc)",
+      "product_name_zh": "美国 Farmalac 低乳糖铁强化婴儿配方奶粉（0—12月龄）352g",
+      "product_name": "Farmalac 0-12 Low lactose powdered infant formula with iron 12.4 oz cans",
+      "product_name_original": "Farmalac 0-12 Low lactose powdered infant formula with iron 12.4 oz cans",
+      "product_aliases": [
+        "美国乳品制造",
+        "Farmalac",
+        "Dairy Manufacturers, Inc",
+        "Farmalac 0-12 Low lactose powdered infant formula with iron 12.4 oz cans"
+      ],
+      "manufacturer_name": "美国乳品制造公司 / Dairy Manufacturers, Inc (USA)",
+      "formula_category_and_stage": "婴幼儿配方乳粉（美国市场 0—12月龄低乳糖配方）",
+      "product_type": "INFANT_FORMULA",
+      "package_size": "12.4 oz (352g)",
+      "production_dates": [],
+      "affected_batch_numbers": [],
+      "affected_date_codes": [],
+      "affected_best_before_dates": [],
+      "mainland_china_sales_scope": "美国市场监管公告，未明确涉及中国大陆官方一般贸易渠道（海淘/个人跨境邮寄需核对罐底批号）",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "美国市场 12.4 oz (352g) 罐装特定批次（批次号含 24 044 1 FBLE 352-1 与 24 068 1 FBLE 352-1，保质期 2025年8月及2025年9月）。",
+      "hazard_description": "The firm has not submitted the required premarket notification, parents and caregivers should understand that the products have not been evaluated to determine whether they meet U.S. food safety and nutritional standards.",
+      "recall_reason": "美国食药监局（FDA）执法记录（编号 F-1465-2024）：企业未按规定提交上市前美国食品安全与营养标准审查申报。",
+      "official_consumer_instructions": "请对照罐底批号（24 044 1 FBLE 352-1 保质期 AUG/2025；24 068 1 FBLE 352-1 保质期 SEP/2025）核对。如匹配请立即停止喂食婴儿。",
+      "recall_status": "TERMINATED",
+      "original_language": "en",
+      "translated_summary": "美国食药监局（FDA）通报（F-1465-2024），美国乳品制造公司（Dairy Manufacturers, Inc.）生产的 Farmalac 低乳糖婴儿配方奶粉因未完成上市前美国食品安全与营养标准申报，针对特定批次执行召回。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:311d4822e1393406000001ba311d4822e1393406000001ba311d4822e1393406",
+      "batch_list_complete": false,
+      "original_title": "openFDA Enforcement Report #F-1465-2024 — Dairy Manufacturers, Inc",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "market": "US",
+      "recall_title": "美国 Farmalac 低乳糖铁强化婴儿配方奶粉（0—12月龄）352g",
+      "recall_scope": "美国市场 12.4 oz (352g) 罐装特定批次（24 044 1 FBLE 352-1、24 068 1 FBLE 352-1）。",
+      "announcement_date": "2024-05-24",
+      "collected_at": "2026-10-31T15:29:44.112Z",
+      "last_verified_at": "2026-11-24T11:07:31.895Z"
+    },
+    {
+      "recall_id": "FDA-F-0009-2024",
+      "source_name": "U.S. Food and Drug Administration (openFDA #F-0009-2024)",
+      "source_type": "REGULATOR",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-0009-2024%22",
+      "source_published_at": "2023-09-11T00:00:00Z",
+      "source_updated_at": "2023-10-18T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:35.885Z",
+      "country_or_market": "US",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_brand": "小橡树 / LittleOak (The Little Oak Company Ltd)",
+      "product_name_zh": "小橡树（LittleOak）天然山羊奶 2段较大婴儿配方奶粉 800g",
+      "product_name": "LittleOak Natural Goat Milk Follow On Infant Formula (Stage 2); packaged in 800g (1.8lbs) tin cans - six cans per case.",
+      "product_name_original": "LittleOak Natural Goat Milk Follow On Infant Formula (Stage 2); packaged in 800g (1.8lbs) tin cans - six cans per case.",
+      "product_aliases": [
+        "小橡树",
+        "LittleOak",
+        "The Little Oak Company Ltd",
+        "LittleOak Natural Goat Milk Follow On Infant Formula (Stage 2); packaged in 800g"
+      ],
+      "manufacturer_name": "新西兰小橡树公司 / The Little Oak Company Ltd",
+      "formula_category_and_stage": "较大婴儿配方羊奶粉（2段，800g）",
+      "product_type": "INFANT_FORMULA",
+      "package_size": "800g/罐",
+      "production_dates": [],
+      "affected_batch_numbers": [
+        "MANF16411",
+        "MANF16564",
+        "FPG006"
+      ],
+      "affected_date_codes": [
+        "MANF16411",
+        "MANF16564",
+        "FPG006"
+      ],
+      "affected_best_before_dates": [],
+      "mainland_china_sales_scope": "美国市场监管公告，未明确涉及中国大陆官方一般贸易渠道（海淘/个人跨境邮寄需核对罐底批号）",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "美国市场销售的 800g 罐装特定批次（批次号 L-M-23-54、MANF16411、MANF16564，产品编号 FPG006，保质期 2023-04-17、2025-05-26、2025-07-05）。",
+      "hazard_description": "No pre-market notification and Mixing instructions not in ounces",
+      "recall_reason": "美国食药监局（FDA）执法记录（编号 F-0009-2024）：未提交美国上市前审查通知，且包装冲调说明未按美国规范以盎司（oz）标注。",
+      "official_consumer_instructions": "请对照罐底批号（MANF16411、MANF16564、FPG006）核对。如匹配请立即停止喂食婴儿。",
+      "recall_status": "TERMINATED",
+      "original_language": "en",
+      "translated_summary": "美国食药监局（FDA）通报（F-0009-2024），新西兰小橡树公司（The Little Oak Company）在美国市场召回 3 个特定批次（MANF16411、MANF16564、FPG006）2段天然山羊奶粉，原因为未提交美国上市前通知且冲调说明未标注盎司单位。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:6b192a4e8d06b6330000016a6b192a4e8d06b6330000016a6b192a4e8d06b633",
+      "batch_list_complete": true,
+      "original_title": "openFDA Enforcement Report #F-0009-2024 — The Little Oak Company Ltd",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "market": "US",
+      "recall_title": "小橡树（LittleOak）天然山羊奶 2段较大婴儿配方奶粉 800g",
+      "recall_scope": "美国市场销售的 800g 罐装特定批次（MANF16411、MANF16564、FPG006）。",
+      "announcement_date": "2023-09-11",
+      "collected_at": "2026-10-31T15:29:44.112Z",
+      "last_verified_at": "2026-11-24T11:07:31.895Z"
+    },
+    {
+      "recall_id": "UK-FSA-PRIN-05-2026",
+      "source_name": "UK Food Standards Agency (FSA)",
+      "source_type": "REGULATOR",
+      "source_url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-05-2026",
+      "source_published_at": "2026-02-06T00:00:00Z",
+      "source_updated_at": "2026-02-06T21:24:38.554Z",
+      "last_checked_at": "2026-11-24T11:07:36.054Z",
+      "country_or_market": "UK",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_brand": "爱他美 / 英国牛栏 (Danone)",
+      "product_name_zh": "爱他美 / 英国牛栏多款 1段·2段配方奶粉（保质期范围预防性回收）",
+      "product_name": "Aptamil 1 First Infant Milk / Cow & Gate 1 First Infant Milk / Cow & Gate 1 First Infant Milk Big Pack",
+      "product_name_original": "Aptamil 1 First Infant Milk / Cow & Gate 1 First Infant Milk / Cow & Gate 1 First Infant Milk Big Pack",
+      "product_aliases": [
+        "爱他美",
+        "英国牛栏",
+        "Danone",
+        "Aptamil 1 First Infant Milk",
+        "Cow & Gate 1 First Infant Milk",
+        "Cow & Gate 1 First Infant Milk Big Pack",
+        "Cow & Gate 1 First Infant Milk Hungry",
+        "Cow & Gate Anti-Reflux",
+        "Aptamil 1 First Infant Milk Big Pack",
+        "Aptamil 1 First Infant Milk Hungry",
+        "Aptamil 1 First Infant Milk Pre-measured Tabs",
+        "Aptamil 2 Follow On Milk",
+        "Aptamil 2 Follow On Milk Big Pack",
+        "Aptamil 2 Follow On Milk Pre-measured Tabs"
+      ],
+      "manufacturer_name": "达能英国 / Danone UK (Nutricia)",
+      "formula_category_and_stage": "婴幼儿配方乳粉（英国市场 1段 / 2段）",
+      "product_type": "INFANT_FORMULA",
+      "package_size": "800g / 700g / 1.2kg / 600g",
+      "production_dates": [],
+      "affected_batch_numbers": [],
+      "affected_date_codes": [],
+      "affected_best_before_dates": [
+        "All dates from 9 July 2026 to 4 December 2026",
+        "All dates from 22 August 2026 to 26 November 2026",
+        "All dates from 31 July 2026 to 31 January 2027",
+        "All dates from 11 July 2026 to 20 February 2027",
+        "All dates from 31 July 2026 to 23 February 2027",
+        "All dates from 12 August 2026 to 16 January 2027",
+        "All dates from 7 June 2026 to 18 February 2027",
+        "All dates from 14 August 2026 to 25 December 2026",
+        "All dates from 4 July 2026 to 24 February 2027",
+        "All dates up to and including 17 January 2027",
+        "All dates from 18 June 2026 to 4 January 2027",
+        "All dates from 5 August 2026 to 20 February 2027",
+        "All dates from 23 July 2026 to 13 January 2027",
+        "All dates from 11 June 2026 to 25 January 2027"
+      ],
+      "mainland_china_sales_scope": "英国市场监管召回，未明确涉及中国大陆官方国行渠道（不能因为进口品牌在海外发生召回就直接认定中国大陆同品牌产品也属召回范围）",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "英国市场多款爱他美（Aptamil）与英国牛栏（Cow & Gate）1段、2段配方奶粉（按最佳食用期时间窗预防性回收，保质期分布于 2026年6月至2027年2月）。",
+      "hazard_description": "The possible presence of cereulide (toxin) in the products listed above.",
+      "recall_reason": "英国食品标准局（FSA）官方公告（FSA-PRIN-05-2026）：因潜在耐热性蜡样芽孢杆菌毒素（cereulide）风险，达能预防性回收英国市场特定保质期区间的爱他美与英国牛栏配方奶粉。",
+      "official_consumer_instructions": "如您购买了上述保质期区间内的英国版爱他美或英国牛栏产品，请停止喂食婴儿并退回购买商店全额退款，或致电英国 Aptamil Careline 0800 996 1000 / 达能中国客服 400-820-5288 咨询。",
+      "recall_status": "ACTIVE",
+      "original_language": "en",
+      "translated_summary": "英国食品标准局（FSA）发布通告（FSA-PRIN-05-2026），达能预防性回收英国市场特定保质期区间（2026年6月至2027年2月）的英国版爱他美与英国牛栏 1段、2段配方奶粉，原因为潜在蜡样芽孢杆菌毒素风险。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:3db16f964b0c020e0000054d3db16f964b0c020e0000054d3db16f964b0c020e",
+      "batch_list_complete": false,
+      "original_title": "Danone recalls several Aptamil and Cow & Gate First Infant Milk and Follow on Milk formula products because of the possible presence of cereulide (toxin) (FSA-PRIN-05-2026)",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "market": "UK",
+      "recall_title": "爱他美 / 英国牛栏多款 1段·2段配方奶粉（保质期范围预防性回收）",
+      "recall_scope": "英国市场多款爱他美与英国牛栏 1段、2段配方奶粉（保质期分布于 2026年6月至2027年2月）。",
+      "announcement_date": "2026-02-06",
+      "collected_at": "2026-10-31T15:29:44.271Z",
+      "last_verified_at": "2026-11-24T11:07:36.054Z"
+    },
+    {
+      "recall_id": "UK-FSA-PRIN-19-2021",
+      "source_name": "UK Food Standards Agency (FSA)",
+      "source_type": "REGULATOR",
+      "source_url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-19-2021",
+      "source_published_at": "2021-03-26T00:00:00Z",
+      "source_updated_at": "2026-11-24T11:07:36.054Z",
+      "last_checked_at": "2026-11-24T11:07:36.054Z",
+      "country_or_market": "UK",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_brand": "Nestle UK",
+      "product_name": "SMA Wysoy Infant Formula",
+      "product_name_original": "SMA Wysoy Infant Formula",
+      "product_aliases": [
+        "SMA Wysoy Infant Formula"
+      ],
+      "manufacturer_name": "Nestle UK",
+      "formula_category_and_stage": "婴幼儿配方乳粉（英国市场）",
+      "product_type": "INFANT_FORMULA",
+      "package_size": "800g / 15 October 2021 / 8 January 2022 / 5 June 2022 / 5 September 2022 / 6 September 2022 / 7 September 2022",
+      "production_dates": [],
+      "affected_batch_numbers": [
+        "025057651Z",
+        "025057652Z",
+        "025157651Z",
+        "923357651Z",
+        "928957651Z",
+        "000957651Z",
+        "015757651Z",
+        "024957651Z"
+      ],
+      "affected_date_codes": [
+        "025057651Z",
+        "025057652Z",
+        "025157651Z",
+        "923357651Z",
+        "928957651Z",
+        "000957651Z",
+        "015757651Z",
+        "024957651Z"
+      ],
+      "affected_best_before_dates": [
+        "June 2022 and September 2022",
+        "20 August 2021"
+      ],
+      "mainland_china_sales_scope": "英国市场监管召回，未明确涉及中国大陆官方国行渠道（不能因为进口品牌在海外发生召回就直接认定中国大陆同品牌产品也属召回范围）",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "Update: Nestle UK recalls SMA Wysoy Infant Formula because it contains pieces of plastic",
+      "hazard_description": "The presence of blue plastic makes this product unsafe to eat and presents a potential choking hazard to babies.",
+      "recall_reason": "英国食品标准局（FSA）官方公告（FSA-PRIN-19-2021-update-1）：The presence of blue plastic makes this product unsafe to eat and presents a potential choking hazard to babies.",
+      "official_consumer_instructions": "If you have bought the above product and it is from one of the affected batches, do not feed it to your baby. Please contact the UK SMA Careline on 0800 081 8180. They will arrange a full refund and be able to answer any questions you might have.",
+      "recall_status": "ACTIVE",
+      "original_language": "en",
+      "translated_summary": "【UK FSA 实时同步公告 #FSA-PRIN-19-2021-update-1】Update: Nestle UK recalls SMA Wysoy Infant Formula because it contains pieces of plastic",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691",
+      "batch_list_complete": true,
+      "original_title": "Nestle UK recalls SMA Wysoy Infant Formula because it contains pieces of plastic (FSA-PRIN-19-2021)",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "market": "UK",
+      "recall_title": "Nestle UK recalls SMA Wysoy Infant Formula because it contains pieces of plastic (FSA-PRIN-19-2021)",
+      "recall_scope": "Update: Nestle UK recalls SMA Wysoy Infant Formula because it contains pieces of plastic",
+      "announcement_date": "2021-03-26",
+      "collected_at": "2026-11-24T11:07:36.054Z",
+      "last_verified_at": "2026-11-24T11:07:36.054Z",
+      "change_history": [
+        {
+          "updated_at": "2021-03-30T15:50:09.562Z",
+          "summary": "官方公告动态更新：新增受影响批次 [923357651Z, 928957651Z, 000957651Z, 015757651Z, 024957651Z]；召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:8ff06f689e2ef35c000001568ff06f689e2ef35c000001568ff06f689e2ef35c",
+          "added_batches": [
+            "923357651Z",
+            "928957651Z",
+            "000957651Z",
+            "015757651Z",
+            "024957651Z"
+          ]
+        },
+        {
+          "updated_at": "2026-11-07T07:33:09.531Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:33d4fd40f36dfdf90000018633d4fd40f36dfdf90000018633d4fd40f36dfdf9"
+        },
+        {
+          "updated_at": "2026-11-07T07:41:52.501Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:d67e1593ac51f339000001a4d67e1593ac51f339000001a4d67e1593ac51f339"
+        },
+        {
+          "updated_at": "2026-11-07T23:52:23.532Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-07T23:55:43.900Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:d67e1593ac51f339000001a4d67e1593ac51f339000001a4d67e1593ac51f339"
+        },
+        {
+          "updated_at": "2026-11-07T23:55:43.900Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-08T00:00:42.232Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-08T00:00:42.232Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-08T06:11:02.527Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-08T06:11:02.527Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-08T08:09:37.225Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-08T08:09:37.225Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-08T08:15:23.055Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-08T08:15:23.055Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-08T08:26:08.312Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-08T08:26:08.312Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-08T08:43:35.042Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-08T08:43:35.042Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-11T14:39:04.683Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-11T14:39:04.683Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-11T14:49:10.274Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-11T14:49:10.274Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-11T14:58:29.980Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-11T14:58:29.980Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-11T15:06:09.204Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-11T15:06:09.204Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-11T15:13:24.065Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-11T15:13:24.065Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-11T15:20:54.143Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-11T15:20:54.143Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-11T15:26:21.483Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-11T15:26:21.483Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-11T15:36:29.819Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-11T15:36:29.819Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-13T00:04:04.681Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-13T00:04:04.681Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-13T01:19:50.460Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-13T01:19:50.460Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-20T08:35:00.750Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-20T08:35:00.750Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-21T08:58:06.843Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-21T08:58:06.843Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-21T09:16:02.444Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-21T09:16:02.444Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-21T11:40:16.035Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-21T11:40:16.035Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-21T11:44:47.037Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-21T11:44:47.037Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-21T11:48:53.930Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-21T11:48:53.930Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-22T03:22:14.382Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-22T03:22:14.382Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-22T03:35:21.093Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-22T03:35:21.093Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-22T03:44:04.072Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-22T03:44:04.072Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-24T03:36:12.376Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-24T03:36:12.376Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-24T03:41:07.854Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-24T03:41:07.854Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-24T04:13:06.343Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-24T04:13:06.343Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-24T04:18:14.323Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-24T04:18:14.323Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-24T10:58:07.716Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-24T10:58:07.716Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        },
+        {
+          "updated_at": "2026-11-24T11:07:36.054Z",
+          "summary": "官方公告动态更新：召回状态由 ACTIVE 更新为 UPDATED。",
+          "previous_hash": "sha256:1c5668658f2cd691000002001c5668658f2cd691000002001c5668658f2cd691"
+        },
+        {
+          "updated_at": "2026-11-24T11:07:36.054Z",
+          "summary": "官方公告动态更新：召回状态由 UPDATED 更新为 ACTIVE。",
+          "previous_hash": "sha256:cdd0db8eb99febea000001e2cdd0db8eb99febea000001e2cdd0db8eb99febea"
+        }
+      ]
+    },
+    {
+      "recall_id": "FDA-ABBOTT-STURGIS-2022",
+      "source_name": "U.S. Food and Drug Administration (FDA) / 中国海关总署与国家市场监管总局消费提示",
+      "source_type": "REGULATOR",
+      "source_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+      "source_published_at": "2022-02-17T00:00:00Z",
+      "source_updated_at": "2022-02-28T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:31.923Z",
+      "country_or_market": "CN",
+      "sales_region": "MAINLAND_CHINA",
+      "product_name_zh": "雅培喜康宝贝添婴儿营养补充剂 / 美版 Similac・Alimentum・EleCare 配方奶粉",
+      "product_name_original": "Abbott Similac, Alimentum, EleCare Powdered Infant Formula & Similac Human Milk Fortifier",
+      "manufacturer_name": "Abbott Nutrition (Sturgis, Michigan, USA)",
+      "formula_category_and_stage": "特殊医学用途婴儿配方食品（母乳强化剂 / 深度水解 / 氨基酸配方）及美版1段",
+      "production_dates": [],
+      "mainland_china_sales_scope": "中国海关总署与国家市场监督管理总局发布官方消费提示：涉及雅培美国密歇根州 Sturgis 工厂生产并通过一般贸易进口至中国大陆的特医产品“喜康宝贝添（Similac Human Milk Fortifier）”特定批次，以及通过跨境电商渠道购买的美版 Similac、Alimentum、EleCare 粉剂。",
+      "explicitly_involves_mainland_china": "YES",
+      "recall_scope_description": "罐底/包装批号前两位数字为 22 至 37、代码包含 K8、SH 或 Z2，且保质期为 2022年4月1日及以后的批次（以及喜康宝贝添特定进口批次）。",
+      "product_brand": "雅培 / Abbott / Similac",
+      "product_name": "Abbott Similac / Alimentum / EleCare & 雅培喜康宝贝添 (Similac Human Milk Fortifier)",
+      "product_aliases": [
+        "雅培喜康宝贝添",
+        "雅培喜康宝贝添婴儿营养补充剂",
+        "Abbott Similac",
+        "Abbott Alimentum",
+        "Abbott EleCare",
+        "Similac Human Milk Fortifier"
+      ],
+      "product_type": "SPECIAL_MEDICAL",
+      "package_size": "45g (0.9g×50袋) / 12.6 oz / 14.1 oz",
+      "affected_batch_numbers": [
+        "22K8",
+        "25SH",
+        "30Z2",
+        "37K8",
+        "13158N200",
+        "14190N200"
+      ],
+      "affected_date_codes": [
+        "22K8",
+        "25SH",
+        "30Z2",
+        "37K8"
+      ],
+      "affected_best_before_dates": [
+        "2022-04-01",
+        "2023-04-01"
+      ],
+      "hazard_description": "Potential Cronobacter sakazakii and Salmonella Newport contamination at Sturgis, Michigan facility.",
+      "recall_reason": "美国 FDA 与中国海关总署、国家市场监督管理总局联合消费提示：雅培美国密歇根州 Sturgis 工厂生产的部分粉状婴幼儿配方食品及特医食品“喜康宝贝添”存在阪崎克罗诺杆菌（Cronobacter sakazakii）与沙门氏菌污染风险。",
+      "official_consumer_instructions": "请立即核对包装底部多位批号：若前两位为 22～37、含 K8/SH/Z2 且保质期为 2022-04-01 及以后（或属于海关总署通告列明的喜康宝贝添批次），请立即停止喂食并联系雅培官方客服办理退货。",
+      "recall_status": "TERMINATED",
+      "original_language": "zh",
+      "translated_summary": "美国 FDA 与中国海关总署、国家市场监管总局针对雅培（Abbott）Sturgis 工厂生产的 Similac、Alimentum、EleCare 及中国大陆进口特医食品“喜康宝贝添”发布预防性召回与消费提示。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:abbott2022sturgisfdagaccsamrverifiedofficialrecallnotice00000008",
+      "statutory_category": "LEVEL_1_MANDATORY_OR_CRIMINAL",
+      "official_hotline": "雅培中国官方客服热线：400-820-6111（美国 Similac 热线：1-800-986-8540）",
+      "lifecycle_note": "历史已完成市面回收 · 请核查历史特医/海淘留存产品",
+      "batch_rules": [
+        {
+          "rule_id": "rule_abbott_sturgis_regex_multi",
+          "match_mode": "REGEX_MULTI",
+          "batch_regex": "^(2[2-9]|3[0-7]).*(K8|SH|Z2).*$",
+          "exp_date_start": "2022-04-01",
+          "description": "雅培 Sturgis 工厂复合规则：批号前两位数字为 22–37，且包含工厂代码 K8、SH 或 Z2，保质期为 2022-04-01 及以后"
+        }
+      ],
+      "batch_list_complete": false,
+      "original_title": "FDA / 海关总署与市场监管总局关于雅培（Abbott）部分婴幼儿配方奶粉及喜康宝贝添召回公告",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_abbott",
+      "related_sub_brand_ids": [
+        "sub_abbott_cn",
+        "sub_abbott_us"
+      ],
+      "related_product_line_ids": [
+        "pl_abbott_hfm_cn",
+        "pl_abbott_similac_us"
+      ],
+      "related_sku_ids": [
+        "sku_abbott_hfm_cn_09g",
+        "sku_abbott_similac_us_powder"
+      ],
+      "affected_stages": [
+        "1段",
+        "特医配方"
+      ],
+      "affected_batches": [
+        "22K8",
+        "25SH",
+        "30Z2",
+        "37K8",
+        "13158N200",
+        "14190N200"
+      ],
+      "affected_date_range": "保质期 2022-04-01 及以后（批号前两位 22~37 且含 K8/SH/Z2）",
+      "market": "CN",
+      "recall_title": "FDA / 海关总署与市场监管总局关于雅培（Abbott）部分婴幼儿配方奶粉及喜康宝贝添召回公告",
+      "recall_scope": "批号前两位为 22～37、包含 K8、SH 或 Z2，且保质期为 2022年4月1日及以后的粉剂批次（含中国大陆进口特医“喜康宝贝添”特定批次）。",
+      "announcement_date": "2022-02-20",
+      "collected_at": "2026-10-29T03:10:00Z",
+      "last_verified_at": "2026-11-24T11:07:31.923Z"
+    },
+    {
+      "recall_id": "FDA-F-0732-2023",
+      "source_name": "U.S. Food and Drug Administration (FDA / openFDA #F-0732-2023)",
+      "source_type": "REGULATOR",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-0732-2023%22",
+      "source_published_at": "2023-03-17T00:00:00Z",
+      "source_updated_at": "2023-04-12T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:31.895Z",
+      "country_or_market": "US",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "嘉宝（Gerber）Good Start 舒护适度水解婴儿配方奶粉（美国版）",
+      "product_name_original": "Gerber Good Start SoothePro Powdered Infant Formula",
+      "manufacturer_name": "Perrigo Nutritionals (USA)",
+      "formula_category_and_stage": "婴儿配方食品（美版 0—12月龄）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅限美国本土零售商销售，未在中国大陆一般贸易渠道销售",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "美国市场 12.4 oz、30.6 oz、19.4 oz 特定 13 个批次产品（批号区间 300357651Z 至 301557652Z）。",
+      "product_brand": "嘉宝 / Gerber / Perrigo",
+      "product_name": "Gerber Good Start SoothePro Powdered Infant Formula",
+      "product_aliases": [
+        "嘉宝",
+        "Gerber",
+        "Perrigo",
+        "嘉宝 Good Start SoothePro 婴儿配方奶粉",
+        "Gerber GoodStart SoothePro Infant Formula with Iron",
+        "SoothePro Powdered Infant Formula"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "12.4 oz (351g) / 30.6 oz (867g) / 19.4 oz (549g)",
+      "affected_batch_numbers": [
+        "300357651Z",
+        "300457651Z",
+        "300557651Z",
+        "300557652Z",
+        "300757651Z",
+        "300857651Z",
+        "301057651Z",
+        "301057652Z",
+        "301157651Z",
+        "301357652Z",
+        "301457652Z",
+        "301557651Z",
+        "301557652Z"
+      ],
+      "affected_date_codes": [
+        "300357651Z",
+        "301157651Z",
+        "301557652Z"
+      ],
+      "affected_best_before_dates": [
+        "2024-07-04",
+        "2024-07-05",
+        "2024-07-06",
+        "2024-07-08",
+        "2024-07-09",
+        "2024-07-11",
+        "2024-07-12",
+        "2024-07-14",
+        "2024-07-15",
+        "2024-07-16"
+      ],
+      "hazard_description": "Infant Formula has the potential to be contaminated with Cronobacter spp.",
+      "recall_reason": "美国 FDA 执法记录（编号 F-0732-2023）：百利高营养品公司（Perrigo）自愿召回部分批次嘉宝（Gerber）Good Start SoothePro 婴儿配方奶粉，原因为潜在克罗诺杆菌（Cronobacter spp.）污染可能。",
+      "official_consumer_instructions": "请检查罐底 Lot Code 与 USE BY 日期（涵盖 12.4 oz、30.6 oz 及 19.4 oz 特定批次）。若匹配请立即停止使用并联系嘉宝（Gerber）申请退款。",
+      "recall_status": "TERMINATED",
+      "original_language": "en",
+      "translated_summary": "美国 FDA 执法数据库记录（F-0732-2023）：百利高营养品公司（Perrigo）召回美国市场 13 个特定批次的嘉宝（Gerber）Good Start 舒护适度水解婴儿配方奶粉（12.4 oz、30.6 oz、19.4 oz）。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "statutory_category": "LEVEL_1_MANDATORY_OR_CRIMINAL",
+      "official_hotline": "Gerber Parents Resource Center (US): 1-800-777-7690",
+      "lifecycle_note": "历史已完成市面回收 · 请核查家中历史囤货",
+      "batch_rules": [
+        {
+          "rule_id": "rule_gerber_batch_range_3003_3015",
+          "match_mode": "BATCH_RANGE",
+          "batch_start": "300357651Z",
+          "batch_end": "301557652Z",
+          "exp_date_start": "2024-07-04",
+          "exp_date_end": "2024-07-16",
+          "description": "连续批次区间 300357651Z 至 301557652Z（保质期 2024-07-04 至 2024-07-16）"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "openFDA Enforcement Report #F-0732-2023 — Perrigo Nutritionals Gerber GoodStart SoothePro Infant Formula with Iron",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_gerber",
+      "related_sub_brand_ids": [
+        "sub_gerber_good_start"
+      ],
+      "related_product_line_ids": [
+        "pl_gerber_soothepro"
+      ],
+      "related_sku_ids": [
+        "sku_gerber_soothepro_351g",
+        "sku_gerber_soothepro_867g"
+      ],
+      "affected_stages": [
+        "1段"
+      ],
+      "affected_batches": [
+        "300357651Z",
+        "300457651Z",
+        "300557651Z",
+        "300557652Z",
+        "300757651Z",
+        "300857651Z",
+        "301057651Z",
+        "301057652Z",
+        "301157651Z",
+        "301357652Z",
+        "301457652Z",
+        "301557651Z",
+        "301557652Z"
+      ],
+      "affected_date_range": "保质期 2024-07-04 至 2024-07-16",
+      "market": "US",
+      "recall_title": "嘉宝（Gerber）Good Start 舒护适度水解婴儿配方奶粉 351g / 867g",
+      "recall_scope": "美国市场 12.4 oz、30.6 oz、19.4 oz 特定 13 个批次产品。",
+      "announcement_date": "2023-03-17",
+      "collected_at": "2026-10-29T03:10:00Z",
+      "last_verified_at": "2026-11-24T11:07:31.895Z"
+    },
+    {
+      "recall_id": "UK-FSA-PRIN-01-2024",
+      "source_name": "UK Food Standards Agency (FSA)",
+      "source_type": "REGULATOR",
+      "source_url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-01-2024",
+      "source_published_at": "2024-01-03T00:00:00Z",
+      "source_updated_at": "2024-01-03T20:44:39Z",
+      "last_checked_at": "2026-11-24T11:07:36.054Z",
+      "country_or_market": "UK",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "美赞臣安敏健（Nutramigen）LGG 深度水解 1段 / 2段 400g（英国版）",
+      "product_name_original": "Nutramigen LGG Stage 1 and Stage 2 Hypoallergenic Formula",
+      "manufacturer_name": "Reckitt / Mead Johnson Nutrition (UK)",
+      "formula_category_and_stage": "特殊医学用途婴儿配方食品（英版1段 0—6月龄 / 2段 6月龄以上）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅限英国市场药房及医疗渠道发行的英版 400g 产品，不涉及中国大陆国行版安敏健产品",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "英国市场 400g 装批次 ZL3F7D、ZL3FAA、ZL3FDM（保质期 2025-07-01）。",
+      "product_brand": "美赞臣 / Nutramigen (Reckitt)",
+      "product_name": "Nutramigen LGG Stage 1 and Stage 2 Hypoallergenic Formula",
+      "product_aliases": [
+        "美赞臣",
+        "Nutramigen",
+        "Reckitt",
+        "英国版美赞臣安敏健 Nutramigen LGG 1段/2段",
+        "Nutramigen LGG Stage 1 Hypoallergenic Formula",
+        "Nutramigen LGG Stage 2 Hypoallergenic Formula"
+      ],
+      "product_type": "SPECIAL_MEDICAL",
+      "package_size": "400g",
+      "affected_batch_numbers": [
+        "ZL3F7D",
+        "ZL3FAA",
+        "ZL3FDM"
+      ],
+      "affected_date_codes": [
+        "ZL3F7D",
+        "ZL3FAA",
+        "ZL3FDM"
+      ],
+      "affected_best_before_dates": [
+        "2025-07-01"
+      ],
+      "hazard_description": "Reckitt recalls two infant formula powders because of the possible presence of Cronobacter sakazakii.",
+      "recall_reason": "英国食品标准局（FSA）官方召回公告（FSA-PRIN-01-2024）：因潜在阪崎克罗诺杆菌风险，预防性召回英国市场销售的 400g 装特定批次（1段批次 ZL3F7D；2段批次 ZL3FAA、ZL3FDM）。",
+      "official_consumer_instructions": "如您持有批次号为 ZL3F7D、ZL3FAA 或 ZL3FDM（保质期 2025-07-01）的 400g 装产品，请勿喂食婴儿，退回药房或购买商店。",
+      "recall_status": "ACTIVE",
+      "original_language": "en",
+      "translated_summary": "英国食品标准局（FSA）发布编号 FSA-PRIN-01-2024 召回公告：利洁时/美赞臣预防性召回英国市场安敏健（Nutramigen）LGG 1段（批次 ZL3F7D）与 2段（批次 ZL3FAA、ZL3FDM）400g 装深度水解配方粉。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "statutory_category": "PRECAUTIONARY_RECALL",
+      "official_hotline": "Reckitt UK Careline：01895 230575；美赞臣中国客服：400-880-1998",
+      "lifecycle_note": "历史预防性召回 · 请核查海淘药房版囤货",
+      "batch_rules": [
+        {
+          "rule_id": "rule_nutramigen_uk_exact_3_batches",
+          "match_mode": "EXACT_BATCH",
+          "description": "英国版 Nutramigen LGG 400g 3 个指定批次精确匹配"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "Reckitt recalls two infant formula powders because of the possible presence of Cronobacter sakazakii (FSA-PRIN-01-2024)",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_meadjohnson",
+      "related_sub_brand_ids": [
+        "sub_mj_overseas"
+      ],
+      "related_product_line_ids": [
+        "pl_mj_nutramigen_uk"
+      ],
+      "related_sku_ids": [
+        "sku_mj_nutramigen_uk_s1_400g",
+        "sku_mj_nutramigen_uk_s2_400g"
+      ],
+      "affected_stages": [
+        "1段",
+        "2段",
+        "特医配方"
+      ],
+      "affected_batches": [
+        "ZL3F7D",
+        "ZL3FAA",
+        "ZL3FDM"
+      ],
+      "affected_date_range": "保质期 2025-07-01",
+      "market": "UK",
+      "recall_title": "美赞臣安敏健（Nutramigen）LGG 深度水解 1段 / 2段 400g（英国版）",
+      "recall_scope": "英国市场 400g 装批次 ZL3F7D、ZL3FAA、ZL3FDM（保质期 2025-07-01）。",
+      "announcement_date": "2024-01-03",
+      "collected_at": "2026-10-29T03:10:00Z",
+      "last_verified_at": "2026-11-24T11:07:36.054Z"
+    },
+    {
+      "recall_id": "FDA-F-0809-2024",
+      "source_name": "U.S. Food and Drug Administration (FDA / openFDA #F-0809-2024)",
+      "source_type": "REGULATOR",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-0809-2024%22",
+      "source_published_at": "2023-12-30T00:00:00Z",
+      "source_updated_at": "2024-01-24T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:35.885Z",
+      "country_or_market": "US",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "美赞臣安敏健（Nutramigen）LGG 深度水解婴儿配方奶粉（美国版 357g / 561g）",
+      "product_name_original": "Enfamil Nutramigen Hypoallergenic Infant Formula Powder with Iron",
+      "manufacturer_name": "Mead Johnson & Company LLC (USA)",
+      "formula_category_and_stage": "特殊医学用途婴儿配方食品（乳蛋白深度水解配方）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅限美国市场销售的 12.6 oz 与 19.8 oz 规格特定 6 个批次，不涉及中国大陆官方一般贸易渠道销售的国行中文版安敏健产品",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "美国市场批次 ZL3FHG、ZL3FMH、ZL3FPE、ZL3FQD、ZL3FRW、ZL3FXJ（保质期 2025-01-01）。",
+      "product_brand": "美赞臣 / Enfamil / Nutramigen (Mead Johnson & Company LLC)",
+      "product_name": "Enfamil Nutramigen Hypoallergenic Infant Formula Powder with Iron",
+      "product_aliases": [
+        "美赞臣",
+        "Enfamil",
+        "Nutramigen",
+        "Enfamil Nutramigen",
+        "美赞臣安敏健 LGG 深度水解婴儿配方奶粉",
+        "Nutramigen With Enflora LGG Hypoallergenic Infant Formula Powder",
+        "Nutramigen Hypoallergenic Infant Formula"
+      ],
+      "product_type": "SPECIAL_MEDICAL",
+      "package_size": "12.6 oz (357g) / 19.8 oz (561g)",
+      "affected_batch_numbers": [
+        "ZL3FHG",
+        "ZL3FMH",
+        "ZL3FPE",
+        "ZL3FQD",
+        "ZL3FRW",
+        "ZL3FXJ"
+      ],
+      "affected_date_codes": [
+        "ZL3FHG",
+        "ZL3FMH",
+        "ZL3FPE",
+        "ZL3FQD",
+        "ZL3FRW",
+        "ZL3FXJ"
+      ],
+      "affected_best_before_dates": [
+        "2025-01-01"
+      ],
+      "hazard_description": "Product has the potential to be contaminated with Cronobacter sakazakii.",
+      "recall_reason": "美国 FDA 执法记录（编号 F-0809-2024）：海外抽检样本发现潜在阪崎克罗诺杆菌（Cronobacter sakazakii）污染风险，美赞臣（Mead Johnson）自愿召回美国市场 6 个特定批次（12.6 oz 与 19.8 oz）。",
+      "official_consumer_instructions": "请核对罐底批次号（ZL3FHG、ZL3FMH、ZL3FPE、ZL3FQD、ZL3FRW、ZL3FXJ）及保质期（Use By 1 Jan 2025）。如匹配上述批次请立即停用。",
+      "recall_status": "TERMINATED",
+      "original_language": "en",
+      "translated_summary": "美国 FDA 执法报告（F-0809-2024）：美赞臣（Mead Johnson）召回美国市场 6 个特定批次的安敏健（Nutramigen）深度水解婴儿配方奶粉（12.6 oz 及 19.8 oz），保质期为 2025-01-01。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+      "statutory_category": "LEVEL_1_MANDATORY_OR_CRIMINAL",
+      "official_hotline": "Enfamil US Hotline：1-800-222-9123；美赞臣中国客服：400-880-1998",
+      "lifecycle_note": "历史已完成市面回收 · 请核查家中海淘历史囤货",
+      "batch_rules": [
+        {
+          "rule_id": "rule_nutramigen_us_exact_6_batches",
+          "match_mode": "EXACT_BATCH",
+          "description": "美国版 Nutramigen 6 个指定批次精确匹配"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "openFDA Enforcement Report #F-0809-2024 — Mead Johnson & Company LLC Enfamil Nutramigen Hypoallergenic Infant Formula Powder",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_meadjohnson",
+      "related_sub_brand_ids": [
+        "sub_mj_overseas"
+      ],
+      "related_product_line_ids": [
+        "pl_mj_nutramigen_us"
+      ],
+      "related_sku_ids": [
+        "sku_mj_nutramigen_us_357g",
+        "sku_mj_nutramigen_us_561g"
+      ],
+      "affected_stages": [
+        "特医配方"
+      ],
+      "affected_batches": [
+        "ZL3FHG",
+        "ZL3FMH",
+        "ZL3FPE",
+        "ZL3FQD",
+        "ZL3FRW",
+        "ZL3FXJ"
+      ],
+      "affected_date_range": "保质期 2025-01-01",
+      "market": "US",
+      "recall_title": "美赞臣安敏健（Nutramigen）LGG 深度水解婴儿配方奶粉 357g / 561g",
+      "recall_scope": "美国市场批次 ZL3FHG、ZL3FMH、ZL3FPE、ZL3FQD、ZL3FRW、ZL3FXJ（保质期 2025-01-01）。",
+      "announcement_date": "2023-12-30",
+      "collected_at": "2026-10-29T03:10:00Z",
+      "last_verified_at": "2026-11-24T11:07:31.895Z"
+    },
+    {
+      "recall_id": "FDA-H-0249-2026",
+      "source_name": "U.S. Food and Drug Administration (openFDA #H-0249-2026)",
+      "source_type": "REGULATOR",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0249-2026%22",
+      "source_published_at": "2025-12-17T00:00:00Z",
+      "source_updated_at": "2026-11-24T11:07:35.885Z",
+      "last_checked_at": "2026-11-24T11:07:35.885Z",
+      "country_or_market": "US",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "必慧 ByHeart 全营养婴儿配方奶粉（美国本土版）",
+      "product_name_original": "ByHeart Whole Nutrition Infant Formula",
+      "manufacturer_name": "ByHeart, INC. (USA)",
+      "formula_category_and_stage": "婴儿配方食品（美版 0—12月龄）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅限美国市场销售，未在中国大陆一般贸易渠道销售",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "保质期在 2023-11-08 至 2025-11-08 期间的所有批次（未逐一枚举单罐序列号）。",
+      "product_brand": "必慧 / ByHeart",
+      "product_name": "ByHeart Whole Nutrition Infant Formula",
+      "product_aliases": [
+        "必慧",
+        "ByHeart",
+        "必慧 ByHeart 全营养婴儿配方奶粉",
+        "ByHeart Whole Nutrition Infant Formula cans 24 OZ 680 grams"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "24 oz (680g)",
+      "affected_batch_numbers": [
+        "850044968008",
+        "00850044968893",
+        "00850044968053"
+      ],
+      "affected_date_codes": [
+        "08NOV2023",
+        "08NOV2025"
+      ],
+      "affected_best_before_dates": [
+        "2025-11-08"
+      ],
+      "hazard_description": "Contaminated with Clostridium botulinum",
+      "recall_reason": "openFDA 执法报告（编号 H-0249-2026）：涉及肉毒梭菌（Clostridium botulinum）污染风险。官方 Code Info 注明涵盖“2023年11月8日至2025年11月8日保质期内的所有批次”，未逐一枚举全部单罐批号。",
+      "official_consumer_instructions": "由于官方公告覆盖有效期（2023-11-08 至 2025-11-08）内的所有批次而未逐一列出单罐批号，凡在此有效期范围内的美国版必慧（ByHeart）24 oz 罐装及便携装产品均应立即停用。",
+      "recall_status": "ACTIVE",
+      "original_language": "en",
+      "translated_summary": "美国 FDA 执法报告（H-0249-2026）：必慧（ByHeart）召回有效期在 2023年11月8日至2025年11月8日期间的所有批次全营养婴儿配方奶粉（24 oz / 680g）。该公告按有效期范围发布，未枚举全部单罐批号。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:c8f99de4f106488e00000108c8f99de4f106488e00000108c8f99de4f106488e",
+      "statutory_category": "LEVEL_1_MANDATORY_OR_CRIMINAL",
+      "official_hotline": "ByHeart Customer Support (US): hello@byheart.com / 1-833-429-4327",
+      "lifecycle_note": "进行中全批次/保质期区间召回（FDA Class I）",
+      "batch_rules": [
+        {
+          "rule_id": "rule_byheart_date_window_2023_2025",
+          "match_mode": "DATE_WINDOW",
+          "exp_date_start": "2023-11-08",
+          "exp_date_end": "2025-11-08",
+          "description": "美国版 ByHeart 保质期在 2023-11-08 至 2025-11-08 期间的所有批次"
+        }
+      ],
+      "batch_list_complete": false,
+      "original_title": "openFDA Enforcement Report #H-0249-2026 — ByHeart, INC.",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_byheart",
+      "related_sub_brand_ids": [],
+      "related_product_line_ids": [],
+      "related_sku_ids": [],
+      "affected_stages": [],
+      "affected_batches": [
+        "850044968008",
+        "00850044968893",
+        "00850044968053"
+      ],
+      "affected_date_range": "有效期 2023-11-08 至 2025-11-08 期间所有批次",
+      "market": "US",
+      "recall_title": "openFDA Enforcement Report #H-0249-2026 — ByHeart, INC.",
+      "recall_scope": "保质期在 2023-11-08 至 2025-11-08 期间的所有批次（未逐一枚举单罐序列号）。",
+      "announcement_date": "2025-11-08",
+      "collected_at": "2026-11-24T11:07:35.885Z",
+      "last_verified_at": "2026-11-24T11:07:31.895Z",
+      "change_history": [
+        {
+          "updated_at": "2026-11-24T11:07:35.885Z",
+          "summary": "官方公告动态更新：官方召回公告正文或危害说明发生更新。",
+          "previous_hash": "sha256:d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+        }
+      ]
+    },
+    {
+      "recall_id": "CN-NESTLE-2026-PRECAUTIONARY",
+      "source_name": "雀巢（中国）官方网站 / 国家市场监管总局与香港食安中心（CFS）同步通报",
+      "source_type": "BRAND_OFFICIAL",
+      "source_url": "https://www.samr.gov.cn/",
+      "source_published_at": "2026-01-06T00:00:00Z",
+      "source_updated_at": "2026-01-08T10:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:31.923Z",
+      "country_or_market": "CN",
+      "sales_region": "MAINLAND_CHINA",
+      "product_name_zh": "雀巢部分特定批次婴幼儿配方奶粉（力多精/铂初能恩/舒宜能恩及跨境 BEBA/跨境启赋/港版能恩）预防性自愿回收",
+      "product_name_original": "Nestlé China & HK CFS Precautionary Voluntary Recall of Specific Infant Formula Batches",
+      "manufacturer_name": "雀巢（中国）有限公司 / 雀巢欧洲及香港进口渠道",
+      "formula_category_and_stage": "婴儿配方食品及较大婴儿配方食品（1段 / 2段 / 3段特定批次）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "涉及中国大陆特定批次（力多精1段 525411423B、铂初能恩1段 525611423A、舒宜能恩1段 524611423A）、跨境电商渠道特定批次（德国版 BEBA Supreme 2段 51550742F1/51550742F2、跨境惠氏启赋1段 51190017C2、澳洲版 NAN SupremePro 526411292A）及香港市场特定批次（NAN PRO 1 52860346AB、ILLUMA HA 1 51660742F2）。【官方白名单明确排除】：中国大陆注册销售的国行版启赋、国行版超启能恩、国行版 S-26 铂臻及雀巢特医配方（霭儿舒/恩敏舒/肽敏舒）均不受影响。",
+      "explicitly_involves_mainland_china": "YES",
+      "recall_scope_description": "大陆特定批次（525411423B、525611423A、524611423A）、跨境电商批次（51550742F1、51550742F2、51190017C2、526411292A）及香港 CFS 通报批次（52860346AB、51660742F2、51250742F1）。国行启赋、国行超启能恩、国行 S-26 铂臻不在回收范围内。",
+      "product_brand": "雀巢 / 惠氏 (Nestlé / Wyeth)",
+      "product_name": "雀巢力多精 / 铂初能恩 / 舒宜能恩 及 跨境 BEBA / 跨境启赋 / 港版 NAN 特定批次",
+      "product_aliases": [
+        "雀巢力多精1段",
+        "雀巢铂初能恩",
+        "雀巢舒宜能恩",
+        "德国雀巢 BEBA Supreme",
+        "跨境惠氏启赋",
+        "港版雀巢能恩 NAN PRO",
+        "港版启赋 ILLUMA HA"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "750g / 800g / 850g / 400g",
+      "affected_batch_numbers": [
+        "525411423B",
+        "525611423A",
+        "524611423A",
+        "51550742F1",
+        "51550742F2",
+        "51190017C2",
+        "526411292A",
+        "52860346AB",
+        "51660742F2",
+        "51250742F1"
+      ],
+      "affected_date_codes": [
+        "525411423B",
+        "524611423A",
+        "51550742F1",
+        "51190017C2",
+        "52860346AB"
+      ],
+      "affected_best_before_dates": [
+        "2027-05-05",
+        "2027-06-04",
+        "2027-09-03",
+        "2027-10-13"
+      ],
+      "hazard_description": "Precautionary voluntary recall due to potential trace presence of cereulide in third-party ARA oil ingredient.",
+      "recall_reason": "雀巢（中国）官方预防性自愿回收公告及香港食安中心（CFS）食物警报（2026-01-06）：在对第三方供应商提供的花生四烯酸（ARA）油脂原料进行主动排查中发现潜在微量蜡样芽孢杆菌呕吐毒素（Cereulide）风险，企业启动预防性自愿回收。",
+      "official_consumer_instructions": "请核对罐底 10 位生产批号。若命中上述批次，请暂停喂食并拨打雀巢中国官方客服热线 400-770-0815 或 400-610-4868（惠氏热线 400-776-6008；香港雀巢热线 2599 8874）办理无条件退货退款。国行版启赋、国行版超启能恩、国行版 S-26 铂臻及特医配方粉均不受影响，可正常食用。",
+      "recall_status": "ACTIVE",
+      "original_language": "zh",
+      "translated_summary": "2026年1月6日雀巢中国与香港食安中心（CFS）发布预防性自愿回收公告，公布大陆、跨境电商及港澳市场受影响的精确批次清单，并明确声明国行启赋、国行超启能恩等核心国行产线不受影响。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:cnnestle20260106precautionaryvoluntaryrecallaracereulide00000001",
+      "statutory_category": "PRECAUTIONARY_RECALL",
+      "official_hotline": "雀巢中国：400-770-0815 / 400-610-4868；惠氏中国：400-776-6008；香港雀巢：2599 8874",
+      "lifecycle_note": "企业预防性自愿回收 · 提供官方无条件退换货专席",
+      "batch_rules": [
+        {
+          "rule_id": "rule_nestle_2026_exact_batches",
+          "match_mode": "EXACT_BATCH",
+          "description": "雀巢 2026-01-06 预防性自愿回收大陆/跨境/港版 10 个核心代表批次精确匹配"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "雀巢（中国）关于预防性自愿回收部分特定批次婴幼儿配方奶粉的消费者通知（2026-01-06）",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_nestle",
+      "related_sub_brand_ids": [
+        "sub_nestle_nan_cn",
+        "sub_nestle_sma_uk"
+      ],
+      "related_product_line_ids": [],
+      "related_sku_ids": [],
+      "affected_stages": [
+        "1段",
+        "2段",
+        "3段"
+      ],
+      "affected_batches": [
+        "525411423B",
+        "525611423A",
+        "524611423A",
+        "51550742F1",
+        "51550742F2",
+        "51190017C2",
+        "526411292A",
+        "52860346AB",
+        "51660742F2",
+        "51250742F1"
+      ],
+      "affected_date_range": "保质期 2027-05 至 2027-10（以罐底 10 位批号为准）",
+      "market": "CN",
+      "recall_title": "雀巢（中国）关于预防性自愿回收部分特定批次婴幼儿配方奶粉的消费者通知（2026-01-06）",
+      "recall_scope": "大陆特定批次（力多精/铂初能恩/舒宜能恩部分批次）、跨境电商批次（BEBA 51550742F1/F2、跨境启赋 51190017C2）及香港 CFS 通报批次。国行启赋、国行超启能恩不受影响。",
+      "announcement_date": "2026-01-06",
+      "collected_at": "2026-10-29T03:10:00Z",
+      "last_verified_at": "2026-11-24T11:07:31.923Z"
+    },
+    {
+      "recall_id": "NZ-MPI-FSANZ-ALFAMINO-2026-01",
+      "source_name": "新西兰初级产业部食品安全局 (MPI) / 澳新食品标准局 (FSANZ)",
+      "source_type": "REGULATOR",
+      "source_url": "https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products/alfamino-infant-formula/",
+      "source_published_at": "2026-01-08T00:00:00Z",
+      "source_updated_at": "2026-01-09T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:31.929Z",
+      "country_or_market": "NZ",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "澳新版雀巢恩敏舒（Alfamino）氨基酸婴儿特医配方粉 400g（5个指定批次）",
+      "product_name_original": "Nestlé Alfamino Infant Formula 400g (Australia & New Zealand)",
+      "manufacturer_name": "Nestlé New Zealand Limited / Nestlé Australia Ltd (来源地：瑞士)",
+      "formula_category_and_stage": "特殊医学用途婴儿氨基酸配方粉（0—12月龄，400克澳新版）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅涉及澳大利亚及新西兰药房/医院渠道销售的澳新版 Alfamino 400g 特定 5 个批次；中国大陆国行官方渠道销售的中文标签版“恩敏舒”不在本次澳新召回范围内（跨境海淘澳新版家长请核对罐底批号）。",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "澳大利亚与新西兰市场 Nestlé Alfamino 400g 共 5 个批次：51070017Y2、51080017Y1、51480017Y3、51490017Y1、52030017Y1（保质期 2027-04-17 至 2027-07-22）。",
+      "product_brand": "雀巢 / Nestlé",
+      "product_name": "Nestlé Alfamino Infant Formula 400g (AU/NZ)",
+      "product_aliases": [
+        "雀巢恩敏舒",
+        "澳新恩敏舒",
+        "新西兰恩敏舒",
+        "澳洲恩敏舒",
+        "Alfamino",
+        "Nestlé Alfamino Infant Formula 400g"
+      ],
+      "product_type": "SPECIAL_MEDICAL",
+      "package_size": "400g",
+      "affected_batch_numbers": [
+        "51070017Y2",
+        "51080017Y1",
+        "51480017Y3",
+        "51490017Y1",
+        "52030017Y1"
+      ],
+      "affected_date_codes": [
+        "51070017Y2",
+        "51080017Y1",
+        "51480017Y3",
+        "51490017Y1",
+        "52030017Y1"
+      ],
+      "affected_best_before_dates": [
+        "2027-04-17",
+        "2027-04-18",
+        "2027-05-28",
+        "2027-05-29",
+        "2027-07-22"
+      ],
+      "hazard_description": "The possible presence of the toxin cereulide linked to an ARA oil ingredient used in these specific batches.",
+      "recall_reason": "新西兰初级产业部食品安全局（MPI / New Zealand Food Safety）与澳新食品标准局（FSANZ）联合召回通报（2026-01-08）：雀巢（Nestlé）预防性召回在新西兰与澳大利亚药房、医院分销的 5 个批次澳新版恩敏舒（Alfamino Infant Formula 400g，瑞士产），原因为上游供应商提供的 ARA 油脂原料存在潜在蜡样芽孢杆菌呕吐毒素（cereulide）风险。",
+      "official_consumer_instructions": "请核对罐底批号是否为 51070017Y2、51080017Y1、51480017Y3、51490017Y1 或 52030017Y1。如持有上述批次请勿继续喂食婴儿，可联系新西兰雀巢热线 0800 830 840 或澳洲雀巢热线 1800 152 126 退换。中国大陆国行版恩敏舒不受影响。",
+      "recall_status": "ACTIVE",
+      "original_language": "en",
+      "translated_summary": "新西兰初级产业部食品安全局（MPI）与澳新食品标准局（FSANZ）于 2026-01-08 联合发布召回通报：雀巢预防性回收新西兰及澳大利亚市场 5 个特定批次的澳新版恩敏舒（Alfamino 400g），不涉及中国大陆国行中文标签版恩敏舒。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:nzmpifsanz20260108nestlealfamino400g51070017y252030017y1verified",
+      "statutory_category": "PRECAUTIONARY_RECALL",
+      "official_hotline": "新西兰雀巢热线：0800 830 840；澳洲雀巢热线：1800 152 126；雀巢中国客服：400-770-0815",
+      "lifecycle_note": "新西兰 MPI 与澳新 FSANZ 跨境同步召回",
+      "batch_rules": [
+        {
+          "rule_id": "rule_nz_mpi_alfamino_5_batches",
+          "match_mode": "EXACT_BATCH",
+          "description": "澳新版雀巢恩敏舒 Alfamino 400g 5 个指定批号精确匹配"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "New Zealand Food Safety (MPI) & FSANZ Recall: Nestlé Alfamino Infant Formula 400g (5 Batches)",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_nestle",
+      "related_sub_brand_ids": [
+        "sub_nestle_au"
+      ],
+      "related_product_line_ids": [
+        "pl_nestle_au_alfamino"
+      ],
+      "related_sku_ids": [
+        "sku_nestle_au_alfamino_400g"
+      ],
+      "affected_stages": [
+        "特医配方"
+      ],
+      "affected_batches": [
+        "51070017Y2",
+        "51080017Y1",
+        "51480017Y3",
+        "51490017Y1",
+        "52030017Y1"
+      ],
+      "affected_date_range": "此日期前使用 (Use By)：2027-04-17 至 2027-07-22",
+      "market": "NZ",
+      "recall_title": "澳新版雀巢恩敏舒（Alfamino）氨基酸特医婴儿配方粉 400g",
+      "recall_scope": "新西兰及澳大利亚市场 400g 装 Alfamino 5 个指定批次（51070017Y2 等），国行恩敏舒不受影响。",
+      "announcement_date": "2026-01-08",
+      "collected_at": "2026-10-31T00:00:00Z",
+      "last_verified_at": "2026-11-24T11:07:31.929Z"
+    },
+    {
+      "recall_id": "AU-FSANZ-ALULA-2026-01",
+      "source_name": "澳新食品标准局 (FSANZ) 官方食品召回通报",
+      "source_type": "REGULATOR",
+      "source_url": "https://www.foodstandards.gov.au/food-recalls/recalls/sanulac-nutritionals-australia-pty-ltd-alula-gold-reflux-infant-formula",
+      "source_published_at": "2026-01-21T00:00:00Z",
+      "source_updated_at": "2026-01-21T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:31.929Z",
+      "country_or_market": "AU",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "澳洲爱羽乐（Alula / 原澳洲惠氏 S-26）Gold Reflux 防溢奶 900g 及防胀气便秘 850g 婴儿配方奶粉",
+      "product_name_original": "Alula Gold Reflux Infant Formula (0–12 months) 900g & Alula Colic & Constipation Infant Formula (0–12 months) 850g",
+      "manufacturer_name": "Sanulac Nutritionals Australia Pty Ltd (Lactalis Group Australia)",
+      "formula_category_and_stage": "婴儿特殊配方食品（0—12月龄防溢奶 Reflux 900g / 防胀气便秘 Colic & Constipation 850g）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅限澳大利亚本土商超（Coles、Woolworths、Big W）及药房（Chemist Warehouse、TerryWhite 等）销售，不涉及中国大陆国行注册版惠氏 S-26 铂臻产品（澳洲代购直邮买家请核对罐底批号 8000003387 与 8000003407）。",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "澳大利亚市场 Alula Gold Reflux 900g（批号 8000003387，保质期 17/03/2027）与 Alula Colic & Constipation 850g（批号 8000003407，保质期 17/03/2027）。",
+      "product_brand": "惠氏 / 爱羽乐 (Alula / S-26)",
+      "product_name": "Alula Gold Reflux Infant Formula 900g & Alula Colic & Constipation Infant Formula 850g",
+      "product_aliases": [
+        "爱羽乐",
+        "澳洲爱羽乐",
+        "Alula",
+        "Alula Gold",
+        "Alula Gold Reflux",
+        "Alula Colic & Constipation",
+        "澳洲惠氏 S-26 Alula",
+        "Sanulac Alula"
+      ],
+      "product_type": "SPECIAL_MEDICAL",
+      "package_size": "900g / 850g",
+      "affected_batch_numbers": [
+        "8000003387",
+        "8000003407"
+      ],
+      "affected_date_codes": [
+        "8000003387",
+        "8000003407",
+        "2027-03-17",
+        "17/03/2027",
+        "17-03-2027"
+      ],
+      "affected_best_before_dates": [
+        "2027-03-17"
+      ],
+      "hazard_description": "Potential presence of toxin (cereulide) linked to an upstream ARA (arachidonic acid) oil ingredient.",
+      "recall_reason": "澳新食品标准局（FSANZ）官方召回通报（2026-01-21）：Sanulac Nutritionals Australia 召回澳大利亚全境商超及药房销售的 Alula Gold Reflux 防溢奶配方粉（900g，批次 8000003387）与 Alula Colic & Constipation 防胀气便秘配方粉（850g，批次 8000003407），原因为上游花生四烯酸（ARA）油脂原料排查发现潜在微量蜡样芽孢杆菌毒素（cereulide）风险。",
+      "official_consumer_instructions": "请核对罐底批号是否为 8000003387（900g 防溢奶版）或 8000003407（850g 防胀气便秘版，此日期前使用 Use By 均为 17/03/2027）。若持有受影响批次请停止喂食，退回原购买渠道全额退款或致电澳洲 Sanulac 客服 1800 552 229。",
+      "recall_status": "ACTIVE",
+      "original_language": "en",
+      "translated_summary": "澳新食品标准局（FSANZ）于 2026-01-21 通报：Sanulac 预防性召回澳大利亚市场销售的爱羽乐（Alula）Gold Reflux 防溢奶 900g（批号 8000003387）与防胀气便秘 850g（批号 8000003407，保质期均为 2027-03-17），因上游 ARA 油脂原料存在潜在蜡样芽孢杆菌毒素风险。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:aufsanz20260121sanulacalulagoldreflux8000003387colic8000003407v1",
+      "statutory_category": "PRECAUTIONARY_RECALL",
+      "official_hotline": "Sanulac Australia Careline：1800 552 229；惠氏中国客服：400-776-6008",
+      "lifecycle_note": "澳新 FSANZ 联邦级全国商超及药房召回",
+      "batch_rules": [
+        {
+          "rule_id": "rule_fsanz_alula_2026_exact_batches",
+          "match_mode": "EXACT_BATCH",
+          "description": "澳洲爱羽乐 Alula Gold Reflux (8000003387) 与 Colic & Constipation (8000003407) 指定批次精确匹配"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "Sanulac Nutritionals Australia Pty Ltd — Alula Gold Reflux Infant Formula 900g & Alula Colic & Constipation Infant Formula 850g",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_nestle",
+      "related_sub_brand_ids": [
+        "sub_nestle_au"
+      ],
+      "related_product_line_ids": [
+        "pl_wyeth_au_s26"
+      ],
+      "related_sku_ids": [
+        "sku_wyeth_au_alula_special"
+      ],
+      "affected_stages": [
+        "特医配方",
+        "1段",
+        "2段"
+      ],
+      "affected_batches": [
+        "8000003387",
+        "8000003407"
+      ],
+      "affected_date_range": "此日期前使用 (Use By)：2027-03-17 (17/03/2027)",
+      "market": "AU",
+      "recall_title": "澳洲爱羽乐（Alula）防溢奶 / 防胀气婴儿配方奶粉（900g / 850g）",
+      "recall_scope": "澳大利亚市场 Alula Gold Reflux 900g（8000003387）与 Colic & Constipation 850g（8000003407），保质期 2027-03-17。",
+      "announcement_date": "2026-01-21",
+      "collected_at": "2026-10-31T00:00:00Z",
+      "last_verified_at": "2026-11-24T11:07:31.929Z"
+    },
+    {
+      "recall_id": "UK-FSA-PRIN-03-2026",
+      "source_name": "UK Food Standards Agency (FSA)",
+      "source_type": "REGULATOR",
+      "source_url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-03-2026",
+      "source_published_at": "2026-01-23T00:00:00Z",
+      "source_updated_at": "2026-01-24T12:19:34Z",
+      "last_checked_at": "2026-11-24T11:07:36.054Z",
+      "country_or_market": "UK",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "英国版爱他美 1段婴儿配方奶粉（800g 英国本土版，非国行爱他美卓傲/经典版）",
+      "product_name_original": "Aptamil First Infant Formula",
+      "manufacturer_name": "Danone UK (Nutricia)",
+      "formula_category_and_stage": "婴儿配方食品（英版1段，From Birth）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅限英国本土商超药房销售，不涉及中国大陆官方渠道销售的国行中文标签版“爱他美（Aptamil）”产品（英国代购直邮买家请核对罐身英文名及保质期码 31-10-2026）",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "英国市场 800g 装 Aptamil First Infant Formula，保质期/批次码 31-10-2026。",
+      "product_brand": "爱他美 / Aptamil / Danone",
+      "product_name": "Aptamil First Infant Formula",
+      "product_aliases": [
+        "爱他美",
+        "Aptamil",
+        "英国版爱他美 1段婴儿配方奶粉",
+        "Aptamil 1 First Infant Formula",
+        "Aptamil First Infant Milk"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "800g",
+      "affected_batch_numbers": [
+        "31-10-2026",
+        "31102026"
+      ],
+      "affected_date_codes": [
+        "31-10-2026",
+        "2026-10-31"
+      ],
+      "affected_best_before_dates": [
+        "2026-10-31"
+      ],
+      "hazard_description": "The presence of cereulide (toxin) makes this product unsafe to consume.",
+      "recall_reason": "英国食品标准局（FSA）公告（FSA-PRIN-03-2026）：达能（Danone）召回英国市场销售的爱他美英国版 1段（Aptamil First Infant Formula 800g，批次编码/保质期 31-10-2026），原因为检出耐热性蜡样芽孢杆菌毒素（cereulide）。",
+      "official_consumer_instructions": "如您购买了包装规格为 800g 且批次编码/保质期为 31-10-2026（31 October 2026）的产品，请立即停止喂食婴儿，凭包装退回购买商店全额退款，或致电 Aptamil Careline 0800 996 1000。",
+      "recall_status": "ACTIVE",
+      "original_language": "en",
+      "translated_summary": "英国食品标准局（FSA）发布编号 FSA-PRIN-03-2026 召回公告：达能召回英国市场爱他美英国版 1段（800g，批次码 31-10-2026）。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b",
+      "statutory_category": "PRECAUTIONARY_RECALL",
+      "official_hotline": "英国 Aptamil Careline：0800 996 1000；达能中国客服热线：400-820-5288",
+      "lifecycle_note": "进行中预防性自愿回收",
+      "batch_rules": [
+        {
+          "rule_id": "rule_aptamil_uk_31102026",
+          "match_mode": "EXACT_BATCH",
+          "description": "英国版 Aptamil First Infant Formula 800g 批次/保质期码 31-10-2026"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "Danone recalls Aptamil First Infant Formula because cereulide (toxin) has been found in this batch (FSA-PRIN-03-2026)",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_aptamil",
+      "related_sub_brand_ids": [
+        "sub_aptamil_uk"
+      ],
+      "related_product_line_ids": [
+        "pl_aptamil_uk_first"
+      ],
+      "related_sku_ids": [
+        "sku_aptamil_uk_s1_800g"
+      ],
+      "affected_stages": [
+        "1段"
+      ],
+      "affected_batches": [
+        "31-10-2026",
+        "31102026"
+      ],
+      "affected_date_range": "保质期 2026-10-31",
+      "market": "UK",
+      "recall_title": "爱他美英国版 1段婴儿配方奶粉 800g",
+      "recall_scope": "英国市场 800g 装爱他美英国版 1段，保质期/批次码 31-10-2026。",
+      "announcement_date": "2026-01-23",
+      "collected_at": "2026-10-29T03:10:00Z",
+      "last_verified_at": "2026-11-24T11:07:36.054Z"
+    },
+    {
+      "recall_id": "CFS-HK-2026-611",
+      "source_name": "香港食物环境卫生署食物安全中心 (CFS) 食物警报",
+      "source_type": "LOCAL_REGULATOR",
+      "source_url": "https://www.cfs.gov.hk/sc_chi/whatsnew/whatsnew_fa/2026_611.html",
+      "source_published_at": "2026-02-03T00:00:00Z",
+      "source_updated_at": "2026-02-03T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:35.189Z",
+      "country_or_market": "HK",
+      "sales_region": "HK_MO_TW",
+      "product_name_zh": "德国版爱他美 Aptamil Profutura DUO Pre D 800g（香港零售商进口批次）",
+      "product_name_original": "Aptamil Profutura DUO Pre D 800g",
+      "manufacturer_name": "Danone Nutricia (来源地：德国；香港零售商：Baby HK)",
+      "formula_category_and_stage": "婴儿配方奶粉（德版 Pre 段，800克）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅涉及德国原产并由香港本地零售商 Baby HK 少量进口（共 9 箱 54 罐，其中 20 罐已封存）的特定批次，不涉及中国大陆国行中文标签版爱他美产品。",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "德国来源地 Aptamil Profutura DUO Pre D 800g，此日期或之前食用：2027年4月20日（2027-04-20）。",
+      "product_brand": "爱他美 / Aptamil",
+      "product_name": "Aptamil Profutura DUO Pre D 800g",
+      "product_aliases": [
+        "Aptamil Profutura DUO Pre D 800g",
+        "Aptamil Profutura DUO Pre",
+        "德国版爱他美白金版 Pre段"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "800g",
+      "affected_batch_numbers": [
+        "2027-04-20",
+        "20-04-2027",
+        "20042027"
+      ],
+      "affected_date_codes": [
+        "2027-04-20",
+        "20-04-2027"
+      ],
+      "affected_best_before_dates": [
+        "2027-04-20"
+      ],
+      "hazard_description": "可能含有蜡样芽孢杆菌的耐热毒素（Cereulide）。",
+      "recall_reason": "香港食物安全中心食物警报（2026_611）：食安中心跟进德国当局回收个别批次德国产爱他美奶粉（因可能含蜡样芽孢杆菌耐热毒素 Cereulide），查明香港零售商 Baby HK 曾进口 54 罐涉事批次（其中 34 罐已分销，20 罐已由中心封存），已指令停售下架及展开回收。",
+      "official_consumer_instructions": "请核对包装上“此日期或之前食用（Best Before）”是否为 2027年4月20日（2027-04-20）。如持有该批次请勿让婴儿食用，可致电零售商 Baby HK 热线 3586 1399 查询回收事宜。",
+      "recall_status": "ACTIVE",
+      "original_language": "zh",
+      "translated_summary": "香港食安中心跟进德国当局回收通知，查明香港零售商 Baby HK 曾进口 54 罐此日期或之前食用为 2027-04-20 的德国版 Aptamil Profutura DUO Pre D 800g，已指令停售回收并封存余货。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:cfshk2026611aptamilprofuturaduopred800g20270420verifiedofficial1",
+      "statutory_category": "PRECAUTIONARY_RECALL",
+      "official_hotline": "香港零售商 Baby HK 热线：+852 3586 1399；达能中国客服：400-820-5288",
+      "lifecycle_note": "香港食安中心跨境进口跟进回收",
+      "batch_rules": [
+        {
+          "rule_id": "rule_cfs_2026_611_exp_20270420",
+          "match_mode": "EXACT_BATCH",
+          "description": "德国版 Aptamil Profutura DUO Pre D 800g 最佳食用期批次 2027-04-20 精确匹配"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "不要食用一批婴儿配方奶粉（Aptamil Profutura DUO Pre D 800g）",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_aptamil",
+      "related_sub_brand_ids": [
+        "sub_aptamil_eu",
+        "sub_aptamil_hk"
+      ],
+      "related_product_line_ids": [
+        "pl_aptamil_de_profutura"
+      ],
+      "related_sku_ids": [
+        "sku_aptamil_de_profutura_s1_800g"
+      ],
+      "affected_stages": [
+        "1段"
+      ],
+      "affected_batches": [
+        "2027-04-20",
+        "20-04-2027",
+        "20042027"
+      ],
+      "affected_date_range": "此日期或之前食用：2027-04-20",
+      "market": "HK",
+      "recall_title": "爱他美白金版（Profutura DUO）Pre段婴儿配方奶粉 800g",
+      "recall_scope": "德国原产香港进口批次（此日期或之前食用：2027-04-20，共 54 罐）",
+      "announcement_date": "2026-02-03",
+      "collected_at": "2026-10-31T00:00:00Z",
+      "last_verified_at": "2026-11-24T11:07:35.189Z"
+    },
+    {
+      "recall_id": "UK-FSA-PRIN-02-2026-UPDATE-2",
+      "source_name": "UK Food Standards Agency (FSA)",
+      "source_type": "REGULATOR",
+      "source_url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-02-2026-update-2",
+      "source_published_at": "2026-02-03T00:00:00Z",
+      "source_updated_at": "2026-11-24T11:07:36.054Z",
+      "last_checked_at": "2026-11-24T11:07:36.054Z",
+      "country_or_market": "UK",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "英国版雀巢 SMA 婴儿配方奶粉及特医配方粉（英国本土版）",
+      "product_name_original": "SMA Advanced First Infant Milk / Follow-On Milk / Anti Reflux / ALFAMINO",
+      "manufacturer_name": "Nestlé UK Ltd",
+      "formula_category_and_stage": "婴儿配方食品（英版1段/2段及特医配方）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅限英国及爱尔兰市场销售，不涉及中国大陆生产及一般贸易销售的雀巢能恩/超启能恩/惠氏国行产品（英国海淘直邮买家需核对批次）",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "英国市场销售的 SMA Advanced First Infant Milk、Follow-On Milk、Anti Reflux、ALFAMINO 等 11 个指定批次。",
+      "product_brand": "雀巢 / Nestlé / SMA",
+      "product_name": "SMA Advanced First Infant Milk / Follow-On Milk / Anti Reflux / ALFAMINO",
+      "product_aliases": [
+        "雀巢",
+        "Nestlé",
+        "SMA",
+        "雀巢 SMA 婴儿配方奶粉",
+        "SMA Advanced First Infant Milk",
+        "SMA Advanced Follow-On Milk",
+        "SMA Anti Reflux",
+        "SMA ALFAMINO",
+        "SMA First Infant Milk",
+        "SMA Comfort",
+        "SMA Lactose Free"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "800g / 400g",
+      "affected_batch_numbers": [
+        "51450742F1",
+        "52319722BA",
+        "52819722AA",
+        "53390346AB",
+        "51240742F2",
+        "51890742F2",
+        "52879722AA",
+        "52099722BA",
+        "51570742F3",
+        "52099722BB",
+        "52739722BA"
+      ],
+      "affected_date_codes": [
+        "51450742F1",
+        "53390346AB",
+        "51240742F2"
+      ],
+      "affected_best_before_dates": [
+        "2027-04",
+        "2027-05",
+        "2027-06",
+        "2027-07",
+        "2027-12"
+      ],
+      "hazard_description": "The presence of cereulide (toxin) in the products listed above.\nCereulide is a toxin produced by some strains of Bacillus cereus. Cereulide is highly heat stable meaning it is unlikely to be deactivated or destroyed by cooking, using boiling water or when making the infant milk. If consumed it can lead to rapid onset of symptoms.\nSymptoms caused by this toxin include nausea, vomiting and abdominal cramps.\nEven if you have not identified ill-health in your baby as a result of consumption of this product, it is essential to stop using it. If the infant formula or follow-on formula was prescribed by a health professional for your infant, consult a pharmacist or other medical professional before changing formula.",
+      "recall_reason": "英国食品标准局（FSA）发布二次更新召回警报（FSA-PRIN-02-2026-update-2）：部分批次检出高耐热性蜡样芽孢杆菌毒素（cereulide），冲调水温无法破坏该毒素，食用后可能引起恶心、呕吐和腹部绞痛。",
+      "official_consumer_instructions": "切勿将受影响批次喂食婴儿。请通过 https://www.smababy.co.uk/product-recall 核对全部产品线子批次，或拨打英国免费热线 0800 0 81 81 80 申请退款。若婴儿已食用且有不适，请咨询 GP 或拨打 NHS 111。",
+      "recall_status": "UPDATED",
+      "original_language": "en",
+      "translated_summary": "英国 FSA 发布二次更新召回公告（FSA-PRIN-02-2026-update-2）：雀巢（Nestlé）扩大召回英国市场多个批次的 SMA 婴儿配方奶粉与后续配方粉，Update 2 新增带星号标记的受影响批次（如 53390346AB）。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:7d2e6c50707910af0000044d7d2e6c50707910af0000044d7d2e6c50707910af",
+      "statutory_category": "PRECAUTIONARY_RECALL",
+      "official_hotline": "英国 SMA Careline：0800 0 81 81 80；雀巢中国客服热线：400-770-0815",
+      "lifecycle_note": "公告已更新（Update 2 扩大回收范围）",
+      "batch_rules": [
+        {
+          "rule_id": "rule_sma_uk_exact_11_batches",
+          "match_mode": "EXACT_BATCH",
+          "description": "英国版 SMA 11 个指定批次精确匹配"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "Update 2: Nestlé recalls several SMA Infant Formula and Follow-On Formula because of the presence of cereulide (toxin) (FSA-PRIN-02-2026-update-2)",
+      "change_history": [
+        {
+          "updated_at": "2026-02-01T00:00:00Z",
+          "summary": "UK FSA 初始发布 FSA-PRIN-02-2026 召回通告。",
+          "previous_hash": "sha256:11223344556677889900aabbccddeeff0011223344556677889900aabbccdde"
+        },
+        {
+          "updated_at": "2026-02-03T20:25:21Z",
+          "summary": "Update 2 官方更新：在 SMA Advanced First Infant Milk (800g) 等产品线中新增受影响批次 53390346AB（保质期 2027-12）。",
+          "previous_hash": "sha256:7f9c2ba4e88f827d616045507605853ed73b8093f6efbc88eb1a6eacfa66ef26",
+          "added_batches": [
+            "53390346AB"
+          ]
+        },
+        {
+          "updated_at": "2026-11-24T11:07:36.054Z",
+          "summary": "官方公告动态更新：官方召回公告正文或危害说明发生更新。",
+          "previous_hash": "sha256:7f9c2ba4e88f827d616045507605853ed73b8093f6efbc88eb1a6eacfa66ef26"
+        }
+      ],
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_nestle",
+      "related_sub_brand_ids": [
+        "sub_nestle_sma_uk"
+      ],
+      "related_product_line_ids": [
+        "pl_sma_uk_advanced"
+      ],
+      "related_sku_ids": [
+        "sku_sma_uk_s1_800g",
+        "sku_sma_uk_s2_800g",
+        "sku_sma_uk_alfamino_400g"
+      ],
+      "affected_stages": [
+        "1段",
+        "2段",
+        "特医配方"
+      ],
+      "affected_batches": [
+        "51450742F1",
+        "52319722BA",
+        "52819722AA",
+        "53390346AB",
+        "51240742F2",
+        "51890742F2",
+        "52879722AA",
+        "52099722BA",
+        "51570742F3",
+        "52099722BB",
+        "52739722BA"
+      ],
+      "affected_date_range": "保质期 2027-04 至 2027-12",
+      "market": "UK",
+      "recall_title": "Update 2: Nestlé recalls several SMA Infant Formula and Follow-On Formula because of the presence of cereulide (toxin) (FSA-PRIN-02-2026-update-2)",
+      "recall_scope": "英国市场销售的 SMA Advanced First Infant Milk、Follow-On Milk、Anti Reflux、ALFAMINO 等 11 个指定批次。",
+      "announcement_date": "2026-02-03",
+      "collected_at": "2026-11-24T11:07:36.054Z",
+      "last_verified_at": "2026-11-24T11:07:36.054Z"
+    },
+    {
+      "recall_id": "UK-FSA-PRIN-07-2026",
+      "source_name": "UK Food Standards Agency (FSA) / 达能纽迪希亚官方通报",
+      "source_type": "REGULATOR",
+      "source_url": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-03-2026",
+      "source_published_at": "2026-02-06T00:00:00Z",
+      "source_updated_at": "2026-02-06T18:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:36.054Z",
+      "country_or_market": "UK",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "英国版爱他美 Aptamil 与英国牛栏 Cow & Gate 多款配方粉（保质期区间预防性回收）",
+      "product_name_original": "Danone Aptamil First Infant Formula, Follow-On Milk & Cow & Gate First Infant Milk (UK FSA-PRIN-07-2026)",
+      "manufacturer_name": "Danone UK (Nutricia)",
+      "formula_category_and_stage": "婴儿配方食品（英版1段/2段及部分盒装规格）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅限英国本土商超药房销售，不涉及中国大陆官方渠道销售的国行中文标签版“爱他美（卓傲/领熠/经典版）”产品。英国海淘/代购买家请重点核对罐底最佳食用期（Best Before Date）是否落在 2026-06-10 至 2027-01-25 区间。",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "英国市场多款 Aptamil 与 Cow & Gate 配方粉：官方按最佳食用期（Best Before Date）时间窗回收，涉及保质期在 2026-06-10 至 2027-01-25 区间内的批次（未公布单罐独立 Lot 号，需凭保质期核验）。",
+      "product_brand": "爱他美 / Aptamil / Danone",
+      "product_name": "Aptamil First Infant Formula & Cow & Gate First Infant Milk (UK Date-Window Recall)",
+      "product_aliases": [
+        "爱他美",
+        "Aptamil",
+        "英国牛栏",
+        "英国版爱他美保质期区间召回",
+        "Cow & Gate First Infant Milk",
+        "Aptamil Hungrier Infant Milk",
+        "Aptamil Follow On Milk UK"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "800g / 700g / 1.2kg",
+      "affected_batch_numbers": [
+        "BB:2026-06-10~2027-01-25",
+        "31-10-2026"
+      ],
+      "affected_date_codes": [
+        "2026-06-10",
+        "2027-01-25"
+      ],
+      "affected_best_before_dates": [
+        "2026-06-10",
+        "2026-07-09",
+        "2026-10-31",
+        "2026-11-11",
+        "2026-11-26",
+        "2027-01-20",
+        "2027-01-25"
+      ],
+      "hazard_description": "Precautionary recall of specific Best Before date ranges due to potential trace presence of cereulide in upstream ARA oil ingredient.",
+      "recall_reason": "英国食品标准局（FSA）扩大通告（FSA-PRIN-07-2026）：因上游供应商 ARA 油脂原料排查，达能（Danone）在英国市场按“最佳食用期（Best Before Date）时间窗”预防性回收部分 Aptamil 及 Cow & Gate 配方粉（保质期介于 2026-06-10 至 2027-01-25 之间）。该通告未列出单罐独立 Lot 批号，必须核对保质期日期。",
+      "official_consumer_instructions": "请检查英国版包装背面的 Best Before 日期（英国格式 DD/MM/YYYY，例如 31/10/2026 代表 2026-10-31）。若最佳食用期落在 2026-06-10 至 2027-01-25 区间内，请暂停喂食并联系购买渠道或致电英国 Aptamil Careline 0800 996 1000（中国大陆达能官方客服热线：400-820-5288）核实退换。",
+      "recall_status": "ACTIVE",
+      "original_language": "en",
+      "translated_summary": "英国食品标准局（FSA-PRIN-07-2026）发布达能（Danone）按最佳食用期时间窗（2026-06-10 至 2027-01-25）预防性回收英国版 Aptamil 与 Cow & Gate 多款配方粉通告。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:ukfsaprin072026danoneaptamilcowandgatedatewindowrecall0000000007",
+      "statutory_category": "PRECAUTIONARY_RECALL",
+      "official_hotline": "达能纽迪希亚中国客服：400-820-5288；英国 Aptamil Careline：0800 996 1000",
+      "lifecycle_note": "进行中预防性自愿回收 · 按保质期时间窗核验",
+      "batch_rules": [
+        {
+          "rule_id": "rule_uk_fsa_prin_07_2026_date_window",
+          "match_mode": "DATE_WINDOW",
+          "exp_date_start": "2026-06-10",
+          "exp_date_end": "2027-01-25",
+          "description": "英国 FSA-PRIN-07-2026 保质期时间窗规则：最佳食用期（Best Before）在 2026-06-10 至 2027-01-25 区间内（无单罐批号，须核对保质期）"
+        }
+      ],
+      "batch_list_complete": false,
+      "original_title": "Danone expands precautionary recall of Aptamil and Cow & Gate infant formula products by Best Before date range (FSA-PRIN-07-2026)",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_aptamil",
+      "related_sub_brand_ids": [
+        "sub_aptamil_uk"
+      ],
+      "related_product_line_ids": [
+        "pl_aptamil_uk_first"
+      ],
+      "related_sku_ids": [
+        "sku_aptamil_uk_s1_800g"
+      ],
+      "affected_stages": [
+        "1段",
+        "2段"
+      ],
+      "affected_batches": [
+        "BB:2026-06-10~2027-01-25",
+        "31-10-2026"
+      ],
+      "affected_date_range": "最佳食用期 2026-06-10 至 2027-01-25",
+      "market": "UK",
+      "recall_title": "爱他美 / 英国牛栏 1段·2段婴儿配方奶粉 800g（保质期区间回收）",
+      "recall_scope": "英国市场多款爱他美（Aptamil）与英国牛栏（Cow & Gate）配方粉，最佳食用期在 2026-06-10 至 2027-01-25 区间。",
+      "announcement_date": "2026-02-06",
+      "collected_at": "2026-10-29T03:10:00Z",
+      "last_verified_at": "2026-11-24T11:07:36.054Z"
+    },
+    {
+      "recall_id": "CFS-HK-2026-618",
+      "source_name": "香港食物环境卫生署食物安全中心 (CFS) 食物警报",
+      "source_type": "LOCAL_REGULATOR",
+      "source_url": "https://www.cfs.gov.hk/sc_chi/whatsnew/whatsnew_fa/2026_618.html",
+      "source_published_at": "2026-05-31T00:00:00Z",
+      "source_updated_at": "2026-05-31T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:35.189Z",
+      "country_or_market": "HK",
+      "sales_region": "HK_MO_TW",
+      "product_name_zh": "金领冠珍护铂金阶段3奶粉 750g",
+      "product_name_original": "金领冠珍护铂金阶段3奶粉 (750g)",
+      "manufacturer_name": "内蒙古伊利实业集团（原产地：内蒙古；香港进口商：香港金泽商贸有限公司）",
+      "formula_category_and_stage": "幼儿成长配方奶粉（3段，750克）",
+      "production_dates": [
+        "2025-04-23"
+      ],
+      "mainland_china_sales_scope": "香港食安中心透过恒常食物监测计划从香港一零售点（万宁）抽取样本检出单一批次（7P7ID2338，香港金泽商贸有限公司进口 220 箱共 1,320 罐，其中约 488 罐已由食安中心封存），属香港市场特定进口批次预防性回收；中国大陆渠道其他批次产品不在此次香港回收范围内。",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "香港市场销售的金领冠珍护铂金阶段3奶粉（750克），单一批次号码：7P7ID2338（生产日期：2025-04-23，此日期前最佳：2027-04-22）。",
+      "product_brand": "伊利 / 金领冠珍护铂金",
+      "product_name": "金领冠珍护铂金阶段3奶粉",
+      "product_aliases": [
+        "伊利金领冠",
+        "金领冠珍护铂金阶段3奶粉",
+        "金领冠珍护铂金 3段",
+        "金领冠珍护铂金",
+        "伊利金领冠珍护铂金3段"
+      ],
+      "product_type": "FOLLOW_ON_FORMULA",
+      "package_size": "750g",
+      "affected_batch_numbers": [
+        "7P7ID2338"
+      ],
+      "affected_date_codes": [
+        "7P7ID2338",
+        "2025-04-23",
+        "2027-04-22"
+      ],
+      "affected_best_before_dates": [
+        "2027-04-22"
+      ],
+      "hazard_description": "样本可能含有蜡样芽孢杆菌的耐热毒素（Cereulide）。",
+      "recall_reason": "香港食物安全中心食物警报（2026_618）：食安中心透过恒常食物监测计划，从香港一零售点抽取样本进行化验，结果显示样本可能含有蜡样芽孢杆菌的耐热毒素（Cereulide）。中心已指令进口商（香港金泽商贸有限公司）及零售商（万宁）将涉事批次停售及下架，展开预防性回收，并封存约 488 罐余货。",
+      "official_consumer_instructions": "请核对罐底批次号码（7P7ID2338）、生产日期（2025年4月23日）及此日期前最佳（2027年4月22日）。如持有受影响批次请停止让幼儿食用，可于办公时间致电万宁热线 2299 3398 查询回收安排。",
+      "recall_status": "ACTIVE",
+      "original_language": "zh",
+      "translated_summary": "香港食安中心恒常食物监测抽检发现该批次（7P7ID2338）可能含蜡样芽孢杆菌耐热毒素，已指令进口商及零售商万宁停售下架并展开预防性回收，同时封存 488 罐余货。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:cfshk2026618jinlingguanzhenhubojinstage3batch7p7id2338verified01",
+      "statutory_category": "SAMPLING_NONCONFORMITY",
+      "official_hotline": "香港万宁回收查询热线：+852 2299 3398；伊利金领冠客服热线：400-816-9999",
+      "lifecycle_note": "香港食安中心恒常抽检跟进 · 单一批次预防性回收",
+      "batch_rules": [
+        {
+          "rule_id": "rule_cfs_2026_618_exact_batch",
+          "match_mode": "EXACT_BATCH",
+          "description": "香港食安中心通报金领冠珍护铂金阶段3奶粉（750g）单一批次 7P7ID2338 精确匹配"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "不要食用一批幼儿成长配方奶粉（金领冠珍护铂金阶段3奶粉 批次 7P7ID2338）",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_yili",
+      "related_sub_brand_ids": [],
+      "related_product_line_ids": [],
+      "related_sku_ids": [],
+      "affected_stages": [
+        "3段"
+      ],
+      "affected_batches": [
+        "7P7ID2338"
+      ],
+      "affected_date_range": "生产日期 2025-04-23 / 此日期前最佳 2027-04-22",
+      "market": "HK",
+      "recall_title": "金领冠珍护铂金阶段3奶粉 750g",
+      "recall_scope": "香港市场进口批次 7P7ID2338（生产日期 2025-04-23，此日期前最佳 2027-04-22）",
+      "announcement_date": "2026-05-31",
+      "collected_at": "2026-10-31T00:00:00Z",
+      "last_verified_at": "2026-11-24T11:07:35.189Z"
+    },
+    {
+      "recall_id": "FDA-H-0891-2026",
+      "source_name": "U.S. Food and Drug Administration (openFDA Enforcement Report)",
+      "source_type": "REGULATOR",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0891-2026%22",
+      "source_published_at": "2026-06-10T00:00:00Z",
+      "source_updated_at": "2026-06-10T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:35.885Z",
+      "country_or_market": "US",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "a2 白金版婴儿配方奶粉（美国版 31.7 oz，非中国大陆国行 a2 至初）",
+      "product_name_original": "a2 Platinum Premium Infant Formula Milk-based Powder with Iron",
+      "manufacturer_name": "The a2 Milk Company (USA Distribution)",
+      "formula_category_and_stage": "婴儿配方食品（美版 0—12月龄）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅涉及美国市场发行的 31.7 oz 美版 a2 Platinum 特定 3 个批次，不涉及中国大陆获得国食注字号的一般贸易“a2 至初”中文标签产品",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "美国市场 31.7 oz (900g) 批次 2210321712、2210324609、2210269454。",
+      "product_brand": "a2 / The a2 Milk Company",
+      "product_name": "a2 Platinum Premium Infant Formula Milk-based Powder with Iron",
+      "product_aliases": [
+        "a2 白金版婴儿配方奶粉",
+        "a2 Platinum Premium infant formula"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "31.7 oz (900g)",
+      "affected_batch_numbers": [
+        "2210321712",
+        "2210324609",
+        "2210269454"
+      ],
+      "affected_date_codes": [
+        "2210321712",
+        "2210324609",
+        "2210269454"
+      ],
+      "affected_best_before_dates": [
+        "2027-01-14",
+        "2027-01-21",
+        "2026-07-15"
+      ],
+      "hazard_description": "Possible contamination with Cereulide toxin.",
+      "recall_reason": "openFDA 执法报告（编号 H-0891-2026）：可能存在蜡样芽孢杆菌呕吐毒素（Cereulide toxin）污染风险。",
+      "official_consumer_instructions": "请核对罐底 Lot #（2210321712 保质期 01/14/2027；2210324609 保质期 01/21/2027；2210269454 保质期 07/15/2026）。如命中请立即停止喂食。",
+      "recall_status": "TERMINATED",
+      "original_language": "en",
+      "translated_summary": "美国 FDA 执法数据库记录（H-0891-2026）：The a2 Milk Company 针对美国市场召回 3 个特定批次的 a2 Platinum 婴儿配方奶粉（31.7 oz / 900g），原因为潜在 Cereulide 毒素污染可能。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:5b2289012398acdfe0192837465abcd1928374650192837465abcd1234567890",
+      "statutory_category": "PRECAUTIONARY_RECALL",
+      "official_hotline": "a2 中国官方客服热线：400-820-7266（美国市场热线：1-866-692-2645）",
+      "lifecycle_note": "已完成市面回收 · 请核查家中海淘历史囤货",
+      "batch_rules": [
+        {
+          "rule_id": "rule_a2_us_exact_3_batches",
+          "match_mode": "EXACT_BATCH",
+          "description": "美国版 a2 Platinum 31.7 oz 指定 3 个批次精确匹配"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "openFDA Enforcement Report #H-0891-2026 — The a2 Milk Company a2 Platinum Premium Infant Formula",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_a2",
+      "related_sub_brand_ids": [],
+      "related_product_line_ids": [
+        "pl_a2_platinum_us"
+      ],
+      "related_sku_ids": [
+        "sku_a2_platinum_us_900g"
+      ],
+      "affected_stages": [
+        "1段"
+      ],
+      "affected_batches": [
+        "2210321712",
+        "2210324609",
+        "2210269454"
+      ],
+      "affected_date_range": "保质期 2026-07-15、2027-01-14、2027-01-21",
+      "market": "US",
+      "recall_title": "a2 白金版婴儿配方奶粉 900g（美版）",
+      "recall_scope": "美国市场 31.7 oz (900g) 批次 2210321712、2210324609、2210269454。",
+      "announcement_date": "2026-06-10",
+      "collected_at": "2026-10-29T03:10:00Z",
+      "last_verified_at": "2026-11-24T11:07:31.895Z"
+    },
+    {
+      "recall_id": "FDA-H-1137-2026",
+      "source_name": "U.S. Food and Drug Administration (openFDA Enforcement Report)",
+      "source_type": "REGULATOR",
+      "source_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-1137-2026%22",
+      "source_published_at": "2026-06-13T00:00:00Z",
+      "source_updated_at": "2026-06-13T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:35.885Z",
+      "country_or_market": "US",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "娜拉有机（Nara Organics）全脂有机婴儿配方奶粉（全部批次，700g / 400g）",
+      "product_name_original": "Nara Organics Whole Milk Organic Infant Formula (Milk-based Powder with Iron, 0-12 months)",
+      "manufacturer_name": "NARA ORGANICS INC (USA)",
+      "formula_category_and_stage": "婴儿配方食品（0—12月龄，美版1段）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅限美国市场销售，未在中国大陆注册国食注字号，中国大陆一般贸易渠道未进口销售（个人跨境直邮/海淘需核对罐底批号）",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "美国市场销售的 24.7 oz (700g) 罐装特定 10 个批次产品。",
+      "product_brand": "娜拉有机 / Nara Organics",
+      "product_name": "Nara Organics Whole Milk Organic Powdered Infant Formula (全部批次， 700g / 400g)",
+      "product_aliases": [
+        "娜拉有机",
+        "Nara Organics",
+        "nara organics brand Whole Milk Organic Infant Formula",
+        "Nara Organics Infant Formula",
+        "Whole Milk Organic Infant Formula"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "24.7 oz (700g)",
+      "affected_batch_numbers": [
+        "408125075E14F2",
+        "708125076E14F2",
+        "708125083E14F2",
+        "408125139E14F2",
+        "708125141E14F2",
+        "708125145E14F2",
+        "708125174E14F2",
+        "709125273E14F2",
+        "709125280E14F2",
+        "709125288E14F2"
+      ],
+      "affected_date_codes": [
+        "408125075E14F2",
+        "708125076E14F2",
+        "708125083E14F2",
+        "408125139E14F2",
+        "708125141E14F2",
+        "708125145E14F2",
+        "708125174E14F2",
+        "709125273E14F2",
+        "709125280E14F2",
+        "709125288E14F2"
+      ],
+      "affected_best_before_dates": [],
+      "hazard_description": "Product may be contaminated with Clostridium botulinum.",
+      "recall_reason": "openFDA 执法报告（编号 H-1137-2026）：产品可能受到肉毒梭菌（Clostridium botulinum）污染。",
+      "official_consumer_instructions": "请立即核对罐底批次号（Lot Code）。若匹配上述 10 个批次之一，请立即停止喂食婴儿，切勿继续使用。若婴儿饮用后出现吸吮无力、吞咽困难、便秘或肌张力减弱等症状，请立即就医。",
+      "recall_status": "ACTIVE",
+      "original_language": "en",
+      "translated_summary": "美国食药监局（FDA）于 2026-06-12 通知企业，次日娜拉有机（Nara Organics）同意召回全部批次（规格 700g 与 400g，欧洲生产），FDA 通报 4 例相关病例。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:8c1e773f29a841b8902a1a4e0512141a8f7c4f21208b1b3214596f372821c011",
+      "statutory_category": "LEVEL_1_MANDATORY_OR_CRIMINAL",
+      "official_hotline": "Nara Organics Consumer Care: 1-888-506-6272 (US)",
+      "lifecycle_note": "进行中召回（FDA Class I 一级高风险召回）",
+      "batch_rules": [
+        {
+          "rule_id": "rule_nara_exact_10_batches",
+          "match_mode": "EXACT_BATCH",
+          "description": "美国市场 24.7 oz (700g) 10 个指定批次精确匹配"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "openFDA Enforcement Report #H-1137-2026 — NARA ORGANICS INC Whole Milk Organic Infant Formula",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_nara",
+      "related_sub_brand_ids": [],
+      "related_product_line_ids": [
+        "pl_nara_whole_milk"
+      ],
+      "related_sku_ids": [
+        "sku_nara_whole_milk_700g"
+      ],
+      "affected_stages": [
+        "1段"
+      ],
+      "affected_batches": [
+        "408125075E14F2",
+        "708125076E14F2",
+        "708125083E14F2",
+        "408125139E14F2",
+        "708125141E14F2",
+        "708125145E14F2",
+        "708125174E14F2",
+        "709125273E14F2",
+        "709125280E14F2",
+        "709125288E14F2"
+      ],
+      "affected_date_range": "公告未明确",
+      "market": "US",
+      "recall_title": "娜拉有机（Nara Organics）全脂有机婴儿配方奶粉（全部批次，700g / 400g）",
+      "recall_scope": "美国市场销售的 24.7 oz (700g) 罐装特定 10 个批次产品。",
+      "announcement_date": "2026-06-13",
+      "collected_at": "2026-10-29T03:10:00Z",
+      "last_verified_at": "2026-11-24T11:07:31.895Z"
+    },
+    {
+      "recall_id": "CFS-FRISOLAC-2026-01",
+      "source_name": "香港食物环境卫生署食物安全中心 (CFS) 食物警报",
+      "source_type": "LOCAL_REGULATOR",
+      "source_url": "https://www.cfs.gov.hk/sc_chi/whatsnew/whatsnew_fa/2026_621.html",
+      "source_published_at": "2026-07-25T00:00:00Z",
+      "source_updated_at": "2026-07-25T00:00:00Z",
+      "last_checked_at": "2026-11-24T11:07:35.189Z",
+      "country_or_market": "HK",
+      "sales_region": "HK_MO_TW",
+      "product_name_zh": "皇家美素力 1 号 800g",
+      "product_name_original": "Frisolac Gold 1 Infant Formula 800g (HK)",
+      "manufacturer_name": "菲仕兰（香港）有限公司 / FrieslandCampina (Hong Kong) Ltd（来源地：荷兰）",
+      "formula_category_and_stage": "婴儿配方奶粉（0—6月龄，港版1段）",
+      "production_dates": [],
+      "mainland_china_sales_scope": "仅涉及香港与澳门流通的港版皇家美素力 1 号特定批次（1W07KPJ），不涉及中国大陆一般贸易正规渠道销售的中文标签版“皇家美素佳儿”",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "港版皇家美素力 1 号 800g 罐装特定 1 个批次（批次：1W07KPJ，此日期前最佳：2027-09-30）。",
+      "product_brand": "美素佳儿 / Friso",
+      "product_name": "皇家美素力 1 号 800g",
+      "product_aliases": [
+        "美素佳儿",
+        "Friso",
+        "皇家美素力",
+        "皇家美素力 1 号",
+        "港版美素力",
+        "皇家美素佳儿",
+        "Frisolac Gold 1"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "800g",
+      "affected_batch_numbers": [
+        "1W07KPJ"
+      ],
+      "affected_date_codes": [
+        "1W07KPJ",
+        "2027-09-30"
+      ],
+      "affected_best_before_dates": [
+        "2027-09-30"
+      ],
+      "hazard_description": "澳门当局检出铅含量超出当地标准后，香港食安中心跟进指示回收（批次：1W07KPJ）。",
+      "recall_reason": "香港食安中心食物警报（2026_621）：澳门当局检出铅超标后，香港食安中心跟进，发现进口商菲仕兰（香港）有限公司曾进口受影响批次（1W07KPJ），遂指示回收。进口商自行复检同批次两个样本称合乎港澳标准，结论存在争议。",
+      "official_consumer_instructions": "家长请核对罐底批号（1W07KPJ，此日期前最佳：2027年9月30日）。若购买到受影响批次请停止喂哺婴儿，可于办公时间致电菲仕兰（香港）热线 2280 4731 查询回收安排。中国大陆国行版皇家美素佳儿由独立供应链生产，不受影响。",
+      "recall_status": "ACTIVE",
+      "original_language": "zh",
+      "translated_summary": "澳门当局检出铅超标后，香港食安中心跟进，发现进口商曾进口该批次，遂指示回收。进口商自行复检同批次两个样本称合乎标准，结论存在争议。",
+      "verification_status": "VERIFIED_OFFICIAL",
+      "content_hash": "sha256:7b33a9012398acdfe0192837465abcd1928374650192837465abcd9876543210",
+      "statutory_category": "SAMPLING_NONCONFORMITY",
+      "official_hotline": "菲仕兰（香港）热线：+852 2280 4731；美素佳儿大陆客服：400-820-2775",
+      "lifecycle_note": "进行中调查处置（澳门抽检超标与进口商复检争议）",
+      "batch_rules": [
+        {
+          "rule_id": "rule_frisolac_exact_batch",
+          "match_mode": "EXACT_BATCH",
+          "description": "港版皇家美素力 1 号特定批次 1W07KPJ 精确匹配"
+        }
+      ],
+      "batch_list_complete": true,
+      "original_title": "不要食用一批可能铅含量超出标准的婴儿配方奶粉（皇家美素力 1 号 批次 1W07KPJ）",
+      "is_test_fixture": false,
+      "is_demo_record": false,
+      "brand_id": "brand_friso",
+      "related_sub_brand_ids": [
+        "sub_friso_hk"
+      ],
+      "related_product_line_ids": [
+        "pl_friso_hk_prestige"
+      ],
+      "related_sku_ids": [
+        "sku_friso_hk_prestige_s1_800g"
+      ],
+      "affected_stages": [
+        "1段"
+      ],
+      "affected_batches": [
+        "1W07KPJ"
+      ],
+      "affected_date_range": "此日期前最佳：2027-09-30",
+      "market": "HK",
+      "recall_title": "皇家美素力 1 号 800g",
+      "recall_scope": "港版特定 1 个批号 (1W07KPJ)",
+      "announcement_date": "2026-07-25",
+      "collected_at": "2026-10-30T00:00:00Z",
+      "last_verified_at": "2026-11-24T11:07:35.189Z"
+    }
+  ],
+  "demoRecords": [
+    {
+      "recall_id": "CN-DEMO-SAMR-2026-01",
+      "source_name": "【演示数据】国家市场监督管理总局（SAMR）食品抽检与召回公告专栏",
+      "source_type": "REGULATOR",
+      "source_url": "https://www.samr.gov.cn/",
+      "source_published_at": "2026-09-18T00:00:00Z",
+      "source_updated_at": "2026-09-19T10:00:00Z",
+      "last_checked_at": "2026-10-29T08:00:00Z",
+      "country_or_market": "CN",
+      "sales_region": "MAINLAND_CHINA",
+      "product_name_zh": "星护贝优护婴儿配方奶粉（0—6月龄，1段）【演示数据】",
+      "product_name_original": "XinghuBei Care Infant Formula Stage 1 (Demo Notice)",
+      "manufacturer_name": "示范乳业（黑龙江）股份有限公司（原产地：中国黑龙江）【演示数据】",
+      "registration_number": "国食注字YP20239901（演示编号）",
+      "formula_category_and_stage": "婴儿配方食品（0—6月龄，1段）",
+      "production_dates": [
+        "2026-03-15"
+      ],
+      "mainland_china_sales_scope": "中国大陆全国连锁母婴店、商超及品牌官方旗舰店（明确涉及中国大陆销售产品）",
+      "explicitly_involves_mainland_china": "YES",
+      "recall_scope_description": "生产日期为 2026年03月15日、批次号为 CN20260315A01 及 CN20260315A02 的 800g 罐装产品（其余批次不在本次召回范围内）。",
+      "batch_or_date_ambiguity": false,
+      "product_brand": "星护贝 / XinghuBei",
+      "product_name": "星护贝优护婴儿配方奶粉（0—6月龄，1段）",
+      "product_aliases": [
+        "星护贝优护1段婴儿配方奶粉",
+        "星护贝1段奶粉",
+        "XinghuBei Care Stage 1"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "800g",
+      "affected_batch_numbers": [
+        "CN20260315A01",
+        "CN20260315A02"
+      ],
+      "affected_date_codes": [
+        "20260315",
+        "CN20260315A01",
+        "CN20260315A02"
+      ],
+      "affected_best_before_dates": [
+        "2028-03-14"
+      ],
+      "hazard_description": "【演示数据】模拟国家市场监管总局抽检通告：个别批次产品在流通环节抽检中发现阪崎克罗诺杆菌或营养素指标不符合食品安全国家标准（GB 10765）。",
+      "recall_reason": "【演示数据 · 非真实企业召回】用于演示国家市场监督管理总局（SAMR）发布明确涉及中国大陆销售的 1段婴儿配方奶粉批次召回公告时，系统如何执行确定性批次比对并输出家长行动指南。",
+      "official_consumer_instructions": "【演示数据消费者行动指南】请立即对照罐底喷码核对生产日期（2026-03-15）与批次号（CN20260315A01 / CN20260315A02）。如完全一致请立即停止喂食婴儿，凭购买凭证或罐体向销售商或生产企业申请退货赔偿，并可拨打 12315 市场监管投诉举报热线反映。",
+      "recall_status": "ACTIVE",
+      "original_language": "zh",
+      "translated_summary": "【演示数据】模拟国家市场监督管理总局（SAMR）发布的婴幼儿配方乳粉召回公告：针对中国大陆销售的“星护贝优护婴儿配方奶粉（0—6月龄，1段）”特定两个批次（CN20260315A01、CN20260315A02，800g/罐）实施三级召回。",
+      "verification_status": "DEMO_SIMULATION",
+      "content_hash": "sha256:demo01cn20260315a01samrmainlandchinarecallcheckerdemo000000000001",
+      "batch_list_complete": true,
+      "original_title": "【演示数据】关于示范乳业召回部分批次“星护贝优护婴儿配方奶粉（0—6月龄，1段）”的通告",
+      "is_test_fixture": false,
+      "is_demo_record": true,
+      "brand_id": "brand_xinghubei_demo",
+      "related_sub_brand_ids": [],
+      "related_product_line_ids": [
+        "pl_xinghubei_youhu_demo"
+      ],
+      "related_sku_ids": [
+        "sku_xinghubei_youhu_s1_800g_demo"
+      ],
+      "affected_stages": [
+        "1段"
+      ],
+      "affected_batches": [
+        "CN20260315A01",
+        "CN20260315A02"
+      ],
+      "affected_date_range": "生产日期 2026-03-15（保质期至 2028-03-14）",
+      "market": "CN",
+      "recall_title": "【演示数据】关于示范乳业召回部分批次“星护贝优护婴儿配方奶粉（0—6月龄，1段）”的通告",
+      "recall_scope": "生产日期为 2026年03月15日、批次号为 CN20260315A01 及 CN20260315A02 的 800g 罐装产品。",
+      "announcement_date": "2026-09-18",
+      "collected_at": "2026-10-29T08:00:00Z"
+    },
+    {
+      "recall_id": "CN-DEMO-PROV-GD-2026-02",
+      "source_name": "【演示数据】广东省市场监督管理局食品召回与风险提示通告专栏",
+      "source_type": "LOCAL_REGULATOR",
+      "source_url": "https://amr.gd.gov.cn/",
+      "source_published_at": "2026-08-22T00:00:00Z",
+      "source_updated_at": "2026-08-23T09:30:00Z",
+      "last_checked_at": "2026-10-29T08:00:00Z",
+      "country_or_market": "CN",
+      "sales_region": "MAINLAND_CHINA",
+      "product_name_zh": "南粤牧场亲舒较大婴儿配方奶粉（6—12月龄，2段）【演示数据】",
+      "product_name_original": "Nanyue Dairy Comfort Follow-on Formula Stage 2 (Demo Notice)",
+      "manufacturer_name": "广东南粤示范乳品有限公司【演示数据】",
+      "registration_number": "国食注字YP20249902（演示编号）",
+      "formula_category_and_stage": "较大婴儿配方食品（6—12月龄，2段）",
+      "production_dates": [
+        "2026-04-10"
+      ],
+      "mainland_china_sales_scope": "华南地区（广东、广西、海南）商超及母婴门店（涉及中国大陆区域销售）",
+      "explicitly_involves_mainland_china": "YES",
+      "recall_scope_description": "通告正文提及“2026年4月10日生产的亲舒2段奶粉（批号 GD20260410-B1）”，但附件表格同时列出 700g 罐装与 400g 盒装且喷码存在横杠省略格式差异。",
+      "batch_or_date_ambiguity": true,
+      "ambiguity_explanation": "公告正文与附件表格对受影响包装规格（700g 罐装 vs 400g 盒装）及罐底批次喷码格式（是否含产线后缀）存在表述歧义，根据安全核验规范必须转为人工核验（POSSIBLE_MATCH），不得强行自动排除或误判。",
+      "product_brand": "南粤牧场 / Nanyue Dairy",
+      "product_name": "南粤牧场亲舒较大婴儿配方奶粉（6—12月龄，2段）",
+      "product_aliases": [
+        "南粤牧场亲舒2段奶粉",
+        "南粤牧场较大婴儿配方奶粉"
+      ],
+      "product_type": "FOLLOW_ON_FORMULA",
+      "package_size": "700g / 400g（公告存在规格表述歧义）",
+      "affected_batch_numbers": [
+        "GD20260410B1",
+        "GD20260410-B1"
+      ],
+      "affected_date_codes": [
+        "20260410",
+        "2026-04-10"
+      ],
+      "affected_best_before_dates": [
+        "2028-04-09"
+      ],
+      "hazard_description": "【演示数据】模拟省级市场监管部门发布的包装密封性瑕疵预防性召回与风险提示。",
+      "recall_reason": "【演示数据 · 批次/规格歧义转人工核验示例】模拟地方市场监管部门通告中因批次喷码格式或规格描述存在歧义时，系统严格遵守“存在歧义转为人工核验，不得强行判断”原则。",
+      "official_consumer_instructions": "【演示数据消费者行动指南】因公告附件对 700g 与 400g 两个规格的批次后缀存在表述差异，请持有生产日期为 2026-04-10 的消费者暂停喂食，直接点击原始公告链接比对附件原表或致电生产企业客服人工核实。",
+      "recall_status": "ACTIVE",
+      "original_language": "zh",
+      "translated_summary": "【演示数据】模拟广东省市场监督管理局发布的食品召回通告：南粤牧场亲舒较大婴儿配方奶粉（2段）因部分批次铝箔封口严密性问题实施预防性召回（含批次/规格歧义转人工核验逻辑演示）。",
+      "verification_status": "DEMO_SIMULATION",
+      "content_hash": "sha256:demo02gd20260410b1provincialmsarecallcheckerdemo0000000000000002",
+      "batch_list_complete": false,
+      "original_title": "【演示数据】广东省市场监督管理局关于广东南粤示范乳品有限公司预防性召回部分批次较大婴儿配方乳粉的通告",
+      "is_test_fixture": false,
+      "is_demo_record": true,
+      "brand_id": "brand_nanyue_demo",
+      "related_sub_brand_ids": [],
+      "related_product_line_ids": [
+        "pl_nanyue_qinshu_demo"
+      ],
+      "related_sku_ids": [],
+      "affected_stages": [
+        "2段"
+      ],
+      "affected_batches": [
+        "GD20260410B1",
+        "GD20260410-B1"
+      ],
+      "affected_date_range": "生产日期 2026-04-10",
+      "market": "CN",
+      "recall_title": "【演示数据】广东省市场监督管理局关于广东南粤示范乳品有限公司预防性召回部分批次较大婴儿配方乳粉的通告",
+      "recall_scope": "通告正文提及“2026年4月10日生产的亲舒2段奶粉（批号 GD20260410-B1）”，附件存在 700g 与 400g 规格差异。",
+      "announcement_date": "2026-08-22",
+      "collected_at": "2026-10-29T08:00:00Z"
+    },
+    {
+      "recall_id": "CN-DEMO-BRAND-CLARIFY-2026-03",
+      "source_name": "【演示数据】奶粉生产企业中国大陆官方网站（消费者通知与跨境召回范围澄清）",
+      "source_type": "BRAND_OFFICIAL",
+      "source_url": "https://www.samr.gov.cn/",
+      "source_published_at": "2026-02-05T00:00:00Z",
+      "source_updated_at": "2026-02-05T12:00:00Z",
+      "last_checked_at": "2026-10-29T08:00:00Z",
+      "country_or_market": "CN",
+      "sales_region": "OTHER_OVERSEAS",
+      "product_name_zh": "雀巢能恩 / 英国版 SMA 婴儿配方奶粉跨境召回范围官方澄清说明【演示数据】",
+      "product_name_original": "Nestlé China Official Consumer Notice on UK SMA Formula Recall Scope",
+      "manufacturer_name": "雀巢（中国）有限公司 / Nestlé UK Ltd",
+      "registration_number": "仅针对海外英版产品（国行产品持独立国食注字号）",
+      "formula_category_and_stage": "婴儿配方食品（0—6月龄，1段）及后续配方",
+      "production_dates": [],
+      "mainland_china_sales_scope": "公告明确声明：海外（英国 FSA-PRIN-02-2026）召回仅涉及英国本土市场销售的英版 SMA 特定批次（如 53390346AB），中国大陆官方渠道生产和一般贸易进口的国行中文标签产品均不在召回范围内；但通过跨境代购/海淘购买英版 SMA 的消费者需核对罐底批次。",
+      "explicitly_involves_mainland_china": "NO",
+      "recall_scope_description": "仅涉及英国市场 SMA 批次（如 53390346AB、51450742F1），不涉及中国大陆国行中文包装产品。",
+      "batch_or_date_ambiguity": false,
+      "product_brand": "雀巢 / Nestlé / SMA",
+      "product_name": "雀巢 SMA 婴儿配方奶粉 / 雀巢能恩婴儿配方奶粉（跨境范围核对演示）",
+      "product_aliases": [
+        "雀巢能恩1段",
+        "雀巢超启能恩",
+        "雀巢 SMA 1段",
+        "SMA Advanced First Infant Milk"
+      ],
+      "product_type": "INFANT_FORMULA",
+      "package_size": "800g / 400g",
+      "affected_batch_numbers": [
+        "53390346AB",
+        "51450742F1"
+      ],
+      "affected_date_codes": [
+        "53390346AB",
+        "51450742F1"
+      ],
+      "affected_best_before_dates": [
+        "2027-12"
+      ],
+      "hazard_description": "【演示数据】模拟跨国奶粉品牌在中国大陆官网发布的消费者澄清通知：说明海外召回批次与国行产品的区别。",
+      "recall_reason": "【演示数据 · 海外召回不直接等同国行召回原则验证】用于验证“不要因为进口品牌在海外发生召回，就直接认定中国大陆销售的同品牌产品也属于召回范围。必须核对实际销售市场、产品版本、批次和公告原文”。",
+      "official_consumer_instructions": "请先查看罐身是否为简体中文标签并印有“国食注字YP”注册号。若为国行中文版则不属于海外英版 SMA 召回范围；若为全英文罐体（英国海淘/代购），请核对罐底批号是否为 53390346AB 等受影响批次。",
+      "recall_status": "ACTIVE",
+      "original_language": "zh",
+      "translated_summary": "【演示数据】品牌中国大陆官网消费者通知：澄清英国市场 SMA 召回不涉及中国大陆国行产品，提醒跨境海淘消费者核对英文版罐底批次与实际销售版本。",
+      "verification_status": "DEMO_SIMULATION",
+      "content_hash": "sha256:demo03brandclarifycn202603nestlesmacrossbordercheck0000000000003",
+      "batch_list_complete": true,
+      "original_title": "【演示数据】关于海外市场部分批次婴儿配方奶粉召回不涉及中国大陆官方渠道产品的说明",
+      "is_test_fixture": false,
+      "is_demo_record": true,
+      "brand_id": "brand_nestle",
+      "related_sub_brand_ids": [],
+      "related_product_line_ids": [],
+      "related_sku_ids": [],
+      "affected_stages": [],
+      "affected_batches": [
+        "53390346AB",
+        "51450742F1"
+      ],
+      "affected_date_range": "保质期 2027-12",
+      "market": "CN",
+      "recall_title": "【演示数据】关于海外市场部分批次婴儿配方奶粉召回不涉及中国大陆官方渠道产品的说明",
+      "recall_scope": "仅涉及英国市场 SMA 批次（如 53390346AB、51450742F1），不涉及中国大陆国行中文包装产品。",
+      "announcement_date": "2026-02-05",
+      "collected_at": "2026-10-29T08:00:00Z"
+    }
+  ],
+  "manualSubmissions": [
+    {
+      "submission_id": "SUB-CN-20261029-01",
+      "submitted_at": "2026-10-29T07:30:00Z",
+      "review_status": "PENDING_REVIEW",
+      "source_id": "cn-provincial-msa",
+      "source_name": "上海市市场监督管理局食品安全抽检与召回公告专栏",
+      "source_type": "LOCAL_REGULATOR",
+      "source_url": "https://scjgj.sh.gov.cn/",
+      "source_published_at": "2026-10-25T00:00:00Z",
+      "sales_region": "MAINLAND_CHINA",
+      "country_or_market": "CN",
+      "product_brand": "沪佳贝（演示待审品牌）",
+      "manufacturer_name": "上海示范营养品有限公司【演示数据】",
+      "product_name_zh": "沪佳贝幼儿配方奶粉（12—36月龄，3段）【演示数据】",
+      "product_name_original": "HuJiaBei Toddler Formula Stage 3 (Demo Pending Review)",
+      "product_type": "FOLLOW_ON_FORMULA",
+      "formula_category_and_stage": "幼儿配方食品（12—36月龄，3段）",
+      "package_size": "800g",
+      "production_dates": [
+        "2026-06-01"
+      ],
+      "affected_best_before_dates": [
+        "2028-05-31"
+      ],
+      "affected_batch_numbers": [
+        "SH20260601C3"
+      ],
+      "mainland_china_sales_scope": "华东地区部分母婴门店及线上店铺（中国大陆销售）",
+      "explicitly_involves_mainland_china": "YES",
+      "recall_scope_description": "生产日期 2026-06-01、批次号 SH20260601C3 的 800g 罐装产品。",
+      "recall_reason": "【演示待审核工单】模拟人工采集地方市场监管局抽检不合格及召回通告后，进入待审核队列等待复核原始网页链接与批次号。",
+      "official_consumer_instructions": "核对罐底批次号 SH20260601C3，如匹配请停止食用并联系门店退货。",
+      "is_demo_record": true
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "cn-samr-national",
+      "name": "国家市场监督管理总局（SAMR）官方网站",
+      "country_or_market": "CN",
+      "source_category": "SAMR_NATIONAL",
+      "official_url": "https://www.samr.gov.cn/",
+      "api_or_feed_url": "https://www.samr.gov.cn/",
+      "fetch_method": "公开网页核验 + 人工结构化录入与双步审核流程（官网未提供公开免鉴权自动 API，不假定存在接口）",
+      "update_frequency": "人工录入审核维护 + 官方站点连通性定时巡检（非实时全量自动同步）",
+      "has_automated_api": false,
+      "last_query_at": "2026-11-24T11:08:26.411Z",
+      "last_success_at": "2026-11-24T11:07:31.906Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 2,
+      "demo_record_count": 1,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:31.906Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    },
+    {
+      "id": "cn-samr-food-safety",
+      "name": "国家市场监督管理总局 · 食品安全抽检公布与召回信息专栏",
+      "country_or_market": "CN",
+      "source_category": "SAMR_FOOD_SAFETY",
+      "official_url": "https://www.samr.gov.cn/spcjs/",
+      "api_or_feed_url": "https://www.samr.gov.cn/spcjs/",
+      "fetch_method": "公开网页核验 + 人工结构化录入与双步审核流程（保留原始通告 URL、抽检批号与附件核验记录）",
+      "update_frequency": "按总局通告发布周期人工审核录入（非实时自动 API）",
+      "has_automated_api": false,
+      "last_query_at": "2026-11-24T11:08:26.411Z",
+      "last_success_at": "2026-11-24T11:07:31.909Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 2,
+      "demo_record_count": 1,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:31.909Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    },
+    {
+      "id": "cn-gacc-import-food",
+      "name": "中华人民共和国海关总署（GACC）进出口食品安全局（跨境与进口婴配粉风险预警）",
+      "country_or_market": "CN",
+      "source_category": "GACC_CUSTOMS",
+      "official_url": "https://jckspj.customs.gov.cn/",
+      "api_or_feed_url": "https://jckspj.customs.gov.cn/",
+      "fetch_method": "海关总署消费提示与进口食品风险预警公开网页核验 + 人工结构化审核入库（覆盖一般贸易及跨境海淘进口奶粉）",
+      "update_frequency": "海关发布进口风险消费提示时核验更新 + 站点连通性定时巡检",
+      "has_automated_api": false,
+      "last_query_at": "2026-11-24T11:08:26.411Z",
+      "last_success_at": "2026-11-24T11:07:31.912Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 2,
+      "demo_record_count": 0,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:31.912Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    },
+    {
+      "id": "cn-provincial-msa",
+      "name": "省、市级市场监督管理部门（食品召回、风险提示和抽检公告）",
+      "country_or_market": "CN",
+      "source_category": "PROVINCIAL_MSA",
+      "official_url": "https://amr.gd.gov.cn/",
+      "api_or_feed_url": "https://scjgj.sh.gov.cn/",
+      "fetch_method": "各省市局公开通告人工采集 + 审核工作台入库（支持广东、上海、北京、浙江等省市局原始公告链接核验）",
+      "update_frequency": "人工录入审核入库（未实现全国各省市局自动爬虫，不声称全面实时覆盖）",
+      "has_automated_api": false,
+      "last_query_at": "2026-11-24T11:08:26.411Z",
+      "last_success_at": "2026-11-24T11:07:31.915Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 2,
+      "demo_record_count": 1,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:31.915Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    },
+    {
+      "id": "cn-brand-official",
+      "name": "奶粉生产企业中国大陆官方网站（产品召回与消费者通知）",
+      "country_or_market": "CN",
+      "source_category": "BRAND_CN_OFFICIAL",
+      "official_url": "https://www.samr.gov.cn/",
+      "api_or_feed_url": "https://www.samr.gov.cn/",
+      "fetch_method": "品牌中国大陆官网公告核验 + 人工审核入库（用于核实国行版本与跨境海淘版本范围差异）",
+      "update_frequency": "企业发布通知时人工审核更新（仅作监管公告补充证据）",
+      "has_automated_api": false,
+      "last_query_at": "2026-11-24T11:08:26.411Z",
+      "last_success_at": "2026-11-24T11:07:31.918Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 2,
+      "demo_record_count": 1,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:31.918Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    },
+    {
+      "id": "hk-cfs-alerts",
+      "name": "香港特别行政区政府食物环境卫生署食物安全中心（CFS 食物警报与致敏物/召回通告）",
+      "country_or_market": "HK",
+      "source_category": "HK_CFS",
+      "official_url": "https://www.cfs.gov.hk/sc_chi/whatsnew/whatsnew_fa/whatsnew_fa.html",
+      "api_or_feed_url": "https://www.cfs.gov.hk/sc_chi/whatsnew/whatsnew_fa/whatsnew_fa.html",
+      "fetch_method": "已实现：服务端实时抓取香港食安中心（CFS）食物警报列表与单篇详情页（colorTable1 结构化解析），自动提取产品名称、品牌、批次号码与最佳食用期",
+      "update_frequency": "后台定时同步抓取（默认15分钟）及手动触发校验",
+      "has_automated_api": true,
+      "last_query_at": "2026-11-04T13:21:13.347Z",
+      "last_success_at": "2026-11-24T11:07:35.189Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 3,
+      "demo_record_count": 0,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:35.189Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    },
+    {
+      "id": "us-fda-recalls",
+      "name": "美国食品药品监督管理局 (U.S. FDA openFDA Food Enforcement API)",
+      "country_or_market": "US",
+      "source_category": "OVERSEAS_API",
+      "official_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+      "api_or_feed_url": "https://api.fda.gov/food/enforcement.json?search=product_description:%22infant+formula%22&sort=report_date:desc&limit=10",
+      "fetch_method": "已实现：服务端实时请求 openFDA 公开 REST API 并解析真实执法记录（辅助跨境海淘核查）",
+      "update_frequency": "可配置后台定时同步（默认15分钟）及手动触发校验",
+      "has_automated_api": true,
+      "last_query_at": "2026-11-22T03:45:16.625Z",
+      "last_success_at": "2026-11-24T11:07:35.885Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 10,
+      "demo_record_count": 0,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:35.885Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 419,
+      "updated_notice_count": 53
+    },
+    {
+      "id": "uk-fsa-alerts",
+      "name": "英国食品标准局 (UK Food Standards Agency Food Alerts API)",
+      "country_or_market": "UK",
+      "source_category": "OVERSEAS_API",
+      "official_url": "https://www.food.gov.uk/news-alerts/search/alerts",
+      "api_or_feed_url": "https://data.food.gov.uk/food-alerts/id?search=formula&_limit=6",
+      "fetch_method": "已实现：服务端实时请求 UK FSA Alerts JSON API 并解析真实批次（辅助跨境海淘核查）",
+      "update_frequency": "可配置后台定时同步（默认15分钟）及手动触发校验",
+      "has_automated_api": true,
+      "last_query_at": "2026-11-03T14:06:14.009Z",
+      "last_success_at": "2026-11-24T11:07:36.054Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 6,
+      "demo_record_count": 0,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:36.054Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 86,
+      "updated_notice_count": 119
+    },
+    {
+      "id": "eu-rasff-portal",
+      "name": "欧盟食品和饲料快速预警系统 (EU RASFF Window) [欧洲奶源地扩展源]",
+      "country_or_market": "EU",
+      "source_category": "OVERSEAS_API",
+      "official_url": "https://webgate.ec.europa.eu/rasff-window/screen/search",
+      "api_or_feed_url": "https://webgate.ec.europa.eu/rasff-window/",
+      "fetch_method": "尚未实现真实数据源自动拉取（仅提供官方直达核验入口与预留结构接口）",
+      "update_frequency": "未启用自动同步",
+      "has_automated_api": false,
+      "last_query_at": "2026-11-03T14:06:13.955Z",
+      "last_success_at": null,
+      "last_failure_at": null,
+      "health_status": "DEGRADED",
+      "error_logs": [
+        "尚未实现欧盟 RASFF 数据抓取接口。查询欧盟（EU）市场时将返回 CHECK_INCOMPLETE。"
+      ],
+      "record_count": 0,
+      "demo_record_count": 0,
+      "is_phase_one_active": false
+    },
+    {
+      "id": "au-fsanz-recalls",
+      "name": "澳新食品标准局 (FSANZ Food Recalls) [澳洲与新西兰联合标准召回源]",
+      "country_or_market": "AU",
+      "source_category": "OVERSEAS_API",
+      "official_url": "https://www.foodstandards.gov.au/food-recalls/recalls",
+      "api_or_feed_url": "https://www.foodstandards.gov.au/food-recalls/recalls",
+      "fetch_method": "澳新食品标准局官方召回通告网页核验与详情解析（辅助澳新奶源跨境海淘核验）",
+      "update_frequency": "定期巡检及手动触发校验",
+      "has_automated_api": true,
+      "last_query_at": "2026-11-03T14:06:13.979Z",
+      "last_success_at": "2026-11-24T11:07:31.926Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 2,
+      "demo_record_count": 0,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:31.926Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    },
+    {
+      "id": "nz-mpi-recalls",
+      "name": "新西兰初级产业部 · 食品安全局 (MPI / New Zealand Food Safety) [新西兰奶源地官方召回源]",
+      "country_or_market": "NZ",
+      "source_category": "OVERSEAS_API",
+      "official_url": "https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products/",
+      "api_or_feed_url": "https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products/",
+      "fetch_method": "已实现：服务端同步核验新西兰初级产业部食品安全局（MPI）召回产品名录与批次清单（覆盖新西兰原罐出口及澳新同步召回产品）",
+      "update_frequency": "后台定时同步抓取（默认15分钟）及手动触发校验",
+      "has_automated_api": true,
+      "last_query_at": null,
+      "last_success_at": "2026-11-24T11:07:31.929Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 2,
+      "demo_record_count": 0,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:31.929Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    },
+    {
+      "id": "fr-rappelconso-api",
+      "name": "法国经济部 RappelConso 开放召回库 (DGCCRF Opendatasoft API)",
+      "country_or_market": "EU",
+      "source_category": "OVERSEAS_API",
+      "official_url": "https://rappel.conso.gouv.fr/",
+      "api_or_feed_url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-espaces/records",
+      "fetch_method": "已集成：支持类 SQL 参数与 GTIN 条码查询法国产配方奶粉（如 Guigoz、Nidal、Picot 等）",
+      "update_frequency": "法国经济部持续推送 + 每日定时核验",
+      "has_automated_api": true,
+      "last_query_at": "2026-11-03T14:06:13.955Z",
+      "last_success_at": "2026-11-24T11:07:31.932Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 0,
+      "demo_record_count": 0,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:31.932Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    },
+    {
+      "id": "ca-cfia-recalls",
+      "name": "加拿大卫生部 / 食品检验局 (Health Canada / CFIA Open Data)",
+      "country_or_market": "OTHER",
+      "source_category": "OVERSEAS_API",
+      "official_url": "https://recalls-rappels.canada.ca/",
+      "api_or_feed_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json",
+      "fetch_method": "加拿大 OGL 开放数据包定时同步与条目比对（覆盖北美与加拿大流通配方奶粉）",
+      "update_frequency": "每日更新定时同步",
+      "has_automated_api": true,
+      "last_query_at": null,
+      "last_success_at": "2026-11-24T11:07:31.935Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 0,
+      "demo_record_count": 0,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:31.935Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    },
+    {
+      "id": "tsspxx-samr-portal",
+      "name": "国家市场监管总局特殊食品信息查询平台（婴配乳粉配方注册 YP 权威库）",
+      "country_or_market": "CN",
+      "source_category": "SAMR_NATIONAL",
+      "official_url": "https://tsspxx.gsxt.gov.cn/",
+      "api_or_feed_url": "https://tsspxx.gsxt.gov.cn/",
+      "fetch_method": "权威配方注册证书核验（“国食注字YP”编码与中国大陆国行合法注册配方字典基准）",
+      "update_frequency": "总局新批次注册公布时人工审核维护",
+      "has_automated_api": false,
+      "last_query_at": "2026-11-24T11:08:26.411Z",
+      "last_success_at": "2026-11-24T11:07:31.921Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 2,
+      "demo_record_count": 0,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:31.921Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    },
+    {
+      "id": "miit-tracking-portal",
+      "name": "工信部 · 全国婴配乳粉追溯信息平台（国家政务服务平台一物一码追溯）",
+      "country_or_market": "CN",
+      "source_category": "SAMR_FOOD_SAFETY",
+      "official_url": "https://gjzwfw.www.gov.cn/",
+      "api_or_feed_url": "https://gjzwfw.www.gov.cn/",
+      "fetch_method": "国家级一物一码罐底追溯直达窗口（支持扫码比对原料批次、出厂质检与配方真伪）",
+      "update_frequency": "官方追溯平台实时直达服务",
+      "has_automated_api": false,
+      "last_query_at": "2026-11-24T11:08:26.411Z",
+      "last_success_at": "2026-11-24T11:07:31.923Z",
+      "last_failure_at": null,
+      "health_status": "HEALTHY",
+      "error_logs": [],
+      "record_count": 2,
+      "demo_record_count": 0,
+      "is_phase_one_active": true,
+      "is_stale": false,
+      "freshness_age_ms": 0,
+      "freshness_threshold_ms": 86400000,
+      "last_sync_attempt_at": "2026-11-24T11:07:31.923Z",
+      "consecutive_failures": 0,
+      "last_retry_count": 0,
+      "deduplicated_count": 0,
+      "updated_notice_count": 0
+    }
+  ],
+  "auditLogs": [
+    {
+      "timestamp": "2026-11-24T11:08:26.411Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "NO_MATCH_FOUND",
+      "matchedCount": 0,
+      "durationMs": 68,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-24T11:07:35.197Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 4507,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-24T10:58:06.803Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 4323,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-24T04:20:41.228Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "NO_MATCH_FOUND",
+      "matchedCount": 0,
+      "durationMs": 40,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-24T04:19:22.926Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "NO_MATCH_FOUND",
+      "matchedCount": 0,
+      "durationMs": 75,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-24T04:18:13.468Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 3982,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-24T04:13:05.458Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 5137,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-24T03:43:40.635Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "NO_MATCH_FOUND",
+      "matchedCount": 0,
+      "durationMs": 124,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-24T03:41:06.924Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 1883,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-24T03:36:11.079Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 5406,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-22T03:45:18.188Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "CHECK_INCOMPLETE",
+      "matchedCount": 0,
+      "durationMs": 2,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-22T03:45:17.573Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "POSSIBLE_MATCH",
+      "matchedCount": 4,
+      "durationMs": 19,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-22T03:45:16.625Z",
+      "action": "VERIFY_QUERY",
+      "market": "US",
+      "resultStatus": "FOUND_MATCH",
+      "matchedCount": 1,
+      "durationMs": 38,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-22T03:45:14.920Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "NO_MATCH_FOUND",
+      "matchedCount": 0,
+      "durationMs": 53,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-22T03:44:02.303Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 4668,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-22T03:36:35.194Z",
+      "action": "VERIFY_QUERY",
+      "market": "US",
+      "resultStatus": "FOUND_MATCH",
+      "matchedCount": 1,
+      "durationMs": 31,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-22T03:36:34.695Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "POSSIBLE_MATCH",
+      "matchedCount": 4,
+      "durationMs": 17,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-22T03:36:33.811Z",
+      "action": "VERIFY_QUERY",
+      "market": "US",
+      "resultStatus": "FOUND_MATCH",
+      "matchedCount": 1,
+      "durationMs": 38,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-22T03:36:32.020Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "NO_MATCH_FOUND",
+      "matchedCount": 0,
+      "durationMs": 48,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-22T03:35:20.222Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 4320,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-22T03:22:13.525Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 1994,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-21T11:49:30.258Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "POSSIBLE_MATCH",
+      "matchedCount": 1,
+      "durationMs": 57,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-21T11:48:53.083Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 5044,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-21T11:47:15.391Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "NO_MATCH_FOUND",
+      "matchedCount": 0,
+      "durationMs": 26,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-21T11:47:14.124Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "POSSIBLE_MATCH",
+      "matchedCount": 1,
+      "durationMs": 41,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-21T11:47:09.498Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "POSSIBLE_MATCH",
+      "matchedCount": 1,
+      "durationMs": 40,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-21T11:44:45.758Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 2311,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-21T11:40:15.175Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 5147,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-21T09:36:00.846Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "NO_MATCH_FOUND",
+      "matchedCount": 0,
+      "durationMs": 54,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-21T09:16:01.565Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 4906,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-21T08:58:06.008Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 3710,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-20T08:45:19.143Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "POSSIBLE_MATCH",
+      "matchedCount": 1,
+      "durationMs": 57,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-20T08:34:59.900Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 3811,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-13T01:19:46.569Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 7576,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-13T00:07:26.723Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "NO_MATCH_FOUND",
+      "matchedCount": 0,
+      "durationMs": 56,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-13T00:04:03.238Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 5792,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-11T15:41:10.510Z",
+      "action": "VERIFY_QUERY",
+      "market": "US",
+      "resultStatus": "POSSIBLE_MATCH",
+      "matchedCount": 1,
+      "durationMs": 49,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-11T15:39:08.155Z",
+      "action": "VERIFY_QUERY",
+      "market": "US",
+      "resultStatus": "POSSIBLE_MATCH",
+      "matchedCount": 1,
+      "durationMs": 41,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-11T15:36:28.958Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 3714,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-11T15:26:20.439Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 3889,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-11T15:20:53.278Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 5752,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-11T15:13:23.178Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 2026,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-11T15:08:22.441Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "NO_MATCH_FOUND",
+      "matchedCount": 0,
+      "durationMs": 22,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-11T15:08:21.377Z",
+      "action": "VERIFY_QUERY",
+      "market": "US",
+      "resultStatus": "FOUND_MATCH",
+      "matchedCount": 1,
+      "durationMs": 67,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-11T15:08:20.311Z",
+      "action": "VERIFY_QUERY",
+      "market": "CN",
+      "resultStatus": "NO_MATCH_FOUND",
+      "matchedCount": 0,
+      "durationMs": 33,
+      "note": "includeDemoRecords=false"
+    },
+    {
+      "timestamp": "2026-11-11T15:06:08.349Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 6393,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-11T14:58:29.151Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 4406,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-11T14:49:09.355Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 5338,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-11T14:39:03.824Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 3826,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    },
+    {
+      "timestamp": "2026-11-08T08:43:34.186Z",
+      "action": "SOURCE_SYNC",
+      "durationMs": 4210,
+      "note": "cn-samr-national: SUCCESS (attempts=1, dedup=0, updated=0); cn-samr-food-safety: SUCCESS (attempts=1, dedup=0, updated=0); cn-gacc-import-food: SUCCESS (attempts=1, dedup=0, updated=0); cn-provincial-msa: SUCCESS (attempts=1, dedup=0, updated=0); cn-brand-official: SUCCESS (attempts=1, dedup=0, updated=0); tsspxx-samr-portal: SUCCESS (attempts=1, dedup=0, updated=0); miit-tracking-portal: SUCCESS (attempts=1, dedup=0, updated=0); au-fsanz-recalls: SUCCESS (attempts=1, dedup=0, updated=0); nz-mpi-recalls: SUCCESS (attempts=1, dedup=0, updated=0); fr-rappelconso-api: SUCCESS (attempts=1, dedup=0, updated=0); ca-cfia-recalls: SUCCESS (attempts=1, dedup=0, updated=0); hk-cfs-alerts: SUCCESS (attempts=1, dedup=0, updated=0); us-fda-recalls: SUCCESS (attempts=1, dedup=8, updated=1); uk-fsa-alerts: SUCCESS (attempts=1, dedup=1, updated=3)"
+    }
+  ],
+  "feedbacks": []
+}

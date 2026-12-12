@@ -1,0 +1,199 @@
+/* ============================================================
+   奶粉批次自查 · 设计令牌 v1.0
+   2026-11-04
+
+   用法：整份引入，或在目标平台里把 :root 段替换成变量映射。
+   命名原则：
+     - 原始色板（--p-*）只在本文件内部使用，组件不要直接引用
+     - 语义层（--bg / --ink / --recall ...）是唯一对外契约
+     - 与现有站点同名，便于原地替换；新增令牌向后兼容
+   ============================================================ */
+
+:root {
+  /* ---------- 1. 原始色板（内部用，勿直接引用） ---------- */
+  --p-paper: #f5f4ef;
+  --p-white: #ffffff;
+  --p-offwhite: #fcfbf8;
+  --p-offwhite-2: #fbfaf6;
+  --p-offwhite-3: #f7f5ee;
+  --p-ink: #1b1a17;
+  --p-ink-soft: #3f3c35;
+  --p-gray: #6b6862;
+  --p-gray-light: #8f8b81;
+  --p-line: #e6e2d8;
+  --p-line-strong: #c9c2b2;
+
+  --p-green-900: #1a3529;
+  --p-green-800: #24483a;
+  --p-green-100: #e8f1ea;
+  --p-green-700: #245c40;
+
+  --p-red-700: #b3261e;
+  --p-red-50: #fcf0ed;
+  --p-red-200: #e9c8bf;
+
+  --p-amber-800: #8a5a00;
+  --p-amber-50: #fcf4e3;
+  --p-amber-200: #e9d6a9;
+  --p-amber-100: #fbf1dc;
+  --p-amber-700: #7a5200;
+
+  --p-teal-700: #1f6b4f;
+  --p-teal-50: #edf5ef;
+  --p-teal-200: #c6dccb;
+
+  --p-stone-100: #eeece5;
+  --p-stone-600: #5f5b52;
+  --p-stone-200: #ddd8cc;
+  --p-slate-100: #eef1f4;
+  --p-slate-600: #4a5560;
+  --p-slate-200: #d6dde3;
+
+  /* ---------- 2. 语义色：背景与表面 ---------- */
+  --bg: var(--p-paper);          /* 页面底色：暖纸白，不用纯白 */
+  --card: var(--p-white);        /* 卡片/弹层 */
+  --surface-sunken: var(--p-offwhite);   /* 输入框、胶囊、面板 */
+  --surface-quiet: var(--p-offwhite-2);  /* 搜索框、提示行 */
+  --surface-hover: var(--p-offwhite-3);  /* 胶囊/列表行 hover */
+
+  /* ---------- 3. 语义色：文字 ---------- */
+  --ink: var(--p-ink);           /* 主文字，暖黑，不用 #000 */
+  --body-soft: var(--p-ink-soft);/* 色块内的正文 */
+  --muted: var(--p-gray);        /* 次要信息、字段名、日期 */
+  --placeholder: var(--p-gray-light); /* 占位符，3.3:1，刻意不做到 4.5 */
+  --on-brand: #ffffff;
+
+  /* ---------- 4. 语义色：描边 ---------- */
+  --line: var(--p-line);         /* 默认 1px 描边，极低对比 */
+  --line-strong: var(--p-line-strong); /* hover / 强调描边 */
+
+  /* ---------- 5. 品牌 ---------- */
+  --brand: var(--p-green-800);
+  --brand-dark: var(--p-green-900);
+  --brand-soft: var(--p-green-100);
+  --brand-soft-ink: var(--p-green-700);
+
+  /* ---------- 6. 判定三态（核心） ----------
+     每一态都是 fg / bg / line 三件套，必须成组使用。
+     禁止只取 fg 或只取 bg，否则语义会串。 */
+  --recall: var(--p-red-700);
+  --recall-bg: var(--p-red-50);
+  --recall-line: var(--p-red-200);
+
+  --review: var(--p-amber-800);
+  --review-bg: var(--p-amber-50);
+  --review-line: var(--p-amber-200);
+
+  --clear: var(--p-teal-700);
+  --clear-bg: var(--p-teal-50);
+  --clear-line: var(--p-teal-200);
+
+  /* 第四态：未收录 / 无数据。必须中性，绝不能用绿。 */
+  --unknown: var(--p-gray);
+  --unknown-bg: #f3f1ea;
+  --unknown-line: var(--p-line);
+
+  /* ---------- 7. 标签色板（弱语义，只做分类） ---------- */
+  --tag-amber-bg: var(--p-amber-100);
+  --tag-amber-ink: var(--p-amber-700);
+  --tag-amber-line: var(--p-amber-200);
+
+  --tag-stone-bg: var(--p-stone-100);
+  --tag-stone-ink: var(--p-stone-600);
+  --tag-stone-line: var(--p-stone-200);
+
+  --tag-slate-bg: var(--p-slate-100);
+  --tag-slate-ink: var(--p-slate-600);
+  --tag-slate-line: var(--p-slate-200);
+
+  --tag-green-bg: #f1f5f2;
+  --tag-green-ink: var(--p-green-800);
+  --tag-green-line: #d5e2d9;
+
+  /* ---------- 8. 字体 ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 字号阶梯：9 级。原稿有 12.5 / 13.5 / 14.5 三个半档，已收口。 */
+  --text-2xs: 11px;   /* 标签 */
+  --text-xs: 12px;    /* 元信息、字段名、注脚 */
+  --text-sm: 13px;    /* 次要正文 */
+  --text-base: 14px;  /* 卡片正文 */
+  --text-md: 15px;    /* 页面正文、输入框 */
+  --text-lg: 16px;    /* 弹层标题 */
+  --text-xl: 20px;    /* 结果标题 */
+  --text-2xl: 24px;   /* H1（移动端） */
+  --text-3xl: 30px;   /* H1（桌面端） */
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.45;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.65;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --tracking-tight: -0.02em;   /* 大标题收紧 */
+  --tracking-snug: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;     /* 小标签放宽 */
+  --tracking-wider: 0.08em;    /* 徽章 */
+  --tracking-widest: 0.14em;   /* 顶部 kicker */
+
+  /* ---------- 9. 间距（按像素值命名，避免猜） ---------- */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-72: 72px;
+
+  /* ---------- 10. 圆角 ---------- */
+  --radius-xs: 6px;    /* 行内代码 */
+  --radius-sm: 8px;    /* 小按钮、取景框 */
+  --radius-md: 10px;   /* 输入框、横幅、列表行 */
+  --radius-lg: 12px;   /* 主按钮、记录卡 */
+  --radius-xl: 16px;   /* 卡片、结果面板 */
+  --radius-full: 999px;/* 胶囊、徽章 */
+
+  /* ---------- 11. 阴影（克制：全站只有两级） ---------- */
+  --shadow-card: 0 1px 2px rgba(27, 26, 23, 0.03);
+  --shadow-sheet: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --overlay: rgba(20, 19, 17, 0.72);
+  --overlay-blur: 3px;
+
+  /* ---------- 12. 动效 ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 150ms;
+  --ease-standard: ease;
+
+  /* ---------- 13. 布局 ---------- */
+  --page-max: 720px;
+  --page-pad-y: 56px;
+  --page-pad-x: 20px;
+  --page-pad-y-sm: 36px;
+  --page-pad-x-sm: 16px;
+  --bp-sm: 600px;
+}
+
+/* 移动端：只改密度，不改配色与字号阶梯 */
+@media (max-width: 600px) {
+  :root {
+    --page-pad-y: var(--page-pad-y-sm);
+    --page-pad-x: var(--page-pad-x-sm);
+  }
+}
+
+/* 说明：本项目为单一浅色主题，未定义深色模式。
+   若目标平台需要深色，请重写「2~7 节」的语义层，
+   不要改组件样式，也不要改原始色板以外的值。 */
