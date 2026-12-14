@@ -19,6 +19,7 @@ import {
   computeDeterministicContentHash,
   deduplicateAndUpsertRecord,
   evaluateDataSourceFreshness,
+  preferMoreSpecificOfficialUrl,
   recordDataSourceSyncOutcome,
   UpsertOutcome
 } from '../utils/syncEngine';
@@ -214,6 +215,8 @@ export class EdgeRecallStore {
               ? {
                   ...baseInitial,
                   ...r,
+                  // 官方来源链接采用“直达优先”：若代码基准已升级为具体详情页而 KV 仍是上级目录，立即生效直达页
+                  source_url: preferMoreSpecificOfficialUrl(r.source_url, baseInitial.source_url),
                   // 保留代码基准中更完整的中文标题与目录映射，同时保留 KV 中的增量批号与变更历史
                   product_name_zh: r.product_name_zh || baseInitial.product_name_zh,
                   brand_id: r.brand_id || baseInitial.brand_id,
@@ -1625,7 +1628,7 @@ export async function fetchUkFsaExternalCandidates(
       recall_id: recallId,
       source_name: 'UK Food Standards Agency (FSA)',
       source_type: 'REGULATOR',
-      source_url: officialAlertUrl,
+      source_url: preferMoreSpecificOfficialUrl(existing?.source_url, officialAlertUrl),
       source_published_at: publishedIso,
       source_updated_at: updatedIso,
       last_checked_at: nowIso,
@@ -1900,6 +1903,7 @@ export function parseGermanyLebensmittelwarnungRssXml(
 
     const rawTitle = (itemXml.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '';
     const rawLink = (itemXml.match(/<link>([\s\S]*?)<\/link>/i) || [])[1] || '';
+    const rawGuid = (itemXml.match(/<guid\b[^>]*>([\s\S]*?)<\/guid>/i) || [])[1] || '';
     const rawPubDate = (itemXml.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || '';
     const rawDesc = (itemXml.match(/<description>([\s\S]*?)<\/description>/i) || [])[1] || '';
 
@@ -1918,11 +1922,19 @@ export function parseGermanyLebensmittelwarnungRssXml(
       continue;
     }
 
-    const safeLink = sanitizeOfficialExternalUrl(
-      decodeXmlAndHtmlEntities(rawLink),
+    const decodedLink = decodeXmlAndHtmlEntities(rawLink).trim();
+    const decodedGuid = decodeXmlAndHtmlEntities(rawGuid).trim();
+    const safeLinkFromLink = sanitizeOfficialExternalUrl(
+      decodedLink,
       ['www.lebensmittelwarnung.de', 'lebensmittelwarnung.de'],
       'https://www.lebensmittelwarnung.de/'
     );
+    const safeLinkFromGuid = sanitizeOfficialExternalUrl(
+      decodedGuid,
+      ['www.lebensmittelwarnung.de', 'lebensmittelwarnung.de'],
+      'https://www.lebensmittelwarnung.de/'
+    );
+    const safeLink = preferMoreSpecificOfficialUrl(safeLinkFromGuid, safeLinkFromLink);
 
     const parsedPubMs = rawPubDate ? Date.parse(decodeXmlAndHtmlEntities(rawPubDate)) : NaN;
     const publishedIso = Number.isFinite(parsedPubMs)
@@ -1976,7 +1988,7 @@ export function parseGermanyLebensmittelwarnungRssXml(
       recall_id: existing?.recall_id || recallId,
       source_name: '德国联邦消费者保护与食品安全局 (BVL · lebensmittelwarnung.de)',
       source_type: 'REGULATOR',
-      source_url: safeLink,
+      source_url: preferMoreSpecificOfficialUrl(existing?.source_url, safeLink),
       source_published_at: existing?.source_published_at || publishedIso,
       source_updated_at: publishedIso,
       last_checked_at: nowIso,
@@ -2264,7 +2276,7 @@ export function parseAuFsanzRecallDetailHtml(
     recall_id: existing?.recall_id || recallId,
     source_name: '澳新食品标准局 (FSANZ Food Recalls)',
     source_type: 'REGULATOR',
-    source_url: safeUrl,
+    source_url: preferMoreSpecificOfficialUrl(existing?.source_url, safeUrl),
     source_published_at: `${announcementDate}T00:00:00Z`,
     source_updated_at: `${updatedDate}T00:00:00Z`,
     last_checked_at: nowIso,
@@ -2499,7 +2511,7 @@ export function parseNzMpiRecallDetailHtml(
     recall_id: existing?.recall_id || recallId,
     source_name: '新西兰初级产业部食品安全局 (MPI / New Zealand Food Safety)',
     source_type: 'REGULATOR',
-    source_url: safeUrl,
+    source_url: preferMoreSpecificOfficialUrl(existing?.source_url, safeUrl),
     source_published_at: existing?.source_published_at || `${announcementDate}T00:00:00Z`,
     source_updated_at: `${announcementDate}T00:00:00Z`,
     last_checked_at: nowIso,

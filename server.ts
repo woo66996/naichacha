@@ -43,6 +43,7 @@ import {
   computeDeterministicContentHash,
   deduplicateAndUpsertRecord,
   evaluateDataSourceFreshness,
+  preferMoreSpecificOfficialUrl,
   recordDataSourceSyncOutcome,
   OfficialSyncScheduler
 } from './src/utils/syncEngine';
@@ -164,6 +165,7 @@ class RecallRepository {
                 ? {
                     ...r,
                     ...baseInitial,
+                    source_url: preferMoreSpecificOfficialUrl(r.source_url, baseInitial.source_url),
                     last_checked_at: r.last_checked_at || baseInitial.last_checked_at,
                     change_history: r.change_history || baseInitial.change_history
                   }

@@ -17,6 +17,7 @@ import {
 import {
   EdgeRecallStore,
   InMemoryKvNamespace,
+  RECALL_STORE_KV_KEY,
   isBotChallengeOrWafHtml,
   parseAuFsanzRecallDetailHtml,
   parseAuFsanzRecallListHtml,
@@ -34,6 +35,8 @@ import {
   computeDeterministicContentHash,
   deduplicateAndUpsertRecord,
   evaluateDataSourceFreshness,
+  isGenericDirectoryOrPortalUrl,
+  preferMoreSpecificOfficialUrl,
   recordDataSourceSyncOutcome,
   OfficialSyncScheduler
 } from './syncEngine';
@@ -3297,6 +3300,82 @@ test('40. 阶段 3：香港 CFS 食物事故报表 PDF 索引、澳洲 FSANZ 实
   assert.equal(secondRun.meta.totalUpdated, 0);
   assert.equal(secondRun.meta.kvPersisted, false);
   assert.equal(kvPuts, putsAfterFirst);
+});
+
+test('41. 官方来源链接“直达优先”回归验证：11-27 MPI 直达页、KV 旧目录缓存自动升级、去重永不降级及德源 guid 直达回退', async () => {
+  const mpiDirectUrl =
+    'https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products/nestle-brand-alfamino-junior-1-years-recalled-due-to-the-presence-of-cereulide';
+  const mpiDirUrl =
+    'https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products/';
+
+  // 1. 基准库 11-27 新西兰 MPI 与 2022 雅培 FDA 均已指向官方直达详情页
+  const nzBase = INITIAL_RECALL_RECORDS.find((r) => r.recall_id === 'NZ-MPI-ALFAMINO-JUNIOR-2026-11');
+  assert.equal(nzBase?.source_url, mpiDirectUrl);
+  const abbottBase = INITIAL_RECALL_RECORDS.find((r) => r.recall_id === 'FDA-ABBOTT-STURGIS-2022');
+  assert.equal(
+    abbottBase?.source_url,
+    'https://www.fda.gov/food/outbreaks-foodborne-illness/fda-investigation-cronobacter-infections-powdered-infant-formula-february-2022'
+  );
+
+  // 2. 目录页识别与直达优先选择策略
+  assert.equal(isGenericDirectoryOrPortalUrl(mpiDirUrl), true);
+  assert.equal(isGenericDirectoryOrPortalUrl(mpiDirectUrl), false);
+  assert.equal(preferMoreSpecificOfficialUrl(mpiDirUrl, mpiDirectUrl), mpiDirectUrl);
+  assert.equal(preferMoreSpecificOfficialUrl(mpiDirectUrl, mpiDirUrl), mpiDirectUrl);
+
+  // 3. deduplicateAndUpsertRecord：目录页可自动升级为直达页，且已有直达页不会被目录页覆盖降级
+  const dirRecord: RecallRecord = {
+    ...nzBase!,
+    source_url: mpiDirUrl
+  };
+  const upgraded = deduplicateAndUpsertRecord([dirRecord], nzBase!, '2026-12-14T00:00:00Z');
+  assert.equal(upgraded.outcome.action, 'UPDATED');
+  assert.equal(upgraded.records[0].source_url, mpiDirectUrl);
+
+  const downgradeAttempt = deduplicateAndUpsertRecord(
+    upgraded.records,
+    { ...nzBase!, source_url: mpiDirUrl, recall_status: 'UPDATED' },
+    '2026-12-14T01:00:00Z'
+  );
+  assert.equal(downgradeAttempt.records[0].source_url, mpiDirectUrl);
+
+  // 4. Cloudflare KV 旧缓存自愈：即使线上 KV 里仍存着旧的 MPI 上级目录链接，读取合并后也立即升级为直达详情页
+  const kv = new InMemoryKvNamespace();
+  await kv.put(
+    RECALL_STORE_KV_KEY,
+    JSON.stringify({
+      records: [dirRecord],
+      dataSources: INITIAL_DATA_SOURCES,
+      manualSubmissions: [],
+      auditLogs: [],
+      feedbacks: [],
+      updatedAt: '2026-12-13T12:00:00Z'
+    })
+  );
+  const hydratedStore = new EdgeRecallStore(kv);
+  await hydratedStore.ensureLoaded('2026-12-14T00:00:00Z');
+  const hydratedNz = hydratedStore
+    .getRecords()
+    .find((r) => r.recall_id === 'NZ-MPI-ALFAMINO-JUNIOR-2026-11');
+  assert.equal(hydratedNz?.source_url, mpiDirectUrl);
+
+  // 5. 德国 BVL RSS：当 <link> 缺失或为首页但 <guid> 为直达详情页时，自动采用 <guid> 直达链接
+  const deGuidRss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <item>
+    <title>BEBA PRE Anfangsmilch 800g</title>
+    <link>https://www.lebensmittelwarnung.de/</link>
+    <guid>https://www.lebensmittelwarnung.de/___lebensmittelwarnung.de/Meldungen/2026/12_Dezember/261214_01_BY_Beba/261214_01_BY_Beba_Meldung.html</guid>
+    <pubDate>Mon, 14 Dec 2026 08:00:00 +0100</pubDate>
+    <description><![CDATA[<b>Grund der Meldung:</b> Vorsorglicher Rückruf<br/><b>Produktbezeichnung:</b> Säuglingsanfangsnahrung 800g, Charge: L261214DE1.]]></description>
+  </item>
+</channel></rss>`;
+  const parsedDeGuid = parseGermanyLebensmittelwarnungRssXml(deGuidRss, [], '2026-12-14T08:00:00Z');
+  assert.equal(parsedDeGuid.candidates.length, 1);
+  assert.equal(
+    parsedDeGuid.candidates[0].source_url,
+    'https://www.lebensmittelwarnung.de/___lebensmittelwarnung.de/Meldungen/2026/12_Dezember/261214_01_BY_Beba/261214_01_BY_Beba_Meldung.html'
+  );
 });
 
 

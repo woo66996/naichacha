@@ -77,13 +77,33 @@ describe('recallFormatters — 独立单元核验套件', () => {
     assert.equal(getUnifiedChineseBrandName('Abbott Similac'), '雅培');
   });
 
-  it('getRecallCleanTitle & getHumanReadableOfficialUrl cover all 23 official records without empty output', () => {
+  it('getRecallCleanTitle & getHumanReadableOfficialUrl cover all official records with direct detail URLs', () => {
     for (const rec of INITIAL_RECALL_RECORDS) {
       const title = getRecallCleanTitle(rec);
       assert.ok(title && title.length > 4, `Title missing for ${rec.recall_id}`);
       const url = getHumanReadableOfficialUrl(rec);
       assert.ok(url.startsWith('https://'), `Invalid URL for ${rec.recall_id}`);
     }
+
+    const naraRec = INITIAL_RECALL_RECORDS.find((r) => r.recall_id === 'FDA-H-1137-2026')!;
+    assert.ok(
+      getHumanReadableOfficialUrl(naraRec).includes('nara-organics-recalls-all-lots-nara-infant-formula')
+    );
+
+    const a2UsRec = INITIAL_RECALL_RECORDS.find((r) => r.recall_id === 'FDA-H-0891-2026')!;
+    assert.ok(
+      getHumanReadableOfficialUrl(a2UsRec).includes('a2-platinum-usa-label-infant-formula-recalled')
+    );
+
+    const dynamicUkApiRec = {
+      ...naraRec,
+      recall_id: 'UK-FSA-PRIN-88-2026',
+      source_url: 'https://data.food.gov.uk/food-alerts/id/FSA-PRIN-88-2026.json'
+    };
+    assert.equal(
+      getHumanReadableOfficialUrl(dynamicUkApiRec),
+      'https://www.food.gov.uk/news-alerts/alert/fsa-prin-88-2026'
+    );
   });
 
   it('getStatutoryCategoryBadge maps all 4 statutory levels correctly', () => {

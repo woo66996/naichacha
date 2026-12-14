@@ -115,6 +115,70 @@ export interface UpsertOutcome {
   changeLog?: RecallChangeLog;
 }
 
+const KNOWN_GENERIC_DIRECTORY_PATHS = new Set<string>([
+  '/',
+  '/food-safety-home/food-recalls-and-complaints/recalled-food-products',
+  '/food-recalls/recalls',
+  '/sc_chi/whatsnew/whatsnew_fa/whatsnew_fa.html',
+  '/english/whatsnew/whatsnew_fa/whatsnew_fa.html',
+  '/tc_chi/whatsnew/whatsnew_fa/whatsnew_fa.html',
+  '/sc_chi/rc/subject/fi_list.html',
+  '/english/rc/subject/fi_list.html',
+  '/tc_chi/rc/subject/fi_list.html',
+  '/news-alerts/search/alerts',
+  '/safety/recalls-market-withdrawals-safety-alerts',
+  '/food-recalls-and-alerts'
+]);
+
+/**
+ * 判断 URL 是否属于官网首页、目录页或通用检索列表页（而非单条公告的直达详情页/PDF）
+ */
+export function isGenericDirectoryOrPortalUrl(rawUrl?: string): boolean {
+  const trimmed = (rawUrl || '').trim();
+  if (!trimmed) return true;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') return true;
+    const normalizedPath = (parsed.pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
+    const hasSpecificQuery =
+      parsed.searchParams.has('search') ||
+      parsed.searchParams.has('id') ||
+      parsed.searchParams.has('Event');
+    if (KNOWN_GENERIC_DIRECTORY_PATHS.has(normalizedPath) && !hasSpecificQuery) {
+      return true;
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * 官方来源链接“直达优先”选择策略：
+ * - 若旧链接为目录/首页而新链接为具体详情页或 PDF，强制升级为直达链接；
+ * - 若旧链接已是直达链接而新链接回退为目录/首页，严格保留旧直达链接、绝不降级；
+ * - 若均为有效直达链接，优先采用 candidateUrl（最新官方直达链接）。
+ */
+export function preferMoreSpecificOfficialUrl(
+  existingUrl?: string,
+  candidateUrl?: string
+): string {
+  const existing = (existingUrl || '').trim();
+  const candidate = (candidateUrl || '').trim();
+  const existingSafe = existing.startsWith('https://');
+  const candidateSafe = candidate.startsWith('https://');
+
+  if (!candidateSafe) return existing;
+  if (!existingSafe) return candidate;
+
+  const existingIsGeneric = isGenericDirectoryOrPortalUrl(existing);
+  const candidateIsGeneric = isGenericDirectoryOrPortalUrl(candidate);
+
+  if (existingIsGeneric && !candidateIsGeneric) return candidate;
+  if (!existingIsGeneric && candidateIsGeneric) return existing;
+  return candidate;
+}
+
 /**
  * 确定性公告去重与更新记录合并函数
  * - 严禁跨国家/市场错误合并
@@ -216,8 +280,14 @@ export function deduplicateAndUpsertRecord(
     incoming.content_hash !== existing.content_hash &&
     existingCanonicalHash !== incomingCanonicalHash;
 
+  const resolvedSourceUrl = preferMoreSpecificOfficialUrl(existing.source_url, incoming.source_url);
+  const sourceUrlUpgradedToDirect =
+    isGenericDirectoryOrPortalUrl(existing.source_url) &&
+    !isGenericDirectoryOrPortalUrl(resolvedSourceUrl) &&
+    resolvedSourceUrl !== existing.source_url;
+
   const hasSubstantiveUpdate =
-    addedBatches.length > 0 || statusChanged || hashExplicitlyChanged;
+    addedBatches.length > 0 || statusChanged || hashExplicitlyChanged || sourceUrlUpgradedToDirect;
 
   if (!hasSubstantiveUpdate) {
     // 重复公告去重：内容未发生实质变化，仅更新最后核查时间，不产生重复条目，也不刷屏变更日志
@@ -253,6 +323,9 @@ export function deduplicateAndUpsertRecord(
   if (statusChanged) {
     changeParts.push(`召回状态由 ${existing.recall_status} 更新为 ${incoming.recall_status}`);
   }
+  if (sourceUrlUpgradedToDirect) {
+    changeParts.push('官方来源链接已升级为单条公告直达详情页');
+  }
   if (changeParts.length === 0) {
     changeParts.push('官方召回公告正文或危害说明发生更新');
   }
@@ -273,6 +346,7 @@ export function deduplicateAndUpsertRecord(
     ...existing,
     ...incoming,
     recall_id: existing.recall_id, // 保持原主键稳定
+    source_url: resolvedSourceUrl, // 始终优先保留或升级为官方直达链接，防止回退为上级目录
     source_published_at: existing.source_published_at || incoming.source_published_at,
     source_updated_at:
       incoming.source_updated_at && incoming.source_updated_at > existing.source_updated_at

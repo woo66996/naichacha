@@ -374,8 +374,14 @@ export function getRecallReadableNarrative(rec: RecallRecord): string {
   return rec.translated_summary || rec.recall_reason || '暂无详细描述';
 }
 
-// 将 API JSON 接口地址映射为对应的权威监管机构人类可读网页（方便家长点击直接阅读官网网页公告）
+// 将 API JSON 接口地址映射为对应的权威监管机构人类可读网页（优先直达单条公告详情页，方便家长点击直接阅读）
 export function getHumanReadableOfficialUrl(rec: RecallRecord): string {
+  if (rec.recall_id === 'FDA-H-1137-2026') {
+    return 'https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/nara-organics-recalls-all-lots-nara-infant-formula-because-possible-health-risk';
+  }
+  if (rec.recall_id === 'FDA-H-0891-2026') {
+    return 'https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/a2-platinum-usa-label-infant-formula-recalled-because-possible-health-risk';
+  }
   if (rec.recall_id === 'FDA-H-0249-2026') {
     return 'https://www.fda.gov/food/outbreaks-foodborne-illness/outbreak-investigation-infant-botulism-infant-formula-november-2025';
   }
@@ -389,6 +395,10 @@ export function getHumanReadableOfficialUrl(rec: RecallRecord): string {
     return 'https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts';
   }
   if (rec.source_url.startsWith('https://data.food.gov.uk/')) {
+    const notationMatch = rec.source_url.match(/\/food-alerts\/id\/([A-Za-z0-9-]+?)(?:\.json)?(?:[?#]|$)/i);
+    if (notationMatch?.[1]) {
+      return `https://www.food.gov.uk/news-alerts/alert/${notationMatch[1].toLowerCase()}`;
+    }
     return 'https://www.food.gov.uk/news-alerts/search/alerts';
   }
   return rec.source_url;

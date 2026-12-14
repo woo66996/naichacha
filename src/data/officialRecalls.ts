@@ -20,7 +20,7 @@ export const INITIAL_RECALL_RECORDS: RecallRecord[] = [
       '新西兰初级产业部食品安全局 (MPI) / 中国海关总署跨境风险监测 / 香港食安中心 (CFS) 同步通报',
     source_type: 'REGULATOR',
     source_url:
-      'https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products/',
+      'https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products/nestle-brand-alfamino-junior-1-years-recalled-due-to-the-presence-of-cereulide',
     source_published_at: '2026-11-27T00:00:00Z',
     source_updated_at: '2026-11-30T00:00:00Z',
     last_checked_at: '2026-12-13T00:00:00Z',
@@ -1330,7 +1330,8 @@ export const INITIAL_RECALL_RECORDS: RecallRecord[] = [
     recall_id: 'FDA-ABBOTT-STURGIS-2022',
     source_name: 'U.S. Food and Drug Administration (FDA) / 中国海关总署与国家市场监管总局消费提示',
     source_type: 'REGULATOR',
-    source_url: 'https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts',
+    source_url:
+      'https://www.fda.gov/food/outbreaks-foodborne-illness/fda-investigation-cronobacter-infections-powdered-infant-formula-february-2022',
     source_published_at: '2022-02-17T00:00:00Z',
     source_updated_at: '2022-02-28T00:00:00Z',
     last_checked_at: '2026-12-13T00:00:00Z',
