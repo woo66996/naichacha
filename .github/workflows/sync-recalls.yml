@@ -83,6 +83,7 @@ jobs:
             console.log("Skipped Due To Cooldown:", Boolean(data.skippedDueToCooldown));
             console.log("KV Persisted:", Boolean(data.kvPersisted));
             console.log("Total Changes:", data.totalChanges ?? 0);
+            console.log("AI Enriched:", data.aiEnrichedCount ?? 0);
             if (Array.isArray(data.summaries)) {
               for (const s of data.summaries) {
                 console.log(` - [${s.status}] ${s.id}: +${s.insertedCount || 0} / ~${s.updatedCount || 0}`);

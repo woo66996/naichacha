@@ -24,6 +24,10 @@ import {
   UpsertOutcome
 } from '../utils/syncEngine';
 import { findCatalogBrandByExactOrAlias } from '../data/productCatalog';
+import {
+  AiRecallNormalizationItem,
+  enrichRecallRecordsWithGemini
+} from './aiRecallEnricher';
 
 export const RECALL_STORE_KV_KEY = 'recall_state_v1';
 export const DEFAULT_EDGE_FRESHNESS_THRESHOLD_MS = 30 * 60 * 1000;
@@ -396,6 +400,15 @@ export class EdgeRecallStore {
     }
   }
 
+  public replaceRecords(nextRecords: RecallRecord[]): void {
+    const sorted = [...nextRecords].sort((a, b) => {
+      const dateA = a.announcement_date || a.source_published_at || '';
+      const dateB = b.announcement_date || b.source_published_at || '';
+      return dateB.localeCompare(dateA);
+    });
+    this.state.records = sorted;
+  }
+
   public refreshRecordsVerificationTimestamp(
     marketRaw: string,
     verifiedAtIso: string,
@@ -576,12 +589,17 @@ export interface IncrementalSyncOptions {
   minKvWriteIntervalMs?: number;
   forcePersist?: boolean;
   fetchImpl?: typeof fetch;
+  geminiApiKey?: string;
+  aiGenerateBatchFn?: (targets: RecallRecord[]) => Promise<AiRecallNormalizationItem[]>;
 }
 
 export interface IncrementalSyncRunMeta {
   kvPersisted: boolean;
   totalInserted: number;
   totalUpdated: number;
+  aiEnrichedCount: number;
+  aiEnrichmentSkippedReason?: string;
+  aiEnrichmentError?: string;
   totalChanges: number;
   skippedKvWriteReason?: string;
   durationMs: number;
@@ -2886,7 +2904,17 @@ export async function performIncrementalOfficialSyncWithMeta(
     }
   }
 
-  const totalChanges = totalInserted + totalUpdated;
+  // 3. 对尚未完成中文标准化的海外官方召回记录执行单次批量 AI 精加工（规范标题格式、纯中文摘要与品牌归并）
+  const aiEnrichment = await enrichRecallRecordsWithGemini(store.getRecords(), {
+    apiKey: options?.geminiApiKey,
+    nowIso,
+    generateBatchFn: options?.aiGenerateBatchFn
+  });
+  if (aiEnrichment.enrichedCount > 0) {
+    store.replaceRecords(aiEnrichment.records);
+  }
+
+  const totalChanges = totalInserted + totalUpdated + aiEnrichment.enrichedCount;
   const lastSyncMs = lastSyncBeforeIso ? Date.parse(lastSyncBeforeIso) : NaN;
   const withinKvCooldown =
     !Number.isNaN(lastSyncMs) &&
@@ -2905,7 +2933,7 @@ export async function performIncrementalOfficialSyncWithMeta(
       timestamp: nowIso,
       action: 'SOURCE_SYNC',
       durationMs,
-      note: `Edge incremental sync completed (${syncResults.length} sources checked, changes=${totalChanges}, kvPersisted=${shouldPersistToKv})`
+      note: `Edge incremental sync completed (${syncResults.length} sources checked, inserted=${totalInserted}, updated=${totalUpdated}, aiEnriched=${aiEnrichment.enrichedCount}, kvPersisted=${shouldPersistToKv})`
     },
     shouldPersistToKv
   );
@@ -2916,6 +2944,9 @@ export async function performIncrementalOfficialSyncWithMeta(
       kvPersisted: shouldPersistToKv,
       totalInserted,
       totalUpdated,
+      aiEnrichedCount: aiEnrichment.enrichedCount,
+      aiEnrichmentSkippedReason: aiEnrichment.skippedReason,
+      aiEnrichmentError: aiEnrichment.error,
       totalChanges,
       skippedKvWriteReason,
       durationMs

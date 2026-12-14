@@ -69,10 +69,39 @@ describe('recallFormatters — 独立单元核验套件', () => {
     assert.equal(a2Batch.label, '涉事批号');
     assert.ok(a2Batch.value.includes('2210321712 / 2210324609'));
     assert.equal(a2Batch.note, '共 3 个批号');
+
+    // 德国 BVL 无具体批号时，绝不将“涉及联邦州：Baden-Württemberg...”误显到涉事批号标签中
+    const deStateOnlyRec = {
+      ...a2Rec,
+      recall_id: 'DE-LMW-STATE-GUARD',
+      affected_batch_numbers: [],
+      affected_batches: [],
+      affected_best_before_dates: [],
+      recall_scope: '德国官方食品预警同步（涉及联邦州：Baden-Württemberg, Bayern, Berlin）',
+      recall_scope_description: '德国官方食品预警同步（涉及联邦州：Baden-Württemberg, Bayern, Berlin）'
+    };
+    const deBatch = getRecallProminentBatchInfo(deStateOnlyRec);
+    assert.equal(deBatch.label, '涉事批号');
+    assert.equal(deBatch.value, '详见官方公告完整批号清单');
+    assert.equal(deBatch.value.includes('联邦州'), false);
+
+    // 无批号但有保质期时，优先展示“涉事效期”
+    const dateOnlyRec = {
+      ...deStateOnlyRec,
+      affected_best_before_dates: ['2027-06-30', '2027-07-31']
+    };
+    const dateBatch = getRecallProminentBatchInfo(dateOnlyRec);
+    assert.equal(dateBatch.label, '涉事效期');
+    assert.equal(dateBatch.value, '2027-06-30 / 2027-07-31');
   });
 
-  it('getUnifiedChineseBrandName normalizes bilingual brand strings', () => {
+  it('getUnifiedChineseBrandName normalizes bilingual brand strings and parent groups', () => {
     assert.equal(getUnifiedChineseBrandName('Danone / Aptamil UK'), '爱他美');
+    assert.equal(getUnifiedChineseBrandName('Aptamil- und Milumil-Produkte'), '爱他美');
+    assert.equal(getUnifiedChineseBrandName('Cow & Gate'), '爱他美');
+    assert.equal(getUnifiedChineseBrandName('Nestlé Deutschland AG'), '雀巢');
+    assert.equal(getUnifiedChineseBrandName('BEBA- und ALFAMINO-Produkte'), '雀巢');
+    assert.equal(getUnifiedChineseBrandName('SMA / Wyeth Illuma'), '雀巢');
     assert.equal(getUnifiedChineseBrandName('伊利金领冠 / Yili'), '伊利');
     assert.equal(getUnifiedChineseBrandName('Abbott Similac'), '雅培');
   });
@@ -84,6 +113,11 @@ describe('recallFormatters — 独立单元核验套件', () => {
       const url = getHumanReadableOfficialUrl(rec);
       assert.ok(url.startsWith('https://'), `Invalid URL for ${rec.recall_id}`);
     }
+
+    const nzAlfamino = INITIAL_RECALL_RECORDS.find(
+      (r) => r.recall_id === 'NZ-MPI-ALFAMINO-JUNIOR-2026-11'
+    )!;
+    assert.ok(getRecallCleanTitle(nzAlfamino).startsWith('澳新版 · 雀巢恩敏舒'));
 
     const naraRec = INITIAL_RECALL_RECORDS.find((r) => r.recall_id === 'FDA-H-1137-2026')!;
     assert.ok(

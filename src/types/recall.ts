@@ -167,6 +167,8 @@ export interface RecallRecord {
   announcement_date?: string;   // 公告发布日期 (YYYY-MM-DD 或 ISO)
   collected_at?: string;        // 数据采集/最近核验时间
   last_verified_at?: string;    // 最近一次官方源核验确认时间 (ISO)
+  ai_normalized_at?: string;    // 最近一次 AI 中文标题与摘要标准化时间 (ISO)
+  ai_normalization_version?: string; // AI 标准化版本标记（如 'v1'），用于跳过已处理记录
 }
 
 /**

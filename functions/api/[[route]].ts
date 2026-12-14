@@ -402,7 +402,8 @@ export async function handleEdgeApiRequest(
         nowIso,
         skipExternalNetwork,
         minKvWriteIntervalMs,
-        forcePersist: authCheck.authConfigured && forcePersist
+        forcePersist: authCheck.authConfigured && forcePersist,
+        geminiApiKey: env.GEMINI_API_KEY
       });
       return jsonResponse(
         {
@@ -413,6 +414,8 @@ export async function handleEdgeApiRequest(
           kvPersisted: meta.kvPersisted,
           totalInserted: meta.totalInserted,
           totalUpdated: meta.totalUpdated,
+          aiEnrichedCount: meta.aiEnrichedCount,
+          aiEnrichmentSkippedReason: meta.aiEnrichmentSkippedReason,
           totalChanges: meta.totalChanges,
           skippedKvWriteReason: meta.skippedKvWriteReason,
           durationMs: meta.durationMs,
@@ -473,9 +476,16 @@ export async function handleEdgeApiRequest(
         return jsonResponse(offlineFallback);
       }
 
-      const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
+      const ai = new GoogleGenAI({
+        apiKey: env.GEMINI_API_KEY,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build'
+          }
+        }
+      });
       const response = await ai.models.generateContent({
-        model: 'gemini-3-flash-preview',
+        model: 'gemini-4-hydrogen',
         contents: {
           parts: [
             { inlineData: { mimeType, data: imageBase64 } },

@@ -275,7 +275,12 @@ export function deduplicateAndUpsertRecord(
   });
 
   const statusChanged = existing.recall_status !== incoming.recall_status;
+  const samePreservedRawHash =
+    Boolean(existing.content_hash) &&
+    Boolean(computedIncomingHash) &&
+    existing.content_hash === computedIncomingHash;
   const hashExplicitlyChanged =
+    !samePreservedRawHash &&
     Boolean(incoming.content_hash) &&
     incoming.content_hash !== existing.content_hash &&
     existingCanonicalHash !== incomingCanonicalHash;
@@ -342,6 +347,14 @@ export function deduplicateAndUpsertRecord(
   const existingHistory = existing.change_history ? [...existing.change_history] : [];
   existingHistory.push(newChangeLog);
 
+  // 若仅是直达链接升级而上游正文未变，保留已有 AI 规范化中文字段；若上游正文或批号实质更新，则重置 AI 标记待重新标准化
+  const preserveExistingAiLocalization =
+    Boolean(existing.ai_normalized_at && existing.ai_normalization_version) &&
+    !incoming.ai_normalized_at &&
+    !hashExplicitlyChanged &&
+    addedBatches.length === 0 &&
+    !statusChanged;
+
   const updatedRecord: RecallRecord = {
     ...existing,
     ...incoming,
@@ -356,6 +369,23 @@ export function deduplicateAndUpsertRecord(
     affected_batch_numbers: mergedBatches,
     affected_date_codes: mergedDateCodes,
     affected_best_before_dates: mergedBestBefore,
+    ...(preserveExistingAiLocalization
+      ? {
+          product_brand: existing.product_brand,
+          recall_title: existing.recall_title,
+          product_name_zh: existing.product_name_zh,
+          translated_summary: existing.translated_summary,
+          recall_reason: existing.recall_reason,
+          hazard_description: existing.hazard_description,
+          official_consumer_instructions: existing.official_consumer_instructions,
+          package_size: existing.package_size,
+          ai_normalized_at: existing.ai_normalized_at,
+          ai_normalization_version: existing.ai_normalization_version
+        }
+      : {
+          ai_normalized_at: incoming.ai_normalized_at,
+          ai_normalization_version: incoming.ai_normalization_version
+        }),
     recall_status: addedBatches.length > 0 && incoming.recall_status === 'ACTIVE'
       ? 'UPDATED'
       : incoming.recall_status,

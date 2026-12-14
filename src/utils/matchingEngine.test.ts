@@ -29,6 +29,12 @@ import {
   performIncrementalOfficialSyncWithMeta,
   sanitizeOfficialExternalUrl
 } from '../server/edgeStoreAndSync';
+import {
+  AI_RECALL_NORMALIZATION_VERSION,
+  applyAiLocalizationToRecord,
+  needsAiRecallLocalization,
+  reconcileCanonicalChineseBrand
+} from '../server/aiRecallEnricher';
 import { handleEdgeApiRequest } from '../../functions/api/[[route]]';
 import {
   executeWithRetry,
@@ -3376,6 +3382,184 @@ test('41. 官方来源链接“直达优先”回归验证：11-27 MPI 直达页
     parsedDeGuid.candidates[0].source_url,
     'https://www.lebensmittelwarnung.de/___lebensmittelwarnung.de/Meldungen/2026/12_Dezember/261214_01_BY_Beba/261214_01_BY_Beba_Meldung.html'
   );
+});
+
+test('42. AI 召回标题与纯中文摘要标准化流水线：核心核验事实不可篡改、KV 持久化、二次同步零重复调用与异常降级', async () => {
+  // 1. 内置精校基准记录跳过 AI；未标准化的德语同步记录需要 AI 标准化
+  const curatedBase = INITIAL_RECALL_RECORDS[0];
+  assert.equal(needsAiRecallLocalization(curatedBase), false);
+
+  const rawGermanRecord: RecallRecord = {
+    ...curatedBase,
+    recall_id: 'DE-LMW-2026-BEBA-NETTO',
+    country_or_market: 'EU',
+    source_name: '德国联邦消费者保护与食品安全局 (BVL / Lebensmittelwarnung)',
+    source_type: 'REGULATOR',
+    source_url: 'https://www.lebensmittelwarnung.de/Meldungen/2026/12/beba_netto.html',
+    product_brand: 'Nestlé Deutschland AG',
+    product_name: 'BEBA- und ALFAMINO-Produkte (Update zu Netto)',
+    product_name_original: 'BEBA- und ALFAMINO-Produkte (Update zu Netto)',
+    product_name_zh: '德国 BVL 召回通告：BEBA- und ALFAMINO-Produkte (Update zu Netto)',
+    recall_title: 'BEBA- und ALFAMINO-Produkte (Update zu Netto)',
+    original_title: 'BEBA- und ALFAMINO-Produkte (Update zu Netto)',
+    original_language: 'de',
+    package_size: '详见官方公告',
+    affected_batch_numbers: ['DE5344001'],
+    affected_batches: ['DE5344001'],
+    affected_best_before_dates: ['2027-11-30'],
+    affected_date_codes: [],
+    batch_list_complete: true,
+    hazard_description: 'Gesundheitsschädliche Substanz',
+    recall_reason: 'Gesundheitsschädliche Substanz',
+    translated_summary:
+      '【德国 BVL 实时同步通告 · 2026-12-11】BEBA- und ALFAMINO-Produkte (Update zu Netto)；原因：Gesundheitsschädliche Substanz。',
+    announcement_date: '2026-12-11',
+    source_published_at: '2026-12-11T08:00:00Z',
+    source_updated_at: '2026-12-11T08:00:00Z',
+    content_hash: ''
+  };
+  rawGermanRecord.content_hash = computeDeterministicContentHash(rawGermanRecord);
+
+  assert.equal(needsAiRecallLocalization(rawGermanRecord), true);
+
+  // 2. 确定性优先品牌归并：即使 AI 误输出“雀巢德国”或“BEBA”，仍统一归并至“雀巢”
+  assert.equal(reconcileCanonicalChineseBrand(rawGermanRecord, '雀巢德国'), '雀巢');
+  assert.equal(reconcileCanonicalChineseBrand(rawGermanRecord, 'BEBA'), '雀巢');
+
+  // 3. 非中文/异常 AI 输出必须被拒绝（返回 null）
+  assert.equal(
+    applyAiLocalizationToRecord(
+      rawGermanRecord,
+      {
+        recall_id: rawGermanRecord.recall_id,
+        unified_title_zh: 'German BEBA Recall',
+        brand_zh: 'Nestle',
+        summary_zh: 'Still English only summary without Chinese'
+      },
+      '2026-12-14T10:00:00Z'
+    ),
+    null
+  );
+
+  // 4. 合法中文 AI 输出合并：严格保留核心核验事实字段与原始上游 content_hash
+  const localized = applyAiLocalizationToRecord(
+    rawGermanRecord,
+    {
+      recall_id: rawGermanRecord.recall_id,
+      unified_title_zh: '德国版 · 雀巢 BEBA / 恩敏舒 Alfamino 婴幼儿配方奶粉（Netto 渠道更新）',
+      brand_zh: '雀巢德国',
+      package_size_normalized: '800g',
+      summary_zh:
+        '德国联邦消费者保护与食品安全局更新召回提示，涉及 Netto 渠道销售的雀巢 BEBA 及恩敏舒部分婴幼儿配方奶粉，原因是可能存在有害健康物质，请勿继续喂食并核对官方批号清单。',
+      recall_reason_zh: '产品可能含有对婴幼儿健康有害的物质，监管机构更新了 Netto 零售渠道信息。',
+      hazard_zh: '可能存在对健康有害的物质风险',
+      consumer_instructions_zh: '请立即停用对应批次产品，并持包装前往购买门店或联系品牌方退货。'
+    },
+    '2026-12-14T10:00:00Z'
+  );
+  assert.ok(localized);
+  assert.equal(localized.recall_id, rawGermanRecord.recall_id);
+  assert.equal(localized.source_url, rawGermanRecord.source_url);
+  assert.deepEqual(localized.affected_batch_numbers, ['DE5344001']);
+  assert.equal(localized.batch_list_complete, true);
+  assert.equal(localized.content_hash, rawGermanRecord.content_hash);
+  assert.equal(localized.product_brand, '雀巢');
+  assert.equal(localized.package_size, '800g');
+  assert.equal(localized.ai_normalization_version, AI_RECALL_NORMALIZATION_VERSION);
+  assert.equal(needsAiRecallLocalization(localized), false);
+
+  // 5. 端到端边缘同步流水线验证：首次同步触发单次批量 AI 标准化并写入 KV，二次同步相同德源 RSS 零重复调用 AI
+  const mockRss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <item>
+    <title>BEBA- und ALFAMINO-Produkte (Update zu Netto)</title>
+    <link>https://www.lebensmittelwarnung.de/Meldungen/2026/12/beba_netto_live.html</link>
+    <pubDate>Fri, 11 Dec 2026 08:00:00 +0100</pubDate>
+    <description><![CDATA[<b>Grund der Meldung:</b> Gesundheitsschädliche Substanz<br/><b>Inverkehrbringer:</b> Nestlé Deutschland AG<br/><b>Produktbezeichnung:</b> Säuglingsnahrung BEBA 800g, Charge: DE5344009.]]></description>
+  </item>
+</channel></rss>`;
+
+  const mockFetch = (async (input: string | URL | Request) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    if (url.includes('lebensmittelwarnung.de')) {
+      return new Response(mockRss, { status: 200, headers: { 'Content-Type': 'application/xml' } });
+    }
+    return new Response('<html><body></body></html>', { status: 200 });
+  }) as typeof fetch;
+
+  const kv = new InMemoryKvNamespace();
+  const store = new EdgeRecallStore(kv);
+
+  let aiBatchCalls = 0;
+  const mockAiBatchFn = async (targets: RecallRecord[]) => {
+    aiBatchCalls++;
+    return targets.map((t) => ({
+      recall_id: t.recall_id,
+      unified_title_zh: '德国版 · 雀巢 BEBA / 恩敏舒 Alfamino 婴幼儿配方奶粉 800g（Netto 渠道更新）',
+      brand_zh: '雀巢',
+      package_size_normalized: '800g',
+      summary_zh:
+        '德国官方通报更新 Netto 渠道涉事雀巢 BEBA 及恩敏舒婴幼儿配方奶粉召回信息，因检出潜在有害物质，请家长立即停用并对照官方公告核验罐底批号。',
+      recall_reason_zh: '可能含有对健康有害的物质。',
+      hazard_zh: '潜在有害物质风险',
+      consumer_instructions_zh: '停止喂食涉事批次并联系渠道退换。'
+    }));
+  };
+
+  const run1 = await performIncrementalOfficialSyncWithMeta(store, {
+    nowIso: '2026-12-14T10:00:00Z',
+    maxRetries: 0,
+    fetchImpl: mockFetch,
+    aiGenerateBatchFn: mockAiBatchFn
+  });
+  assert.equal(run1.meta.totalInserted, 1);
+  assert.equal(run1.meta.aiEnrichedCount, 1);
+  assert.equal(run1.meta.kvPersisted, true);
+  assert.equal(aiBatchCalls, 1);
+
+  const enrichedDe = store
+    .getRecords()
+    .find((r) => r.source_url === 'https://www.lebensmittelwarnung.de/Meldungen/2026/12/beba_netto_live.html');
+  assert.ok(enrichedDe);
+  assert.equal(enrichedDe.product_brand, '雀巢');
+  assert.ok(enrichedDe.recall_title?.startsWith('德国版 · 雀巢'));
+  assert.equal(enrichedDe.translated_summary.includes('Gesundheitsschädliche'), false);
+
+  // 6. 二次同步相同德源 RSS：raw content_hash 命中去重，不覆盖 AI 中文结果，0 次额外 AI 调用，且跳过冷却期内 KV 写入
+  const run2 = await performIncrementalOfficialSyncWithMeta(store, {
+    nowIso: '2026-12-14T10:15:00Z',
+    maxRetries: 0,
+    fetchImpl: mockFetch,
+    aiGenerateBatchFn: mockAiBatchFn
+  });
+  assert.equal(run2.meta.totalInserted, 0);
+  assert.equal(run2.meta.totalUpdated, 0);
+  assert.equal(run2.meta.aiEnrichedCount, 0);
+  assert.equal(run2.meta.kvPersisted, false);
+  assert.equal(aiBatchCalls, 1);
+
+  // 从 KV 重新加载的新实例同样保留 AI 标准化结果，不再重复触发 AI
+  const reloadedStore = new EdgeRecallStore(kv);
+  await reloadedStore.ensureLoaded('2026-12-14T10:20:00Z');
+  const reloadedDe = reloadedStore
+    .getRecords()
+    .find((r) => r.source_url === 'https://www.lebensmittelwarnung.de/Meldungen/2026/12/beba_netto_live.html');
+  assert.equal(reloadedDe?.ai_normalization_version, AI_RECALL_NORMALIZATION_VERSION);
+  assert.ok(reloadedDe?.recall_title?.startsWith('德国版 · 雀巢'));
+
+  // 7. AI 上游报错时优雅降级：不影响同步主流程，且保留原始记录
+  const fallbackStore = new EdgeRecallStore(new InMemoryKvNamespace());
+  const fallbackRun = await performIncrementalOfficialSyncWithMeta(fallbackStore, {
+    nowIso: '2026-12-14T11:00:00Z',
+    maxRetries: 0,
+    fetchImpl: mockFetch,
+    aiGenerateBatchFn: async () => {
+      throw new Error('Simulated Gemini upstream 503');
+    }
+  });
+  assert.equal(fallbackRun.meta.totalInserted, 1);
+  assert.equal(fallbackRun.meta.aiEnrichedCount, 0);
+  assert.ok(fallbackRun.meta.aiEnrichmentError?.includes('503'));
 });
 
 

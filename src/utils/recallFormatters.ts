@@ -156,28 +156,55 @@ export function getRecallProminentBatchInfo(rec: RecallRecord): {
       value: 'ALL LOTS (全部批次)'
     };
   }
+  if (rec.affected_best_before_dates && rec.affected_best_before_dates.length > 0) {
+    const totalDates = rec.affected_best_before_dates.length;
+    if (totalDates <= 3) {
+      return {
+        label: '涉事效期',
+        value: rec.affected_best_before_dates.join(' / '),
+        note: totalDates > 1 ? `共 ${totalDates} 个效期` : undefined
+      };
+    }
+    return {
+      label: '涉事效期',
+      value: `${rec.affected_best_before_dates.slice(0, 3).join(' / ')} ...`,
+      note: `共 ${totalDates} 个效期`
+    };
+  }
   if (rec.recall_scope) {
     const parenMatch = rec.recall_scope.match(/（([^）]+)）/);
     if (parenMatch && parenMatch[1]) {
-      return {
-        label: rec.recall_scope.includes('保质期') ? '涉事效期' : '涉事批号',
-        value: parenMatch[1]
-      };
+      const inner = parenMatch[1].trim();
+      const isNonBatchMetadata =
+        /涉及联邦州|销售区域|销售渠道|来源地|原产地|进口商|德国|详见|官网|更新/i.test(inner);
+      const looksLikeBatchOrDate =
+        /(?:批|效期|保质期|日期|\d{4}[-./]\d{1,2}|[A-Z0-9]{5,})/i.test(inner);
+      if (!isNonBatchMetadata && looksLikeBatchOrDate) {
+        return {
+          label: rec.recall_scope.includes('保质期') ? '涉事效期' : '涉事批号',
+          value: inner
+        };
+      }
     }
   }
   return {
     label: '涉事批号',
-    value: '详见公告内文批次清单'
+    value: '详见官方公告完整批号清单'
   };
 }
 
-// 将中英混杂的品牌字段统一为国内通用中文品牌名
+// 将中英德混杂的品牌字段统一为国内通用中文品牌名
 export function getUnifiedChineseBrandName(rawBrand?: string): string {
   if (!rawBrand) return '公告未明确';
   const b = rawBrand.toLowerCase();
   if (
     b.includes('爱他美') ||
     b.includes('aptamil') ||
+    b.includes('milumil') ||
+    b.includes('美乐宝') ||
+    b.includes('cow & gate') ||
+    b.includes('cow and gate') ||
+    b.includes('英国牛栏') ||
     b.includes('danone') ||
     b.includes('nutricia')
   ) {
@@ -197,7 +224,15 @@ export function getUnifiedChineseBrandName(rawBrand?: string): string {
     b.includes('nestl') ||
     b.includes('sma') ||
     b.includes('beba') ||
-    b.includes('alfamino')
+    b.includes('alfamino') ||
+    b.includes('恩敏舒') ||
+    b.includes('启赋') ||
+    b.includes('illuma') ||
+    b.includes('力多精') ||
+    b.includes('能恩') ||
+    b.includes('wyeth') ||
+    b.includes('惠氏') ||
+    /\bnan\b/.test(b)
   ) {
     return '雀巢';
   }
@@ -241,6 +276,36 @@ export function getUnifiedChineseBrandName(rawBrand?: string): string {
   if (b.includes('美国乳品制造') || b.includes('dairy manufacturers')) {
     return '美国乳品制造';
   }
+  if (b.includes('喜宝') || b.includes('hipp')) {
+    return '喜宝';
+  }
+  if (b.includes('贝拉米') || b.includes('bellamy')) {
+    return '贝拉米';
+  }
+  if (b.includes('bubs')) {
+    return 'Bubs';
+  }
+  if (b.includes('康多蜜儿') || b.includes('kendamil')) {
+    return '康多蜜儿';
+  }
+  if (b.includes('可瑞康') || b.includes('karicare')) {
+    return '可瑞康';
+  }
+  if (b.includes('佳贝艾特') || b.includes('kabrita')) {
+    return '佳贝艾特';
+  }
+  if (b.includes('泓乐') || b.includes('holle')) {
+    return '泓乐';
+  }
+  if (b.includes('特福芬') || b.includes('topfer') || b.includes('töpfer')) {
+    return '特福芬';
+  }
+  if (b.includes('飞鹤') || b.includes('feihe')) {
+    return '飞鹤';
+  }
+  if (b.includes('合生元') || b.includes('biostime')) {
+    return '合生元';
+  }
   if (b.includes('a2')) {
     return 'a2';
   }
@@ -249,6 +314,9 @@ export function getUnifiedChineseBrandName(rawBrand?: string): string {
 
 // 格式化一目了然的产品标题（在标题中一次性讲清「销售版本 · 品牌系列 · 段位与规格」，避免副标重复）
 export function getRecallCleanTitle(rec: RecallRecord): string {
+  if (rec.recall_id === 'NZ-MPI-ALFAMINO-JUNIOR-2026-11') {
+    return '澳新版 · 雀巢恩敏舒（Alfamino Junior 1+）氨基酸幼儿特医配方粉 400g';
+  }
   if (rec.recall_id === 'CFS-FRISOLAC-2026-01') {
     return '港版 · 皇家美素佳儿（皇家美素力）1段婴儿配方奶粉 800g';
   }

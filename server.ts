@@ -38,6 +38,7 @@ import {
   verifyAdminToken,
   verifyCronSyncToken
 } from './src/server/edgeStoreAndSync';
+import { enrichRecallRecordsWithGemini } from './src/server/aiRecallEnricher';
 import {
   executeWithRetry,
   computeDeterministicContentHash,
@@ -279,6 +280,16 @@ class RecallRepository {
    */
   public getRecords(): RecallRecord[] {
     return this.state.records.filter((r) => !r.is_test_fixture && !r.is_demo_record);
+  }
+
+  public replaceRecords(nextRecords: RecallRecord[]): void {
+    const sorted = [...nextRecords].sort((a, b) => {
+      const dateA = a.announcement_date || a.source_published_at || '';
+      const dateB = b.announcement_date || b.source_published_at || '';
+      return dateB.localeCompare(dateA);
+    });
+    this.state.records = sorted;
+    this.saveToDisk();
   }
 
   /**
@@ -1466,16 +1477,25 @@ async function performOfficialSourcesSync(options?: {
     }
   }
 
+  // 5. 对尚未完成中文标准化的海外官方召回记录执行单次批量 AI 精加工
+  const aiEnrichment = await enrichRecallRecordsWithGemini(repo.getRecords(), {
+    apiKey: process.env.GEMINI_API_KEY,
+    nowIso: new Date().toISOString()
+  });
+  if (aiEnrichment.enrichedCount > 0) {
+    repo.replaceRecords(aiEnrichment.records);
+  }
+
   repo.addAuditLog({
     timestamp: fdaAttemptIso,
     action: 'SOURCE_SYNC',
     durationMs: Date.now() - startMs,
-    note: syncResults
+    note: `${syncResults
       .map(
         (s) =>
           `${s.id}: ${s.status} (attempts=${s.attempts}, dedup=${s.deduplicatedCount}, updated=${s.updatedCount})`
       )
-      .join('; ')
+      .join('; ')}; aiEnriched=${aiEnrichment.enrichedCount}`
   });
 
   return syncResults;
