@@ -5,7 +5,22 @@ import { getUnifiedChineseBrandName } from '../utils/recallFormatters';
 import { computeDeterministicContentHash } from '../utils/syncEngine';
 
 export const AI_RECALL_NORMALIZATION_VERSION = 'v1';
-export const AI_RECALL_MODEL = 'gemini-4-hydrogen';
+export const AI_RECALL_MODEL = 'gemini-3.5-flash-lite';
+export const AI_RECALL_MODEL_FALLBACKS = [
+  'gemini-3.5-flash-lite',
+  'gemini-flash-lite-latest',
+  'gemini-4-hydrogen'
+] as const;
+
+const DEPRECATED_OR_UNSUPPORTED_MODELS = new Set<string>([
+  'gemini-1.5-flash',
+  'gemini-1.5-pro',
+  'gemini-pro',
+  'gemini-2.0-flash',
+  'gemini-2.0-pro',
+  'gemini-2.0-flash-thinking',
+  'gemini-2.5-flash'
+]);
 
 const CURATED_BASELINE_RECALL_IDS = new Set(INITIAL_RECALL_RECORDS.map((r) => r.recall_id));
 
@@ -49,6 +64,7 @@ export interface AiRecallNormalizationItem {
 
 export interface AiRecallEnrichmentOptions {
   apiKey?: string;
+  preferredModel?: string;
   nowIso?: string;
   maxRecordsPerRun?: number;
   timeoutMs?: number;
@@ -63,8 +79,205 @@ export interface AiRecallEnrichmentResult {
   enrichedIds: string[];
   enrichedCount: number;
   attemptedCount: number;
+  modelUsed?: string;
   skippedReason?: string;
   error?: string;
+}
+
+/**
+ * 规范化模型名称（去除 models/ 前缀与首尾空格）
+ */
+export function normalizeGeminiModelName(raw?: string): string {
+  return (raw || '')
+    .trim()
+    .replace(/^models\//i, '')
+    .trim();
+}
+
+/**
+ * 构建有序的候选模型降级链：优先用户环境变量指定模型 -> 超低延迟 flash-lite -> 官方滚动别名 -> Flash 备选
+ */
+export function buildCandidateGeminiModels(preferredModel?: string): string[] {
+  const ordered: string[] = [];
+  const pushUnique = (raw?: string) => {
+    const clean = normalizeGeminiModelName(raw);
+    if (!clean) return;
+    if (DEPRECATED_OR_UNSUPPORTED_MODELS.has(clean.toLowerCase())) return;
+    if (!ordered.includes(clean)) ordered.push(clean);
+  };
+  pushUnique(preferredModel);
+  for (const fallback of AI_RECALL_MODEL_FALLBACKS) {
+    pushUnique(fallback);
+  }
+  return ordered;
+}
+
+/**
+ * 从 Gemini API /models 返回的活跃模型列表中，筛选并按速度和免费额度友好度排序通用文本/多模态 Flash 模型
+ */
+export function selectDiscoveredFlashModels(
+  rawModelNames: string[],
+  alreadyTried: Set<string>
+): string[] {
+  const excludedPattern =
+    /(?:tts|image|nano-banana|omni|transcribe|live|audio|embedding|gemma|robotics|computer-use|veo|lyria|genie|decision|customtools|exp|1\.5|2\.0)/i;
+
+  const candidates = rawModelNames
+    .map(normalizeGeminiModelName)
+    .filter((name) => {
+      if (!name || alreadyTried.has(name)) return false;
+      const lower = name.toLowerCase();
+      if (DEPRECATED_OR_UNSUPPORTED_MODELS.has(lower)) return false;
+      if (!lower.startsWith('gemini-')) return false;
+      if (excludedPattern.test(lower)) return false;
+      return (
+        lower.includes('flash-lite') ||
+        lower.includes('flash') ||
+        lower.includes('hydrogen')
+      );
+    });
+
+  const scoreModel = (name: string): number => {
+    const lower = name.toLowerCase();
+    let score = 0;
+    if (lower === 'gemini-flash-lite-latest') score += 1000;
+    else if (lower.includes('flash-lite')) score += 800;
+    else if (lower === 'gemini-flash-latest') score += 600;
+    else if (lower.includes('flash')) score += 500;
+    else if (lower.includes('hydrogen')) score += 450;
+
+    if (!lower.includes('preview')) score += 40;
+    const verMatch = lower.match(/gemini-(\d+)(?:\.(\d+))?/);
+    if (verMatch) {
+      const major = Number(verMatch[1]) || 0;
+      const minor = Number(verMatch[2]) || 0;
+      score += major * 30 + minor * 3;
+    }
+    return score;
+  };
+
+  return Array.from(new Set(candidates)).sort((a, b) => scoreModel(b) - scoreModel(a));
+}
+
+function isRetryableModelFailure(err: unknown): boolean {
+  const msg = (err instanceof Error ? err.message : String(err || '')).toLowerCase();
+  return (
+    msg.includes('404') ||
+    msg.includes('429') ||
+    msg.includes('503') ||
+    msg.includes('500') ||
+    msg.includes('not found') ||
+    msg.includes('no longer available') ||
+    msg.includes('deprecated') ||
+    msg.includes('quota') ||
+    msg.includes('rate limit') ||
+    msg.includes('resource_exhausted') ||
+    msg.includes('high demand') ||
+    msg.includes('unavailable') ||
+    msg.includes('timeout')
+  );
+}
+
+async function withPromiseTimeout<T>(
+  promise: Promise<T>,
+  timeoutMs: number,
+  label: string
+): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeoutPromise = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timeout (${timeoutMs}ms)`)), timeoutMs);
+  });
+  try {
+    return await Promise.race([promise, timeoutPromise]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function discoverLiveFallbackModels(
+  ai: GoogleGenAI,
+  alreadyTried: Set<string>,
+  timeoutMs: number
+): Promise<string[]> {
+  try {
+    const listTask = (async () => {
+      const pager = await ai.models.list();
+      const names: string[] = [];
+      for await (const m of pager) {
+        const actions = m.supportedActions || [];
+        if (m.name && actions.includes('generateContent')) {
+          names.push(m.name);
+        }
+      }
+      return names;
+    })();
+    const liveNames = await withPromiseTimeout(listTask, Math.min(timeoutMs, 5000), 'Gemini models.list');
+    return selectDiscoveredFlashModels(liveNames, alreadyTried).slice(0, 2);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * 带自动降级与动态自发现的 Gemini 调用包装器（同时服务于召回文案标准化与罐底 OCR）
+ * 1. 先按顺序尝试快速模型与官方滚动别名；
+ * 2. 若全部因下线(404)/配额(429)/拥堵(503)/超时失败，则实时拉取 models.list() 自动挑出最新可用 Flash/Lite 模型重试。
+ */
+export async function generateGeminiContentWithFallback<T>(
+  ai: GoogleGenAI,
+  invokeWithModel: (model: string) => Promise<T>,
+  options: {
+    preferredModel?: string;
+    perModelTimeoutMs?: number;
+    totalTimeoutMs?: number;
+  } = {}
+): Promise<{ result: T; modelUsed: string }> {
+  const startedAt = Date.now();
+  const totalTimeoutMs = options.totalTimeoutMs ?? 24000;
+  const perModelTimeoutMs = options.perModelTimeoutMs ?? 14000;
+  const staticModels = buildCandidateGeminiModels(options.preferredModel);
+  const tried = new Set<string>();
+  const errors: string[] = [];
+
+  const attemptModels = async (models: string[]): Promise<{ result: T; modelUsed: string } | null> => {
+    for (const model of models) {
+      const elapsed = Date.now() - startedAt;
+      const remaining = totalTimeoutMs - elapsed;
+      if (remaining < 1500) break;
+      if (tried.has(model)) continue;
+      tried.add(model);
+
+      try {
+        const result = await withPromiseTimeout(
+          invokeWithModel(model),
+          Math.min(perModelTimeoutMs, remaining),
+          `Gemini(${model})`
+        );
+        return { result, modelUsed: model };
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        errors.push(`${model}: ${msg.slice(0, 120)}`);
+        if (!isRetryableModelFailure(err)) {
+          throw err;
+        }
+      }
+    }
+    return null;
+  };
+
+  const staticHit = await attemptModels(staticModels);
+  if (staticHit) return staticHit;
+
+  const remainingForDiscovery = totalTimeoutMs - (Date.now() - startedAt);
+  if (remainingForDiscovery >= 4000) {
+    const discovered = await discoverLiveFallbackModels(ai, tried, remainingForDiscovery);
+    if (discovered.length > 0) {
+      const dynamicHit = await attemptModels(discovered);
+      if (dynamicHit) return dynamicHit;
+    }
+  }
+
+  throw new Error(errors.join(' | ') || 'All Gemini models unavailable');
 }
 
 function sanitizeAiText(raw: unknown, maxLen: number): string {
@@ -263,8 +476,9 @@ function buildMarketVersionHint(record: RecallRecord): string {
 async function callGeminiBatchNormalizer(
   apiKey: string,
   targets: RecallRecord[],
-  timeoutMs: number
-): Promise<AiRecallNormalizationItem[]> {
+  timeoutMs: number,
+  preferredModel?: string
+): Promise<{ items: AiRecallNormalizationItem[]; modelUsed: string }> {
   const ai = new GoogleGenAI({
     apiKey,
     httpOptions: {
@@ -307,70 +521,72 @@ async function callGeminiBatchNormalizer(
 4. summary_zh（1-2 句，40-140 字）、recall_reason_zh、hazard_zh、consumer_instructions_zh 必须全部使用通顺自然的简体中文，严禁保留未翻译的德语或英语句子（如 Gesundheitsschädliche Substanz、Update zu、recalls、Product 等），严禁出现「【德国 BVL 实时同步通告】」这类生硬机器前缀；仅产品专有系列名（如 BEBA、Alfamino、Aptamil、Milumil、SMA）或专业毒素括号注释可保留英文缩写。
 5. 严禁编造输入中不存在的批号、日期、重量、病例数或“涉及中国大陆”等未证实结论；若原文未列全批号，在摘要中自然提醒家长点击官方原文核对完整批次清单。`;
 
-  const responsePromise = ai.models.generateContent({
-    model: AI_RECALL_MODEL,
-    contents: `请对以下 ${compactInput.length} 条官方召回公告生成标准化简体中文 JSON 数组：\n${JSON.stringify(compactInput)}`,
-    config: {
-      systemInstruction,
-      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-      responseMimeType: 'application/json',
-      responseSchema: {
-        type: Type.ARRAY,
-        items: {
-          type: Type.OBJECT,
-          properties: {
-            recall_id: {
-              type: Type.STRING,
-              description: '与输入完全一致的 recall_id'
-            },
-            unified_title_zh: {
-              type: Type.STRING,
-              description: '统一格式的简体中文标题：版本 · 品牌与系列 · 产品形态与段位 · 净重'
-            },
-            brand_zh: {
-              type: Type.STRING,
-              description: '统一归并后的简体中文品牌名（如 雀巢、爱他美、美赞臣、雅培、美国乳品制造）'
-            },
-            package_size_normalized: {
-              type: Type.STRING,
-              description: '若原文有明确净重则填标准格式如 800g 或 400g / 800g，未提及则留空字符串'
-            },
-            summary_zh: {
-              type: Type.STRING,
-              description: '纯简体中文、面向家长的平实通顺摘要（40-140 字，无外语句子残留）'
-            },
-            recall_reason_zh: {
-              type: Type.STRING,
-              description: '纯简体中文召回原因与监管通告说明'
-            },
-            hazard_zh: {
-              type: Type.STRING,
-              description: '纯简体中文潜在健康风险说明'
-            },
-            consumer_instructions_zh: {
-              type: Type.STRING,
-              description: '纯简体中文家长处置与核对建议'
+  const { result: response, modelUsed } = await generateGeminiContentWithFallback(
+    ai,
+    (model) =>
+      ai.models.generateContent({
+        model,
+        contents: `请对以下 ${compactInput.length} 条官方召回公告生成标准化简体中文 JSON 数组：\n${JSON.stringify(compactInput)}`,
+        config: {
+          systemInstruction,
+          ...(model.includes('hydrogen') ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : {}),
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.ARRAY,
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                recall_id: {
+                  type: Type.STRING,
+                  description: '与输入完全一致的 recall_id'
+                },
+                unified_title_zh: {
+                  type: Type.STRING,
+                  description: '统一格式的简体中文标题：版本 · 品牌与系列 · 产品形态与段位 · 净重'
+                },
+                brand_zh: {
+                  type: Type.STRING,
+                  description: '统一归并后的简体中文品牌名（如 雀巢、爱他美、美赞臣、雅培、美国乳品制造）'
+                },
+                package_size_normalized: {
+                  type: Type.STRING,
+                  description: '若原文有明确净重则填标准格式如 800g 或 400g / 800g，未提及则留空字符串'
+                },
+                summary_zh: {
+                  type: Type.STRING,
+                  description: '纯简体中文、面向家长的平实通顺摘要（40-140 字，无外语句子残留）'
+                },
+                recall_reason_zh: {
+                  type: Type.STRING,
+                  description: '纯简体中文召回原因与监管通告说明'
+                },
+                hazard_zh: {
+                  type: Type.STRING,
+                  description: '纯简体中文潜在健康风险说明'
+                },
+                consumer_instructions_zh: {
+                  type: Type.STRING,
+                  description: '纯简体中文家长处置与核对建议'
+                }
+              },
+              required: ['recall_id', 'unified_title_zh', 'brand_zh', 'summary_zh']
             }
-          },
-          required: ['recall_id', 'unified_title_zh', 'brand_zh', 'summary_zh']
+          }
         }
-      }
+      }),
+    {
+      preferredModel,
+      perModelTimeoutMs: Math.min(15000, timeoutMs),
+      totalTimeoutMs: timeoutMs
     }
-  });
+  );
 
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const timeoutPromise = new Promise<never>((_resolve, reject) => {
-    timer = setTimeout(() => reject(new Error(`Gemini AI localization timeout (${timeoutMs}ms)`)), timeoutMs);
-  });
-
-  try {
-    const response = await Promise.race([responsePromise, timeoutPromise]);
-    const rawJson = (response.text ?? '[]').trim();
-    const parsed = JSON.parse(rawJson);
-    return Array.isArray(parsed) ? (parsed as AiRecallNormalizationItem[]) : [];
-  } finally {
-    if (timer) clearTimeout(timer);
-  }
+  const rawJson = (response.text ?? '[]').trim();
+  const parsed = JSON.parse(rawJson);
+  return {
+    items: Array.isArray(parsed) ? (parsed as AiRecallNormalizationItem[]) : [],
+    modelUsed
+  };
 }
 
 /**
@@ -383,7 +599,7 @@ export async function enrichRecallRecordsWithGemini(
 ): Promise<AiRecallEnrichmentResult> {
   const nowIso = options.nowIso || new Date().toISOString();
   const maxPerRun = Math.max(1, Math.min(options.maxRecordsPerRun ?? 10, 15));
-  const timeoutMs = options.timeoutMs ?? 12000;
+  const timeoutMs = options.timeoutMs ?? 24000;
 
   const targets = records.filter(needsAiRecallLocalization).slice(0, maxPerRun);
   if (targets.length === 0) {
@@ -410,9 +626,22 @@ export async function enrichRecallRecordsWithGemini(
   }
 
   try {
-    const aiItems = options.generateBatchFn
-      ? await options.generateBatchFn(targets)
-      : await callGeminiBatchNormalizer(trimmedKey, targets, timeoutMs);
+    let aiItems: AiRecallNormalizationItem[];
+    let modelUsed: string | undefined;
+
+    if (options.generateBatchFn) {
+      aiItems = await options.generateBatchFn(targets);
+      modelUsed = 'custom-test-generator';
+    } else {
+      const batchOut = await callGeminiBatchNormalizer(
+        trimmedKey,
+        targets,
+        timeoutMs,
+        options.preferredModel
+      );
+      aiItems = batchOut.items;
+      modelUsed = batchOut.modelUsed;
+    }
 
     const itemById = new Map<string, AiRecallNormalizationItem>();
     for (const item of aiItems) {
@@ -435,7 +664,8 @@ export async function enrichRecallRecordsWithGemini(
       records: nextRecords,
       enrichedIds,
       enrichedCount: enrichedIds.length,
-      attemptedCount: targets.length
+      attemptedCount: targets.length,
+      modelUsed
     };
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Gemini AI localization failed';

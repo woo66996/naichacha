@@ -32,8 +32,11 @@ import {
 import {
   AI_RECALL_NORMALIZATION_VERSION,
   applyAiLocalizationToRecord,
+  buildCandidateGeminiModels,
+  generateGeminiContentWithFallback,
   needsAiRecallLocalization,
-  reconcileCanonicalChineseBrand
+  reconcileCanonicalChineseBrand,
+  selectDiscoveredFlashModels
 } from '../server/aiRecallEnricher';
 import { handleEdgeApiRequest } from '../../functions/api/[[route]]';
 import {
@@ -3560,6 +3563,64 @@ test('42. AI 召回标题与纯中文摘要标准化流水线：核心核验事�
   assert.equal(fallbackRun.meta.totalInserted, 1);
   assert.equal(fallbackRun.meta.aiEnrichedCount, 0);
   assert.ok(fallbackRun.meta.aiEnrichmentError?.includes('503'));
+
+  // 8. 模型自动降级与动态自发现回归验证：
+  // 8a. 优先自定义 GEMINI_MODEL，自动剔除已退役模型（如 gemini-2.5-flash）
+  assert.deepEqual(buildCandidateGeminiModels('models/gemini-3.5-flash-lite'), [
+    'gemini-3.5-flash-lite',
+    'gemini-flash-lite-latest',
+    'gemini-4-hydrogen'
+  ]);
+  assert.deepEqual(buildCandidateGeminiModels('gemini-2.5-flash'), [
+    'gemini-3.5-flash-lite',
+    'gemini-flash-lite-latest',
+    'gemini-4-hydrogen'
+  ]);
+
+  // 8b. models.list() 候选筛选排序：排除 TTS/Image/Audio/Embedding/已退役模型，优先最新 flash-lite
+  const discoveredRanked = selectDiscoveredFlashModels(
+    [
+      'models/gemini-2.5-flash-preview-tts',
+      'models/gemini-3.1-flash-lite-image',
+      'models/gemini-2.5-flash',
+      'models/gemma-4-31b-it',
+      'models/gemini-3.5-flash',
+      'models/gemini-4.1-flash-lite',
+      'models/gemini-flash-lite-latest'
+    ],
+    new Set(['gemini-flash-lite-latest'])
+  );
+  assert.deepEqual(discoveredRanked, ['gemini-4.1-flash-lite', 'gemini-3.5-flash']);
+
+  // 8c. 静态候选全部 404/429 时，自动通过 models.list() 发现活跃新模型并成功自愈
+  const attemptedModels: string[] = [];
+  const fakeAiClient = {
+    models: {
+      list: async () => ({
+        async *[Symbol.asyncIterator]() {
+          yield {
+            name: 'models/gemini-4.2-flash-lite',
+            supportedActions: ['generateContent']
+          };
+        }
+      })
+    }
+  } as unknown as Parameters<typeof generateGeminiContentWithFallback>[0];
+
+  const selfHealed = await generateGeminiContentWithFallback(
+    fakeAiClient,
+    async (model) => {
+      attemptedModels.push(model);
+      if (model !== 'gemini-4.2-flash-lite') {
+        throw new Error(`404 model ${model} no longer available`);
+      }
+      return 'OK_FROM_DISCOVERED_MODEL';
+    },
+    { perModelTimeoutMs: 5000, totalTimeoutMs: 12000 }
+  );
+  assert.equal(selfHealed.result, 'OK_FROM_DISCOVERED_MODEL');
+  assert.equal(selfHealed.modelUsed, 'gemini-4.2-flash-lite');
+  assert.equal(attemptedModels.includes('gemini-4.2-flash-lite'), true);
 });
 
 

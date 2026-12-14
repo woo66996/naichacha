@@ -1480,6 +1480,7 @@ async function performOfficialSourcesSync(options?: {
   // 5. 对尚未完成中文标准化的海外官方召回记录执行单次批量 AI 精加工
   const aiEnrichment = await enrichRecallRecordsWithGemini(repo.getRecords(), {
     apiKey: process.env.GEMINI_API_KEY,
+    preferredModel: process.env.GEMINI_MODEL,
     nowIso: new Date().toISOString()
   });
   if (aiEnrichment.enrichedCount > 0) {
@@ -1495,7 +1496,7 @@ async function performOfficialSourcesSync(options?: {
         (s) =>
           `${s.id}: ${s.status} (attempts=${s.attempts}, dedup=${s.deduplicatedCount}, updated=${s.updatedCount})`
       )
-      .join('; ')}; aiEnriched=${aiEnrichment.enrichedCount}`
+      .join('; ')}; aiEnriched=${aiEnrichment.enrichedCount}; aiModel=${aiEnrichment.modelUsed || 'none'}${aiEnrichment.error ? `; aiErr=${aiEnrichment.error.slice(0, 120)}` : ''}`
   });
 
   return syncResults;

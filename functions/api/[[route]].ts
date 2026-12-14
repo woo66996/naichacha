@@ -28,6 +28,7 @@ import {
   verifyAdminToken,
   verifyCronSyncToken
 } from '../../src/server/edgeStoreAndSync';
+import { generateGeminiContentWithFallback } from '../../src/server/aiRecallEnricher';
 import {
   OcrExtractionResult,
   RecallRecord,
@@ -37,6 +38,7 @@ import {
 export interface CloudflareEdgeEnv {
   RECALL_STORE_KV?: CloudflareKvNamespaceLike;
   GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
   ADMIN_API_TOKEN?: string;
   CRON_SECRET?: string;
   FRESHNESS_THRESHOLD_MS?: string;
@@ -403,7 +405,8 @@ export async function handleEdgeApiRequest(
         skipExternalNetwork,
         minKvWriteIntervalMs,
         forcePersist: authCheck.authConfigured && forcePersist,
-        geminiApiKey: env.GEMINI_API_KEY
+        geminiApiKey: env.GEMINI_API_KEY,
+        geminiModel: env.GEMINI_MODEL
       });
       return jsonResponse(
         {
@@ -415,7 +418,9 @@ export async function handleEdgeApiRequest(
           totalInserted: meta.totalInserted,
           totalUpdated: meta.totalUpdated,
           aiEnrichedCount: meta.aiEnrichedCount,
+          aiModelUsed: meta.aiModelUsed,
           aiEnrichmentSkippedReason: meta.aiEnrichmentSkippedReason,
+          aiEnrichmentError: meta.aiEnrichmentError,
           totalChanges: meta.totalChanges,
           skippedKvWriteReason: meta.skippedKvWriteReason,
           durationMs: meta.durationMs,
@@ -484,13 +489,16 @@ export async function handleEdgeApiRequest(
           }
         }
       });
-      const response = await ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: {
-          parts: [
-            { inlineData: { mimeType, data: imageBase64 } },
-            {
-              text: `Extract infant formula / milk powder packaging or can-bottom details:
+      const { result: response } = await generateGeminiContentWithFallback(
+        ai,
+        (model) =>
+          ai.models.generateContent({
+            model,
+            contents: {
+              parts: [
+                { inlineData: { mimeType, data: imageBase64 } },
+                {
+                  text: `Extract infant formula / milk powder packaging or can-bottom details:
 1. Brand (品牌)
 2. Full Product Name (产品完整名称)
 3. Age Stage (段位, e.g. 1段, 2段, 3段, 4段, 特医配方)
@@ -501,40 +509,46 @@ export async function handleEdgeApiRequest(
 8. Batch Number / Lot Code (罐底批号)
 9. Barcode / GTIN (12-14位条形码数字，若画面中有条形码请提取写入 rawExtractedText)
 CRITICAL RULE: For any field that cannot be confirmed with certainty, output "未能识别" and set confidence to "LOW".`
-            }
-          ]
-        },
-        config: {
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              overallConfidence: { type: Type.STRING },
-              rawExtractedText: { type: Type.STRING },
-              brand: { type: Type.STRING },
-              brandConfidence: { type: Type.STRING },
-              productName: { type: Type.STRING },
-              productNameConfidence: { type: Type.STRING },
-              ageStage: { type: Type.STRING },
-              ageStageConfidence: { type: Type.STRING },
-              manufacturer: { type: Type.STRING },
-              manufacturerConfidence: { type: Type.STRING },
-              productType: { type: Type.STRING },
-              countryOrMarket: { type: Type.STRING },
-              packageSize: { type: Type.STRING },
-              packageSizeConfidence: { type: Type.STRING },
-              productionDate: { type: Type.STRING },
-              productionDateConfidence: { type: Type.STRING },
-              bestBeforeDate: { type: Type.STRING },
-              dateConfidence: { type: Type.STRING },
-              batchNumber: { type: Type.STRING },
-              batchConfidence: { type: Type.STRING },
-              warnings: { type: Type.ARRAY, items: { type: Type.STRING } }
+                }
+              ]
             },
-            required: ['overallConfidence', 'rawExtractedText', 'batchNumber']
-          }
+            config: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: Type.OBJECT,
+                properties: {
+                  overallConfidence: { type: Type.STRING },
+                  rawExtractedText: { type: Type.STRING },
+                  brand: { type: Type.STRING },
+                  brandConfidence: { type: Type.STRING },
+                  productName: { type: Type.STRING },
+                  productNameConfidence: { type: Type.STRING },
+                  ageStage: { type: Type.STRING },
+                  ageStageConfidence: { type: Type.STRING },
+                  manufacturer: { type: Type.STRING },
+                  manufacturerConfidence: { type: Type.STRING },
+                  productType: { type: Type.STRING },
+                  countryOrMarket: { type: Type.STRING },
+                  packageSize: { type: Type.STRING },
+                  packageSizeConfidence: { type: Type.STRING },
+                  productionDate: { type: Type.STRING },
+                  productionDateConfidence: { type: Type.STRING },
+                  bestBeforeDate: { type: Type.STRING },
+                  dateConfidence: { type: Type.STRING },
+                  batchNumber: { type: Type.STRING },
+                  batchConfidence: { type: Type.STRING },
+                  warnings: { type: Type.ARRAY, items: { type: Type.STRING } }
+                },
+                required: ['overallConfidence', 'rawExtractedText', 'batchNumber']
+              }
+            }
+          }),
+        {
+          preferredModel: env.GEMINI_MODEL,
+          perModelTimeoutMs: 12000,
+          totalTimeoutMs: 22000
         }
-      });
+      );
 
       const parsed = JSON.parse(response.text || '{}') as Record<string, unknown>;
       const toConf = (val: unknown): 'HIGH' | 'MEDIUM' | 'LOW' => {

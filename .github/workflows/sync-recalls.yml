@@ -84,6 +84,9 @@ jobs:
             console.log("KV Persisted:", Boolean(data.kvPersisted));
             console.log("Total Changes:", data.totalChanges ?? 0);
             console.log("AI Enriched:", data.aiEnrichedCount ?? 0);
+            if (data.aiModelUsed) console.log("AI Model:", data.aiModelUsed);
+            if (data.aiEnrichmentSkippedReason) console.log("AI Skip Reason:", data.aiEnrichmentSkippedReason);
+            if (data.aiEnrichmentError) console.log("AI Error:", data.aiEnrichmentError);
             if (Array.isArray(data.summaries)) {
               for (const s of data.summaries) {
                 console.log(` - [${s.status}] ${s.id}: +${s.insertedCount || 0} / ~${s.updatedCount || 0}`);

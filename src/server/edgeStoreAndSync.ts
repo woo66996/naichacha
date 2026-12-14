@@ -590,6 +590,7 @@ export interface IncrementalSyncOptions {
   forcePersist?: boolean;
   fetchImpl?: typeof fetch;
   geminiApiKey?: string;
+  geminiModel?: string;
   aiGenerateBatchFn?: (targets: RecallRecord[]) => Promise<AiRecallNormalizationItem[]>;
 }
 
@@ -598,6 +599,7 @@ export interface IncrementalSyncRunMeta {
   totalInserted: number;
   totalUpdated: number;
   aiEnrichedCount: number;
+  aiModelUsed?: string;
   aiEnrichmentSkippedReason?: string;
   aiEnrichmentError?: string;
   totalChanges: number;
@@ -2907,6 +2909,7 @@ export async function performIncrementalOfficialSyncWithMeta(
   // 3. 对尚未完成中文标准化的海外官方召回记录执行单次批量 AI 精加工（规范标题格式、纯中文摘要与品牌归并）
   const aiEnrichment = await enrichRecallRecordsWithGemini(store.getRecords(), {
     apiKey: options?.geminiApiKey,
+    preferredModel: options?.geminiModel,
     nowIso,
     generateBatchFn: options?.aiGenerateBatchFn
   });
@@ -2933,7 +2936,7 @@ export async function performIncrementalOfficialSyncWithMeta(
       timestamp: nowIso,
       action: 'SOURCE_SYNC',
       durationMs,
-      note: `Edge incremental sync completed (${syncResults.length} sources checked, inserted=${totalInserted}, updated=${totalUpdated}, aiEnriched=${aiEnrichment.enrichedCount}, kvPersisted=${shouldPersistToKv})`
+      note: `Edge incremental sync completed (${syncResults.length} sources checked, inserted=${totalInserted}, updated=${totalUpdated}, aiEnriched=${aiEnrichment.enrichedCount}, aiModel=${aiEnrichment.modelUsed || 'none'}${aiEnrichment.error ? `, aiErr=${aiEnrichment.error.slice(0, 120)}` : ''}, kvPersisted=${shouldPersistToKv})`
     },
     shouldPersistToKv
   );
@@ -2945,6 +2948,7 @@ export async function performIncrementalOfficialSyncWithMeta(
       totalInserted,
       totalUpdated,
       aiEnrichedCount: aiEnrichment.enrichedCount,
+      aiModelUsed: aiEnrichment.modelUsed,
       aiEnrichmentSkippedReason: aiEnrichment.skippedReason,
       aiEnrichmentError: aiEnrichment.error,
       totalChanges,
