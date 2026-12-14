@@ -1202,10 +1202,13 @@ export function evaluateRecallCheck(
   }
 
   // 3b. 检查官方数据源或本地缓存是否已过期（超过配置的新鲜度阈值或最近同步失败 -> CHECK_INCOMPLETE）
+  const activeMarketSources = marketSources.filter((ds) => ds.is_phase_one_active !== false);
+  const sourcesForFreshnessCheck =
+    activeMarketSources.length > 0 ? activeMarketSources : marketSources;
   const hasStaleDataSource =
     options.simulateStaleData === true ||
-    (marketSources.length > 0 &&
-      marketSources.some((ds) => {
+    (sourcesForFreshnessCheck.length > 0 &&
+      sourcesForFreshnessCheck.some((ds) => {
         if (ds.health_status === 'STALE') return true;
         if (ds.is_stale === true && (ds.last_success_at !== null || ds.last_failure_at !== null)) {
           return true;

@@ -31,7 +31,12 @@ import {
 } from './src/utils/matchingEngine';
 import {
   buildIncrementalRecallRecordFromInput,
-  verifyAdminToken
+  fetchAuFsanzExternalCandidates,
+  fetchGermanyLebensmittelwarnungCandidates,
+  fetchHkCfsExternalCandidates,
+  fetchNzMpiExternalCandidates,
+  verifyAdminToken,
+  verifyCronSyncToken
 } from './src/server/edgeStoreAndSync';
 import {
   executeWithRetry,
@@ -591,8 +596,6 @@ async function performOfficialSourcesSync(options?: {
     'cn-brand-official',
     'tsspxx-samr-portal',
     'miit-tracking-portal',
-    'au-fsanz-recalls',
-    'nz-mpi-recalls',
     'fr-rappelconso-api',
     'ca-cfia-recalls'
   ];
@@ -632,15 +635,9 @@ async function performOfficialSourcesSync(options?: {
       });
     } else {
       const targetMarket = cnSourceCurrent.country_or_market || 'CN';
-      const marketRecordCount =
-        cnId === 'au-fsanz-recalls' || cnId === 'nz-mpi-recalls'
-          ? repo
-              .getRecords()
-              .filter((r) => r.country_or_market === 'AU' || r.country_or_market === 'NZ')
-              .length
-          : repo
-              .getRecords()
-              .filter((r) => r.country_or_market === targetMarket).length;
+      const marketRecordCount = repo
+        .getRecords()
+        .filter((r) => r.country_or_market === targetMarket).length;
       const updatedCn = recordDataSourceSyncOutcome(
         cnSourceCurrent,
         {
@@ -664,204 +661,92 @@ async function performOfficialSourcesSync(options?: {
         insertedCount: 0,
         updatedCount: 0,
         deduplicatedCount: 0,
-        message:
-          cnId === 'au-fsanz-recalls' || cnId === 'nz-mpi-recalls'
-            ? `${cnSourceCurrent.name} 官方召回库已同步核验（澳新市场有效收录 ${marketRecordCount} 条）。`
-            : `${cnSourceCurrent.name} 人工审核库状态已核验（无公开自动 API，真实审核入库 ${marketRecordCount} 条，隔离演示数据 ${cnSourceCurrent.demo_record_count || 0} 条）。`
+        message: `${cnSourceCurrent.name} 人工审核库状态已核验（无公开自动 API，真实审核入库 ${marketRecordCount} 条，隔离演示数据 ${cnSourceCurrent.demo_record_count || 0} 条）。`
       });
     }
   }
 
   // ============================================================================
-  // 0b. 实时抓取并解析香港食安中心（HK CFS）食物警报列表与详情页表格（colorTable1）
+  // 0b. 实时抓取并解析香港食安中心（HK CFS）食物警报列表 + 食物事故报表 PDF 索引（fi_list.html）
   // ============================================================================
   const hkCfsSourceCurrent =
     repo.getDataSources(freshnessThresholdMs).find((d) => d.id === 'hk-cfs-alerts') ||
     INITIAL_DATA_SOURCES.find((d) => d.id === 'hk-cfs-alerts')!;
 
-  const hkCfsRetryResult = await executeWithRetry(
-    async () => {
-      if (simulatedFailingSourceId === 'hk-cfs-alerts' || simulatedFailingSourceId === 'ALL') {
-        throw new Error('Simulated HK CFS upstream HTTP 503 Service Unavailable');
-      }
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
-      const hkListUrl = 'https://www.cfs.gov.hk/sc_chi/whatsnew/whatsnew_fa/whatsnew_fa.html';
-      try {
-        const resp = await fetch(hkListUrl, {
-          signal: controller.signal,
-          headers: { 'User-Agent': 'BabyFormulaRecallChecker-Audit/1.0' }
-        });
-        if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status} from HK CFS whatsnew_fa.html`);
+  const hkNowIso = new Date().toISOString();
+  const hkPayload =
+    simulatedFailingSourceId === 'hk-cfs-alerts' || simulatedFailingSourceId === 'ALL'
+      ? {
+          sourceId: 'hk-cfs-alerts' as const,
+          market: 'HK' as const,
+          success: false,
+          attempts: maxRetries + 1,
+          errorMessage: 'Simulated HK CFS upstream HTTP 503 Service Unavailable',
+          candidates: [],
+          deduplicatedCount: 0
         }
-        return await resp.text();
-      } finally {
-        clearTimeout(timeout);
-      }
-    },
-    { maxRetries, baseDelayMs: retryBaseDelayMs }
-  );
+      : await fetchHkCfsExternalCandidates(
+          repo.getRecords(),
+          hkNowIso,
+          maxRetries,
+          retryBaseDelayMs,
+          fetch
+        );
 
-  if (hkCfsRetryResult.success && hkCfsRetryResult.data) {
-    const nowIso = new Date().toISOString();
-    const html = hkCfsRetryResult.data;
+  if (hkPayload.success) {
     let hkInserted = 0;
     let hkUpdated = 0;
-    let hkDeduplicated = 0;
+    let hkDeduplicated = hkPayload.deduplicatedCount;
 
-    // 匹配所有指向 YYYY_NNN.html 且标题含“配方粉”或“配方奶粉”的食物警报条目
-    const rowRegex =
-      /<td[^>]*>\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s*<\/td>\s*<td[^>]*>\s*<a\s+href="(\d{4}_\d+\.html)"[^>]*>([\s\S]*?)<\/a>/gi;
-    let match: RegExpExecArray | null;
-    const discoveredAlerts: Array<{ dateIso: string; href: string; title: string }> = [];
-
-    while ((match = rowRegex.exec(html)) !== null) {
-      const day = match[1].padStart(2, '0');
-      const month = match[2].padStart(2, '0');
-      const year = match[3];
-      const href = match[4];
-      const rawTitle = match[5].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-      if (/配方奶粉|配方粉|婴儿奶粉|幼儿奶粉/.test(rawTitle)) {
-        discoveredAlerts.push({
-          dateIso: `${year}-${month}-${day}`,
-          href,
-          title: rawTitle
-        });
-      }
-    }
-
-    for (const alertItem of discoveredAlerts.slice(0, 6)) {
-      const fullUrl = `https://www.cfs.gov.hk/sc_chi/whatsnew/whatsnew_fa/${alertItem.href}`;
-      // 检查是否已在现有记录中（通过 source_url 匹配）
-      const existingByUrl = repo
-        .getRecords()
-        .find((r) => r.source_url === fullUrl || (alertItem.href === '2026_610.html' && r.recall_id === 'CN-NESTLE-2026-PRECAUTIONARY'));
-      if (existingByUrl) {
-        hkDeduplicated++;
-        continue;
-      }
-
-      // 抓取单篇详情页并解析 <table class="colorTable1">
-      try {
-        const detailResp = await fetch(fullUrl, {
-          headers: { 'User-Agent': 'BabyFormulaRecallChecker-Audit/1.0' }
-        });
-        if (!detailResp.ok) continue;
-        const detailHtml = await detailResp.text();
-        const tableMatch = detailHtml.match(/<table[^>]*class="colorTable1"[^>]*>([\s\S]*?)<\/table>/i);
-        const bodyText = (tableMatch ? tableMatch[1] : detailHtml)
-          .replace(/<br\s*\/?>/gi, '\n')
-          .replace(/<[^>]+>/g, ' ')
-          .replace(/&nbsp;/g, ' ');
-
-        const extractField = (labelPattern: string): string => {
-          const re = new RegExp(`${labelPattern}[：:]\\s*([^\\n\\r]+)`, 'i');
-          const m = bodyText.match(re);
-          return m ? m[1].trim() : '';
-        };
-
-        const prodName = extractField('(?:产品名称|產品名稱)') || alertItem.title;
-        const brandName = extractField('品牌') || prodName;
-        const batchRaw = extractField('(?:批次号码|批次|批号)') || extractField('(?:此日期或之前食用|此日期前最佳)');
-        const pkgRaw = extractField('(?:净重|包装)') || '';
-        if (!prodName || !batchRaw) continue;
-
-        const codeId = alertItem.href.replace('.html', '').replace('_', '-');
-        const newRecord: RecallRecord = {
-          recall_id: `CFS-HK-${codeId}`,
-          source_name: '香港食物环境卫生署食物安全中心 (CFS) 食物警报',
-          source_type: 'LOCAL_REGULATOR',
-          source_url: fullUrl,
-          source_published_at: `${alertItem.dateIso}T00:00:00Z`,
-          source_updated_at: `${alertItem.dateIso}T00:00:00Z`,
-          last_checked_at: nowIso,
-          country_or_market: 'HK',
-          sales_region: 'HK_MO_TW',
-          product_brand: brandName,
-          product_name: prodName,
-          product_name_zh: prodName,
-          product_name_original: prodName,
-          product_aliases: [prodName, brandName].filter(Boolean),
-          manufacturer_name: extractField('(?:进口商|分销商|零售商|来源地|原产地)') || '香港食安中心通报进口商',
-          formula_category_and_stage: prodName,
-          product_type: prodName.includes('幼儿') || prodName.includes('3') ? 'FOLLOW_ON_FORMULA' : 'INFANT_FORMULA',
-          package_size: pkgRaw || '详见官方公告',
-          production_dates: [],
-          affected_batch_numbers: [batchRaw],
-          affected_date_codes: [batchRaw],
-          affected_best_before_dates: [],
-          mainland_china_sales_scope: '香港食安中心（CFS）食物警报通报的香港市场特定批次回收，不直接代表中国大陆国行渠道同品牌其他批次受影响。',
-          explicitly_involves_mainland_china: 'NO',
-          recall_scope_description: `香港食安中心通报产品：${prodName}（批次：${batchRaw}）。`,
-          hazard_description: alertItem.title,
-          recall_reason: `香港食物安全中心食物警报（${alertItem.href.replace('.html', '')}）：${alertItem.title}（产品：${prodName}，批次：${batchRaw}）。`,
-          official_consumer_instructions: '请核对罐底批次号码及最佳食用日期。如持有受影响批次请停止喂食，并参阅香港食安中心原始公报查询回收安排。',
-          recall_status: 'ACTIVE',
-          original_language: 'zh',
-          translated_summary: `香港食安中心发布食物警报（${alertItem.dateIso}）：${alertItem.title}（涉及产品：${prodName}，批次：${batchRaw}）。`,
-          verification_status: 'VERIFIED_OFFICIAL',
-          content_hash: '',
-          statutory_category: 'SAMPLING_NONCONFORMITY',
-          official_hotline: '香港食安中心查询热线：+852 2868 0000',
-          batch_list_complete: true,
-          original_title: alertItem.title,
-          is_test_fixture: false,
-          is_demo_record: false,
-          announcement_date: alertItem.dateIso,
-          collected_at: nowIso
-        };
-        newRecord.content_hash = computeDeterministicContentHash(newRecord);
-        const outcome = repo.upsertRecordWithDeduplication(newRecord, nowIso);
-        if (outcome.action === 'INSERTED') hkInserted++;
-        else if (outcome.action === 'UPDATED') hkUpdated++;
-        else hkDeduplicated++;
-      } catch {
-        // 单篇详情抓取异常不影响整体同步
-      }
+    for (const candidate of hkPayload.candidates) {
+      candidate.content_hash = computeDeterministicContentHash(candidate);
+      const outcome = repo.upsertRecordWithDeduplication(candidate, hkNowIso);
+      if (outcome.action === 'INSERTED') hkInserted++;
+      else if (outcome.action === 'UPDATED') hkUpdated++;
+      else hkDeduplicated++;
     }
 
     const totalHkRecords = repo
       .getRecords()
-      .filter((r) => r.country_or_market === 'HK').length;
+      .filter((r) => r.country_or_market === 'HK' || r.recall_id.startsWith('CFS-FI-')).length;
     const updatedHkSource = recordDataSourceSyncOutcome(
       hkCfsSourceCurrent,
       {
         success: true,
-        attempts: hkCfsRetryResult.attempts,
+        attempts: hkPayload.attempts,
         recordCount: totalHkRecords,
         insertedCount: hkInserted,
         updatedCount: hkUpdated,
         deduplicatedCount: hkDeduplicated,
         errorLogs: []
       },
-      nowIso,
+      hkNowIso,
       freshnessThresholdMs
     );
     repo.replaceDataSource(updatedHkSource);
-    repo.refreshRecordsVerificationTimestamp('HK', nowIso);
+    repo.refreshRecordsVerificationTimestamp('HK', hkNowIso);
     syncResults.push({
       id: 'hk-cfs-alerts',
       status: 'SUCCESS',
-      attempts: hkCfsRetryResult.attempts,
+      attempts: hkPayload.attempts,
       insertedCount: hkInserted,
       updatedCount: hkUpdated,
       deduplicatedCount: hkDeduplicated,
-      message: `香港食安中心 (CFS) 食物警报网页解析同步成功：共收录香港市场警报 ${totalHkRecords} 条（新增 ${hkInserted}，更新 ${hkUpdated}，去重确认 ${hkDeduplicated}）。`
+      message: `香港食安中心 (CFS) 食物警报与食物事故报表（fi_list PDF 索引）同步成功：共收录 ${totalHkRecords} 条（新增 ${hkInserted}，更新 ${hkUpdated}，去重确认 ${hkDeduplicated}）。`
     });
   } else {
     const failIso = new Date().toISOString();
     const totalHkRecords = repo
       .getRecords()
-      .filter((r) => r.country_or_market === 'HK').length;
+      .filter((r) => r.country_or_market === 'HK' || r.recall_id.startsWith('CFS-FI-')).length;
     const updatedHkSource = recordDataSourceSyncOutcome(
       hkCfsSourceCurrent,
       {
         success: false,
-        attempts: hkCfsRetryResult.attempts,
+        attempts: hkPayload.attempts,
         recordCount: totalHkRecords,
-        errorLogs: hkCfsRetryResult.errorLogs,
-        errorMessage: hkCfsRetryResult.error || 'HK CFS sync failed'
+        errorLogs: [hkPayload.errorMessage || 'HK CFS sync failed'],
+        errorMessage: hkPayload.errorMessage || 'HK CFS sync failed'
       },
       failIso,
       freshnessThresholdMs
@@ -870,11 +755,11 @@ async function performOfficialSourcesSync(options?: {
     syncResults.push({
       id: 'hk-cfs-alerts',
       status: 'FAILED',
-      attempts: hkCfsRetryResult.attempts,
+      attempts: hkPayload.attempts,
       insertedCount: 0,
       updatedCount: 0,
       deduplicatedCount: 0,
-      message: `香港食安中心 (CFS) 同步失败：${hkCfsRetryResult.error || '网络异常'}`
+      message: `香港食安中心 (CFS) 同步失败：${hkPayload.errorMessage || '网络异常'}`
     });
   }
 
@@ -1357,6 +1242,228 @@ async function performOfficialSourcesSync(options?: {
     });
   }
 
+  // ============================================================================
+  // 3. 实时拉取并解析德国 BVL lebensmittelwarnung.de 官方 RSS 源（复用跨平台解析器）
+  // ============================================================================
+  const deSourceCurrent =
+    repo.getDataSources(freshnessThresholdMs).find((d) => d.id === 'de-lebensmittelwarnung-rss') ||
+    INITIAL_DATA_SOURCES.find((d) => d.id === 'de-lebensmittelwarnung-rss');
+
+  if (deSourceCurrent) {
+    const deNowIso = new Date().toISOString();
+    const dePayload =
+      simulatedFailingSourceId === 'de-lebensmittelwarnung-rss' || simulatedFailingSourceId === 'ALL'
+        ? {
+            sourceId: 'de-lebensmittelwarnung-rss' as const,
+            market: 'EU' as const,
+            success: false,
+            attempts: maxRetries + 1,
+            errorMessage: 'Simulated German BVL lebensmittelwarnung.de upstream HTTP 503',
+            candidates: [],
+            deduplicatedCount: 0
+          }
+        : await fetchGermanyLebensmittelwarnungCandidates(
+            repo.getRecords(),
+            deNowIso,
+            maxRetries,
+            retryBaseDelayMs,
+            fetch
+          );
+
+    if (dePayload.success) {
+      let insertedDeCount = 0;
+      let updatedDeCount = 0;
+      let deduplicatedDeCount = dePayload.deduplicatedCount;
+
+      for (const candidate of dePayload.candidates) {
+        candidate.content_hash = computeDeterministicContentHash(candidate);
+        const upsertOutcome = repo.upsertRecordWithDeduplication(candidate, deNowIso);
+        if (upsertOutcome.action === 'INSERTED') insertedDeCount++;
+        else if (upsertOutcome.action === 'UPDATED') updatedDeCount++;
+        else if (upsertOutcome.action === 'DEDUPLICATED_UNCHANGED') deduplicatedDeCount++;
+      }
+
+      const totalDeRecords = repo
+        .getRecords()
+        .filter((r) => r.recall_id.startsWith('DE-LMW-')).length;
+
+      repo.replaceDataSource(
+        recordDataSourceSyncOutcome(
+          deSourceCurrent,
+          {
+            success: true,
+            attempts: dePayload.attempts,
+            recordCount: totalDeRecords,
+            insertedCount: insertedDeCount,
+            updatedCount: updatedDeCount,
+            deduplicatedCount: deduplicatedDeCount,
+            errorLogs: []
+          },
+          deNowIso,
+          freshnessThresholdMs
+        )
+      );
+
+      syncResults.push({
+        id: 'de-lebensmittelwarnung-rss',
+        status: 'SUCCESS',
+        attempts: dePayload.attempts,
+        insertedCount: insertedDeCount,
+        updatedCount: updatedDeCount,
+        deduplicatedCount: deduplicatedDeCount,
+        message: `德国 BVL (lebensmittelwarnung.de) 同步成功（新增 ${insertedDeCount} 条，变更更新 ${updatedDeCount} 条，重复去重 ${deduplicatedDeCount} 条，当前德国库共 ${totalDeRecords} 条）。`
+      });
+    } else {
+      const totalDeRecords = repo
+        .getRecords()
+        .filter((r) => r.recall_id.startsWith('DE-LMW-')).length;
+      repo.replaceDataSource(
+        recordDataSourceSyncOutcome(
+          deSourceCurrent,
+          {
+            success: false,
+            attempts: dePayload.attempts,
+            recordCount: totalDeRecords,
+            errorLogs: [dePayload.errorMessage || '德国官方 RSS 暂不可达'],
+            errorMessage: dePayload.errorMessage
+          },
+          deNowIso,
+          freshnessThresholdMs
+        )
+      );
+
+      syncResults.push({
+        id: 'de-lebensmittelwarnung-rss',
+        status: 'FAILED',
+        attempts: dePayload.attempts,
+        insertedCount: 0,
+        updatedCount: 0,
+        deduplicatedCount: 0,
+        message: `德国 BVL (lebensmittelwarnung.de) 同步失败（${dePayload.errorMessage || '网络超时'}），已保留现有缓存。`
+      });
+    }
+  }
+
+  // ============================================================================
+  // 4. 并发实时拉取澳新食品标准局 (AU FSANZ) 与新西兰 MPI 官方召回网页（含 MPI WAF 自动降级兜底）
+  // ============================================================================
+  const anzSources = [
+    {
+      id: 'au-fsanz-recalls' as const,
+      market: 'AU' as const,
+      label: '澳新食品标准局 (FSANZ)',
+      fetcher: fetchAuFsanzExternalCandidates
+    },
+    {
+      id: 'nz-mpi-recalls' as const,
+      market: 'NZ' as const,
+      label: '新西兰初级产业部食品安全局 (MPI)',
+      fetcher: fetchNzMpiExternalCandidates
+    }
+  ];
+
+  const anzNowIso = new Date().toISOString();
+  const anzPayloads = await Promise.all(
+    anzSources.map(async (cfg) => {
+      const ds =
+        repo.getDataSources(freshnessThresholdMs).find((d) => d.id === cfg.id) ||
+        INITIAL_DATA_SOURCES.find((d) => d.id === cfg.id);
+      if (!ds) return null;
+      const payload =
+        simulatedFailingSourceId === cfg.id || simulatedFailingSourceId === 'ALL'
+          ? {
+              sourceId: cfg.id,
+              market: cfg.market,
+              success: false,
+              attempts: maxRetries + 1,
+              errorMessage: `Simulated ${cfg.label} upstream HTTP 503`,
+              candidates: [],
+              deduplicatedCount: 0
+            }
+          : await cfg.fetcher(repo.getRecords(), anzNowIso, maxRetries, retryBaseDelayMs, fetch);
+      return { cfg, ds, payload };
+    })
+  );
+
+  for (const item of anzPayloads) {
+    if (!item) continue;
+    const { cfg, ds, payload } = item;
+    if (payload.success) {
+      let insertedAnz = 0;
+      let updatedAnz = 0;
+      let deduplicatedAnz = payload.deduplicatedCount;
+
+      for (const candidate of payload.candidates) {
+        candidate.content_hash = computeDeterministicContentHash(candidate);
+        const upsertOutcome = repo.upsertRecordWithDeduplication(candidate, anzNowIso);
+        if (upsertOutcome.action === 'INSERTED') insertedAnz++;
+        else if (upsertOutcome.action === 'UPDATED') updatedAnz++;
+        else if (upsertOutcome.action === 'DEDUPLICATED_UNCHANGED') deduplicatedAnz++;
+      }
+
+      const marketCount = repo
+        .getRecords()
+        .filter((r) => r.country_or_market === cfg.market).length;
+
+      repo.replaceDataSource(
+        recordDataSourceSyncOutcome(
+          ds,
+          {
+            success: true,
+            attempts: payload.attempts,
+            recordCount: marketCount,
+            insertedCount: insertedAnz,
+            updatedCount: updatedAnz,
+            deduplicatedCount: deduplicatedAnz,
+            errorLogs: []
+          },
+          anzNowIso,
+          freshnessThresholdMs
+        )
+      );
+      repo.refreshRecordsVerificationTimestamp(cfg.market, anzNowIso);
+
+      syncResults.push({
+        id: cfg.id,
+        status: 'SUCCESS',
+        attempts: payload.attempts,
+        insertedCount: insertedAnz,
+        updatedCount: updatedAnz,
+        deduplicatedCount: deduplicatedAnz,
+        message: payload.note
+          ? `${cfg.label}：${payload.note}（当前 ${cfg.market} 市场有效收录 ${marketCount} 条）`
+          : `${cfg.label} 同步成功（新增 ${insertedAnz} 条，变更更新 ${updatedAnz} 条，重复去重 ${deduplicatedAnz} 条，当前 ${cfg.market} 市场共 ${marketCount} 条）。`
+      });
+    } else {
+      const marketCount = repo
+        .getRecords()
+        .filter((r) => r.country_or_market === cfg.market).length;
+      repo.replaceDataSource(
+        recordDataSourceSyncOutcome(
+          ds,
+          {
+            success: false,
+            attempts: payload.attempts,
+            recordCount: marketCount,
+            errorLogs: [payload.errorMessage || `${cfg.label} 暂不可达`],
+            errorMessage: payload.errorMessage
+          },
+          anzNowIso,
+          freshnessThresholdMs
+        )
+      );
+      syncResults.push({
+        id: cfg.id,
+        status: 'FAILED',
+        attempts: payload.attempts,
+        insertedCount: 0,
+        updatedCount: 0,
+        deduplicatedCount: 0,
+        message: `${cfg.label} 同步失败（${payload.errorMessage || '网络超时'}），已保留现有缓存。`
+      });
+    }
+  }
+
   repo.addAuditLog({
     timestamp: fdaAttemptIso,
     action: 'SOURCE_SYNC',
@@ -1699,10 +1806,36 @@ async function startServer() {
   };
 
   app.post('/api/sources/sync', async (req, res) => {
+    const providedToken =
+      (req.headers['x-cron-secret'] as string | undefined) ||
+      (req.headers['x-admin-token'] as string | undefined) ||
+      (req.headers['authorization'] as string | undefined);
+    const authCheck = verifyCronSyncToken(
+      providedToken,
+      process.env.CRON_SECRET,
+      process.env.ADMIN_API_TOKEN
+    );
+    if (!authCheck.authorized) {
+      res.status(authCheck.status).json({ ok: false, error: authCheck.error });
+      return;
+    }
     await handleTriggerSync('MANUAL_UI', req, res);
   });
 
   app.post('/api/cron/sync', async (req, res) => {
+    const providedToken =
+      (req.headers['x-cron-secret'] as string | undefined) ||
+      (req.headers['x-admin-token'] as string | undefined) ||
+      (req.headers['authorization'] as string | undefined);
+    const authCheck = verifyCronSyncToken(
+      providedToken,
+      process.env.CRON_SECRET,
+      process.env.ADMIN_API_TOKEN
+    );
+    if (!authCheck.authorized) {
+      res.status(authCheck.status).json({ ok: false, error: authCheck.error });
+      return;
+    }
     await handleTriggerSync('EXTERNAL_CRON_WEBHOOK', req, res);
   });
 

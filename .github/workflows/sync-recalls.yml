@@ -1,0 +1,92 @@
+name: Scheduled Recall Data Sync
+
+on:
+  schedule:
+    # 每天北京时间 08:00 与 20:00 自动执行增量同步（UTC 00:00 / 12:00）
+    - cron: '0 0,12 * * *'
+  workflow_dispatch:
+    inputs:
+      force_persist:
+        description: '即使无新增召回记录也强制刷新 KV 中的核验时间戳'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-recall-sync
+  cancel-in-progress: false
+
+jobs:
+  trigger-cloudflare-sync:
+    name: Trigger Cloudflare Pages /api/cron/sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Invoke Cloudflare Pages Incremental Sync Endpoint
+        env:
+          SITE_URL: ${{ vars.CLOUDFLARE_SITE_URL || secrets.CLOUDFLARE_SITE_URL }}
+          SYNC_TOKEN: ${{ secrets.CRON_SECRET || secrets.ADMIN_API_TOKEN }}
+          FORCE_PERSIST: ${{ github.event.inputs.force_persist || 'false' }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${SITE_URL:-}" ]; then
+            echo "::error::未配置 CLOUDFLARE_SITE_URL。请在 GitHub 仓库 Settings -> Secrets and variables -> Actions 中添加 CLOUDFLARE_SITE_URL（例如 https://naichacha.pages.dev）。"
+            exit 1
+          fi
+
+          CLEAN_URL="${SITE_URL%/}"
+          if [[ ! "$CLEAN_URL" =~ ^https://[A-Za-z0-9._-]+(:[0-9]+)?(/.*)?$ ]]; then
+            echo "::error::CLOUDFLARE_SITE_URL 必须是合法的 https:// 站点地址。"
+            exit 1
+          fi
+
+          PAYLOAD='{}'
+          if [ "${FORCE_PERSIST}" = "true" ]; then
+            PAYLOAD='{"force":true,"forcePersist":true}'
+          fi
+
+          AUTH_ARGS=()
+          if [ -n "${SYNC_TOKEN:-}" ]; then
+            AUTH_ARGS=(-H "X-Cron-Secret: ${SYNC_TOKEN}")
+          fi
+
+          RESPONSE_FILE="$(mktemp)"
+          trap 'rm -f "$RESPONSE_FILE"' EXIT
+
+          HTTP_STATUS=$(curl -sS --max-time 45 \
+            -o "$RESPONSE_FILE" \
+            -w "%{http_code}" \
+            -X POST "${CLEAN_URL}/api/cron/sync" \
+            -H "Content-Type: application/json" \
+            "${AUTH_ARGS[@]}" \
+            -d "$PAYLOAD")
+
+          echo "HTTP Status: ${HTTP_STATUS}"
+
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            echo "::error::同步接口返回异常状态码 ${HTTP_STATUS}"
+            head -c 500 "$RESPONSE_FILE"
+            echo ""
+            exit 1
+          fi
+
+          node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            console.log("Synced At:", data.syncedAt);
+            console.log("Latest Cutoff Date:", data.latestCutoffDate);
+            console.log("Skipped Due To Cooldown:", Boolean(data.skippedDueToCooldown));
+            console.log("KV Persisted:", Boolean(data.kvPersisted));
+            console.log("Total Changes:", data.totalChanges ?? 0);
+            if (Array.isArray(data.summaries)) {
+              for (const s of data.summaries) {
+                console.log(` - [${s.status}] ${s.id}: +${s.insertedCount || 0} / ~${s.updatedCount || 0}`);
+              }
+            }
+            if (!data.ok) process.exit(1);
+          ' "$RESPONSE_FILE"

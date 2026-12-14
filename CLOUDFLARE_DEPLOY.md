@@ -45,6 +45,7 @@ npx wrangler pages deploy dist --project-name=baby-formula-recall-checker
 ### 2. 配置环境变量（Secrets）
 在 Pages 项目 -> **Settings** -> **Environment variables** 中添加：
 - `ADMIN_API_TOKEN`（必填，用于家里追加公告时的安全鉴权）：设置一个你自己的高强度密钥，例如 `my-home-recall-secret-2026`。
+- `CRON_SECRET`（推荐，用于 GitHub Actions 定时调用 `/api/cron/sync` 时的鉴权；若不单独设置，已配置 `ADMIN_API_TOKEN` 时自动复用 `ADMIN_API_TOKEN`）。
 - `GEMINI_API_KEY`（可选，用于「拍罐底识别批号 / 拍条形码识别」）：填入你的 Gemini API Key。若未配置，手动输入批号、条形码数字查询和级联目录核验依然 100% 正常工作。
 
 ---
@@ -53,12 +54,17 @@ npx wrangler pages deploy dist --project-name=baby-formula-recall-checker
 
 你不需要每次有新召回都去改代码全量发布，也不需要担心首页显示死板的过期日期。首页副标题的 **「数据截止 YYYY-MM-DD」** 会根据最新一次追加或同步的时间**自动刷新**。
 
-### 方法 1：一键触发官方源增量巡检（自动去重追加）
-你可以在家里电脑、手机快捷指令或第三方定时任务（如 cron-job.org）向线上发送一个 POST 请求，系统会自动拉取 openFDA、香港食安中心 (CFS) 并核验中国 SAMR/GACC、澳洲 FSANZ、新西兰 MPI 等基准源：
+### 方法 1：通过 GitHub Actions 每天自动定时巡检（推荐，零成本）
+仓库已内置 `.github/workflows/sync-recalls.yml`（每天北京时间 08:00 与 20:00 自动运行，且内置 KV 写入防抖，无新记录时不会消耗多余的免费写入额度）。只需在 GitHub 仓库 → **Settings → Secrets and variables → Actions** 中配置两项：
+1. `CLOUDFLARE_SITE_URL`（放在 Variables 或 Secrets 均可）：你的线上访问地址，例如 `https://naichacha.pages.dev`
+2. `CRON_SECRET`（放在 Secrets）：与 Cloudflare 后台一致的定时密钥（若 Cloudflare 只配了 `ADMIN_API_TOKEN`，则填入同名 `ADMIN_API_TOKEN` 即可）
+
+配置完成后，可在 GitHub 仓库的 **Actions → Scheduled Recall Data Sync → Run workflow** 手动点一次立即验证；也可以在本地终端手动触发：
 
 ```bash
 curl -X POST "https://你的域名.pages.dev/api/cron/sync" \
   -H "Content-Type: application/json" \
+  -H "X-Cron-Secret: 你的_CRON_SECRET" \
   -d '{}'
 ```
 

@@ -19,11 +19,14 @@ import { runLocalConcurrentBarcodeStressTest } from '../../src/utils/barcodeStre
 import {
   CloudflareKvNamespaceLike,
   DEFAULT_EDGE_FRESHNESS_THRESHOLD_MS,
+  DEFAULT_SYNC_COOLDOWN_MS,
+  DEFAULT_SYNC_KV_MIN_WRITE_INTERVAL_MS,
   EdgeRecallStore,
   InMemoryKvNamespace,
   buildIncrementalRecallRecordFromInput,
-  performIncrementalOfficialSync,
-  verifyAdminToken
+  performIncrementalOfficialSyncWithMeta,
+  verifyAdminToken,
+  verifyCronSyncToken
 } from '../../src/server/edgeStoreAndSync';
 import {
   OcrExtractionResult,
@@ -35,7 +38,10 @@ export interface CloudflareEdgeEnv {
   RECALL_STORE_KV?: CloudflareKvNamespaceLike;
   GEMINI_API_KEY?: string;
   ADMIN_API_TOKEN?: string;
+  CRON_SECRET?: string;
   FRESHNESS_THRESHOLD_MS?: string;
+  SYNC_COOLDOWN_MS?: string;
+  SYNC_KV_MIN_WRITE_INTERVAL_MS?: string;
 }
 
 export interface CloudflarePagesEventContext {
@@ -45,23 +51,31 @@ export interface CloudflarePagesEventContext {
   waitUntil?: (promise: Promise<unknown>) => void;
 }
 
-const CORS_HEADERS: Record<string, string> = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Admin-Token',
+const SECURITY_HEADERS: Record<string, string> = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin'
+};
+
+const PUBLIC_CORS_HEADERS: Record<string, string> = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  ...SECURITY_HEADERS
 };
 
 // 当未在 Cloudflare 绑定 KV 时，使用跨请求内存兜底，确保首次部署零配置即可正常访问与查询
 const fallbackMemoryKv = new InMemoryKvNamespace();
 
-function jsonResponse(data: unknown, status: number = 200): Response {
+function jsonResponse(
+  data: unknown,
+  status: number = 200,
+  options?: { omitWildcardCors?: boolean }
+): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      ...CORS_HEADERS
+      ...(options?.omitWildcardCors ? SECURITY_HEADERS : PUBLIC_CORS_HEADERS)
     }
   });
 }
@@ -79,12 +93,19 @@ export async function handleEdgeApiRequest(
   request: Request,
   env: CloudflareEdgeEnv = {}
 ): Promise<Response> {
-  if (request.method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: CORS_HEADERS });
-  }
-
   const url = new URL(request.url);
   const pathname = url.pathname.replace(/\/+$/, '') || '/';
+  const isPrivilegedRoute =
+    pathname.startsWith('/api/admin/') ||
+    pathname === '/api/cron/sync' ||
+    pathname === '/api/sources/sync';
+
+  if (request.method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: isPrivilegedRoute ? SECURITY_HEADERS : PUBLIC_CORS_HEADERS
+    });
+  }
   const freshnessThresholdMs =
     Number(env.FRESHNESS_THRESHOLD_MS) || DEFAULT_EDGE_FRESHNESS_THRESHOLD_MS;
   const nowIso = new Date().toISOString();
@@ -302,28 +323,106 @@ export async function handleEdgeApiRequest(
       (pathname === '/api/sources/sync' || pathname === '/api/cron/sync') &&
       (request.method === 'POST' || request.method === 'GET')
     ) {
+      const providedToken =
+        request.headers.get('X-Cron-Secret') ||
+        request.headers.get('X-Admin-Token') ||
+        request.headers.get('Authorization');
+      const authCheck = verifyCronSyncToken(
+        providedToken,
+        env.CRON_SECRET,
+        env.ADMIN_API_TOKEN
+      );
+      if (!authCheck.authorized) {
+        return jsonResponse(
+          { ok: false, error: authCheck.error },
+          authCheck.status,
+          { omitWildcardCors: true }
+        );
+      }
+
       let skipExternalNetwork = false;
+      let forcePersist = false;
+      let forceRun = false;
       if (request.method === 'POST') {
         try {
-          const body = (await request.json()) as { skipExternalNetwork?: boolean };
+          const body = (await request.json()) as {
+            skipExternalNetwork?: boolean;
+            forcePersist?: boolean;
+            force?: boolean;
+          };
           skipExternalNetwork = Boolean(body?.skipExternalNetwork);
+          forcePersist = Boolean(body?.forcePersist);
+          forceRun = Boolean(body?.force);
         } catch {
           // ignore empty body
         }
       }
-      const summaries = await performIncrementalOfficialSync(store, {
+
+      const syncCooldownMs =
+        env.SYNC_COOLDOWN_MS !== undefined
+          ? Math.max(0, Number(env.SYNC_COOLDOWN_MS) || 0)
+          : DEFAULT_SYNC_COOLDOWN_MS;
+      const minKvWriteIntervalMs =
+        env.SYNC_KV_MIN_WRITE_INTERVAL_MS !== undefined
+          ? Math.max(0, Number(env.SYNC_KV_MIN_WRITE_INTERVAL_MS) || 0)
+          : DEFAULT_SYNC_KV_MIN_WRITE_INTERVAL_MS;
+
+      const lastSyncIso = store.getLastSyncTimestampIso();
+      const lastSyncMs = lastSyncIso ? Date.parse(lastSyncIso) : NaN;
+      const nowMs = Date.parse(nowIso) || Date.now();
+      const allowBypassCooldown = authCheck.authConfigured && forceRun;
+
+      if (
+        !skipExternalNetwork &&
+        !allowBypassCooldown &&
+        syncCooldownMs > 0 &&
+        !Number.isNaN(lastSyncMs) &&
+        nowMs - lastSyncMs >= 0 &&
+        nowMs - lastSyncMs < syncCooldownMs
+      ) {
+        return jsonResponse(
+          {
+            ok: true,
+            syncedAt: lastSyncIso,
+            latestCutoffDate: store.getLatestCutoffDate(),
+            skippedDueToCooldown: true,
+            kvPersisted: false,
+            totalChanges: 0,
+            summaries: [],
+            dataSources: store.getDataSources(freshnessThresholdMs, nowIso),
+            records: store.getRecords()
+          },
+          200,
+          { omitWildcardCors: true }
+        );
+      }
+
+      const { summaries, meta } = await performIncrementalOfficialSyncWithMeta(store, {
         freshnessThresholdMs,
         nowIso,
-        skipExternalNetwork
+        skipExternalNetwork,
+        minKvWriteIntervalMs,
+        forcePersist: authCheck.authConfigured && forcePersist
       });
-      return jsonResponse({
-        ok: true,
-        syncedAt: nowIso,
-        latestCutoffDate: store.getLatestCutoffDate(),
-        summaries,
-        dataSources: store.getDataSources(freshnessThresholdMs, nowIso),
-        records: store.getRecords()
-      });
+      return jsonResponse(
+        {
+          ok: true,
+          syncedAt: nowIso,
+          latestCutoffDate: store.getLatestCutoffDate(),
+          skippedDueToCooldown: false,
+          kvPersisted: meta.kvPersisted,
+          totalInserted: meta.totalInserted,
+          totalUpdated: meta.totalUpdated,
+          totalChanges: meta.totalChanges,
+          skippedKvWriteReason: meta.skippedKvWriteReason,
+          durationMs: meta.durationMs,
+          summaries,
+          dataSources: store.getDataSources(freshnessThresholdMs, nowIso),
+          records: store.getRecords()
+        },
+        200,
+        { omitWildcardCors: true }
+      );
     }
 
     // 9. POST /api/ocr
@@ -514,7 +613,11 @@ CRITICAL RULE: For any field that cannot be confirmed with certainty, output "�
         request.headers.get('X-Admin-Token') || request.headers.get('Authorization');
       const authCheck = verifyAdminToken(providedToken, env.ADMIN_API_TOKEN);
       if (!authCheck.authorized) {
-        return jsonResponse({ ok: false, error: authCheck.error }, authCheck.status);
+        return jsonResponse(
+          { ok: false, error: authCheck.error },
+          authCheck.status,
+          { omitWildcardCors: true }
+        );
       }
 
       const body = (await request.json()) as Record<string, unknown>;
@@ -525,7 +628,11 @@ CRITICAL RULE: For any field that cannot be confirmed with certainty, output "�
           : [body];
 
       if (rawItems.length === 0) {
-        return jsonResponse({ ok: false, error: '至少需要提供 1 条待追加的召回公告数据' }, 400);
+        return jsonResponse(
+          { ok: false, error: '至少需要提供 1 条待追加的召回公告数据' },
+          400,
+          { omitWildcardCors: true }
+        );
       }
 
       const outcomes: Array<{
@@ -538,7 +645,7 @@ CRITICAL RULE: For any field that cannot be confirmed with certainty, output "�
       for (const item of rawItems) {
         const built = buildIncrementalRecallRecordFromInput(item, nowIso);
         if (!built.ok) {
-          return jsonResponse({ ok: false, error: built.error }, 400);
+          return jsonResponse({ ok: false, error: built.error }, 400, { omitWildcardCors: true });
         }
         const outcome = await store.appendOrUpdateRecallRecord(built.record, nowIso, false);
         outcomes.push({
@@ -549,21 +656,27 @@ CRITICAL RULE: For any field that cannot be confirmed with certainty, output "�
         });
       }
 
-      await store.saveToKv();
-      await store.addAuditLog({
-        timestamp: nowIso,
-        action: 'INCREMENTAL_APPEND',
-        durationMs: Date.now() - startMs,
-        note: `Admin incremental append (${outcomes.map((o) => `${o.recall_id}:${o.action}`).join(', ')})`
-      });
+      await store.addAuditLog(
+        {
+          timestamp: nowIso,
+          action: 'INCREMENTAL_APPEND',
+          durationMs: Date.now() - startMs,
+          note: `Admin incremental append (${outcomes.map((o) => `${o.recall_id}:${o.action}`).join(', ')})`
+        },
+        true
+      );
 
-      return jsonResponse({
-        ok: true,
-        appendedAt: nowIso,
-        outcomes,
-        totalRecords: store.getRecords().length,
-        latestCutoffDate: store.getLatestCutoffDate()
-      });
+      return jsonResponse(
+        {
+          ok: true,
+          appendedAt: nowIso,
+          outcomes,
+          totalRecords: store.getRecords().length,
+          latestCutoffDate: store.getLatestCutoffDate()
+        },
+        200,
+        { omitWildcardCors: true }
+      );
     }
 
     return jsonResponse({ error: `未找到边缘 API 路由: ${request.method} ${pathname}` }, 404);

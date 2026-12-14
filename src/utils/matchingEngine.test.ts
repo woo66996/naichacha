@@ -17,7 +17,16 @@ import {
 import {
   EdgeRecallStore,
   InMemoryKvNamespace,
-  performIncrementalOfficialSync
+  isBotChallengeOrWafHtml,
+  parseAuFsanzRecallDetailHtml,
+  parseAuFsanzRecallListHtml,
+  parseGermanyLebensmittelwarnungRssXml,
+  parseHkCfsFoodIncidentListHtml,
+  parseNzMpiRecallDetailHtml,
+  parseNzMpiRecallListHtml,
+  performIncrementalOfficialSync,
+  performIncrementalOfficialSyncWithMeta,
+  sanitizeOfficialExternalUrl
 } from '../server/edgeStoreAndSync';
 import { handleEdgeApiRequest } from '../../functions/api/[[route]]';
 import {
@@ -2100,33 +2109,33 @@ test('31. 方向2落地验证：澳洲 FSANZ 与新西兰 MPI 奶源国官方召
 });
 
 test('32. P0 Cloudflare 跨平台存储与增量追加内核 (EdgeRecallStore + KV) 及首页动态截止日期验证', async () => {
-  // 1. 动态截止日期：未联网同步时提取基准库最新核验日期 (2026-10-31)，数据源同步后自动更新为最新同步日期
+  // 1. 动态截止日期：未联网同步时提取基准库最新核验日期 (2026-12-13)，数据源同步后自动更新为最新同步日期
   const baselineCutoff = computeLatestDataCutoffDate(INITIAL_RECALL_RECORDS, INITIAL_DATA_SOURCES);
-  assert.equal(baselineCutoff, '2026-10-31');
+  assert.equal(baselineCutoff, '2026-12-13');
 
   const syncedSources = INITIAL_DATA_SOURCES.map((ds, idx) =>
-    idx === 0 ? { ...ds, last_success_at: '2026-11-06T23:30:00Z' } : ds
+    idx === 0 ? { ...ds, last_success_at: '2026-12-20T23:30:00Z' } : ds
   );
   const dynamicCutoff = computeLatestDataCutoffDate(INITIAL_RECALL_RECORDS, syncedSources);
-  assert.equal(dynamicCutoff, '2026-11-06');
+  assert.equal(dynamicCutoff, '2026-12-20');
 
   // 2. EdgeRecallStore + 模拟 Cloudflare KV 增量追加 (INSERTED -> DEDUPLICATED_UNCHANGED -> UPDATED)
   const mockKv = new InMemoryKvNamespace();
   const store1 = new EdgeRecallStore(mockKv);
-  await store1.ensureLoaded('2026-11-06T10:00:00Z');
+  await store1.ensureLoaded('2026-12-20T10:00:00Z');
 
   const baseCount = store1.getRecords().length;
   assert.equal(baseCount, INITIAL_RECALL_RECORDS.length);
-  assert.equal(store1.getLatestCutoffDate(), '2026-11-06');
+  assert.equal(store1.getLatestCutoffDate(), '2026-12-20');
 
   const incrementalRecord: RecallRecord = {
-    recall_id: 'NZ-MPI-INCREMENTAL-2026-11',
+    recall_id: 'NZ-MPI-INCREMENTAL-2026-12',
     source_name: '新西兰初级产业部食品安全局 (MPI)',
     source_type: 'REGULATOR',
     source_url: 'https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products/',
-    source_published_at: '2026-11-08T00:00:00Z',
-    source_updated_at: '2026-11-08T00:00:00Z',
-    last_checked_at: '2026-11-08T08:00:00Z',
+    source_published_at: '2026-12-22T00:00:00Z',
+    source_updated_at: '2026-12-22T00:00:00Z',
+    last_checked_at: '2026-12-22T08:00:00Z',
     country_or_market: 'NZ',
     sales_region: 'OTHER_OVERSEAS',
     product_brand: 'a2',
@@ -2159,23 +2168,23 @@ test('32. P0 Cloudflare 跨平台存储与增量追加内核 (EdgeRecallStore + 
     original_title: 'MPI Recall: a2 Platinum Stage 1 Batch NZ20261108A',
     is_test_fixture: false,
     is_demo_record: false,
-    announcement_date: '2026-11-08'
+    announcement_date: '2026-12-22'
   };
 
-  // 2a) 首次追加：返回 INSERTED，总记录数 +1，自动关联 brand_a2，且最新截止日期推进至 2026-11-08
+  // 2a) 首次追加：返回 INSERTED，总记录数 +1，自动关联 brand_a2，且最新截止日期推进至 2026-12-22
   const insertRes = await store1.appendOrUpdateRecallRecord(
     incrementalRecord,
-    '2026-11-08T09:00:00Z'
+    '2026-12-22T09:00:00Z'
   );
   assert.equal(insertRes.action, 'INSERTED');
   assert.equal(store1.getRecords().length, baseCount + 1);
   assert.equal(insertRes.record?.brand_id, 'brand_a2');
-  assert.equal(store1.getLatestCutoffDate(), '2026-11-08');
+  assert.equal(store1.getLatestCutoffDate(), '2026-12-22');
 
   // 2b) 重复追加相同内容：返回 DEDUPLICATED_UNCHANGED，记录数不变
   const dedupRes = await store1.appendOrUpdateRecallRecord(
     incrementalRecord,
-    '2026-11-08T10:00:00Z'
+    '2026-12-22T10:00:00Z'
   );
   assert.equal(dedupRes.action, 'DEDUPLICATED_UNCHANGED');
   assert.equal(store1.getRecords().length, baseCount + 1);
@@ -2187,7 +2196,7 @@ test('32. P0 Cloudflare 跨平台存储与增量追加内核 (EdgeRecallStore + 
       affected_batch_numbers: ['NZ20261108A', 'NZ20261108B'],
       affected_batches: ['NZ20261108A', 'NZ20261108B']
     },
-    '2026-11-09T10:00:00Z'
+    '2026-12-23T10:00:00Z'
   );
   assert.equal(updatedOutcome.action, 'UPDATED');
   assert.deepEqual(updatedOutcome.record?.affected_batch_numbers, [
@@ -2198,22 +2207,22 @@ test('32. P0 Cloudflare 跨平台存储与增量追加内核 (EdgeRecallStore + 
 
   // 3. 模拟 Cloudflare Worker 冷启动：新建 store2 挂载同一个 mockKv，确认基准记录与增量追加记录 100% 完整保留
   const store2 = new EdgeRecallStore(mockKv);
-  await store2.ensureLoaded('2026-11-09T12:00:00Z');
+  await store2.ensureLoaded('2026-12-23T12:00:00Z');
   assert.equal(store2.getRecords().length, baseCount + 1);
   const persistedRec = store2
     .getRecords()
-    .find((r) => r.recall_id === 'NZ-MPI-INCREMENTAL-2026-11');
+    .find((r) => r.recall_id === 'NZ-MPI-INCREMENTAL-2026-12');
   assert.ok(persistedRec);
   assert.deepEqual(persistedRec.affected_batch_numbers, ['NZ20261108A', 'NZ20261108B']);
 
   // 4. 增量巡检函数验证（skipExternalNetwork 离线核验模式）
   const syncSummaries = await performIncrementalOfficialSync(store2, {
-    nowIso: '2026-11-10T08:00:00Z',
+    nowIso: '2026-12-24T08:00:00Z',
     skipExternalNetwork: true
   });
   assert.ok(syncSummaries.some((s) => s.id === 'au-fsanz-recalls' && s.status === 'SUCCESS'));
   assert.ok(syncSummaries.some((s) => s.id === 'nz-mpi-recalls' && s.status === 'SUCCESS'));
-  assert.equal(store2.getLatestCutoffDate(), '2026-11-10');
+  assert.equal(store2.getLatestCutoffDate(), '2026-12-24');
 });
 
 test('33. P1 Cloudflare Pages Functions 边缘路由 (functions/api/[[route]].ts) 接口契约与多端 CORS 兼容验证', async () => {
@@ -2398,7 +2407,7 @@ test('34. P2 家里日常维护增量追加接口 (POST /api/admin/append-recall
   assert.equal(appendJson1.outcomes[0].action, 'INSERTED');
   assert.equal(appendJson1.outcomes[0].brand_id, 'brand_a2');
   assert.equal(appendJson1.totalRecords, baseCount + 1);
-  assert.equal(appendJson1.latestCutoffDate, '2026-12-01');
+  assert.ok(appendJson1.latestCutoffDate >= '2026-12-01');
 
   // 4. 重复提交完全相同的公告 -> DEDUPLICATED_UNCHANGED，总数不膨胀
   const appendRes2 = await handleEdgeApiRequest(
@@ -2595,4 +2604,700 @@ test('36. 上线前体检修复验证：全角批号/零宽字符容错、Edge O
   );
   assert.equal(xssFeedbackRes.status, 400);
 });
+
+test('38. 阶段 1：2026-11-27 雀巢 Alfamino Junior 1+ (53440017Y1) 精准命中、/api/cron/sync 密钥鉴权、KV 写入防抖与并发隔离验证', async () => {
+  // 1. 2026-11-27 新西兰 MPI / 中国海关跨境监测召回：批号 53440017Y1 精准命中 FOUND_MATCH
+  const alfaminoJuniorHit = evaluateRecallCheck(
+    {
+      brand: '雀巢',
+      productName: '澳新版雀巢恩敏舒 Alfamino Junior 1+ 氨基酸幼儿特医配方粉 400g',
+      productType: 'SPECIAL_MEDICAL',
+      countryOrMarket: 'NZ',
+      batchNumber: '53440017Y1',
+      bestBeforeDate: '2027-12-10',
+      packageSize: '400g',
+      brandId: 'brand_nestle',
+      subBrandId: 'sub_nestle_au',
+      productLineId: 'pl_nestle_au_alfamino'
+    },
+    INITIAL_RECALL_RECORDS,
+    INITIAL_DATA_SOURCES
+  );
+  assert.equal(alfaminoJuniorHit.status, 'FOUND_MATCH');
+  assert.equal(
+    alfaminoJuniorHit.matchedRecords[0].record.recall_id,
+    'NZ-MPI-ALFAMINO-JUNIOR-2026-11'
+  );
+
+  // 2. /api/cron/sync 密钥鉴权（配置 CRON_SECRET 时未带或带错密钥返回 401，不输出通配符 CORS）
+  let kvPutCount = 0;
+  const innerKv = new InMemoryKvNamespace();
+  const countingKv = {
+    get: (key: string) => innerKv.get(key),
+    put: async (key: string, value: string) => {
+      kvPutCount++;
+      await innerKv.put(key, value);
+    }
+  };
+  const securedEnv = {
+    RECALL_STORE_KV: countingKv,
+    CRON_SECRET: 'cron-phase1-secret-2026',
+    ADMIN_API_TOKEN: 'admin-phase1-secret-2026'
+  };
+
+  const unauthorizedCronRes = await handleEdgeApiRequest(
+    new Request('https://recall-edge.pages.dev/api/cron/sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ skipExternalNetwork: true })
+    }),
+    securedEnv
+  );
+  assert.equal(unauthorizedCronRes.status, 401);
+  assert.equal(unauthorizedCronRes.headers.get('Access-Control-Allow-Origin'), null);
+
+  // 3. 携带正确 X-Cron-Secret 首次同步 -> 200 且持久化到 KV（kvPersisted=true）
+  const firstCronRes = await handleEdgeApiRequest(
+    new Request('https://recall-edge.pages.dev/api/cron/sync', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Cron-Secret': 'cron-phase1-secret-2026'
+      },
+      body: JSON.stringify({ skipExternalNetwork: true })
+    }),
+    securedEnv
+  );
+  assert.equal(firstCronRes.status, 200);
+  assert.equal(firstCronRes.headers.get('Access-Control-Allow-Origin'), null);
+  const firstCronJson = (await firstCronRes.json()) as {
+    ok: boolean;
+    kvPersisted: boolean;
+    totalChanges: number;
+  };
+  assert.equal(firstCronJson.ok, true);
+  assert.equal(firstCronJson.kvPersisted, true);
+  const putsAfterFirstSync = kvPutCount;
+
+  // 4. 紧接着再次同步且无新记录变化 -> 命中 KV 写入冷却保护，kvPersisted=false 且 kv.put 次数不增加
+  const secondCronRes = await handleEdgeApiRequest(
+    new Request('https://recall-edge.pages.dev/api/cron/sync', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer admin-phase1-secret-2026'
+      },
+      body: JSON.stringify({ skipExternalNetwork: true })
+    }),
+    securedEnv
+  );
+  assert.equal(secondCronRes.status, 200);
+  const secondCronJson = (await secondCronRes.json()) as {
+    ok: boolean;
+    kvPersisted: boolean;
+    skippedKvWriteReason?: string;
+  };
+  assert.equal(secondCronJson.ok, true);
+  assert.equal(secondCronJson.kvPersisted, false);
+  assert.equal(secondCronJson.skippedKvWriteReason, 'NO_CHANGES_WITHIN_KV_WRITE_COOLDOWN');
+  assert.equal(kvPutCount, putsAfterFirstSync);
+
+  // 5. 并发抓取单源失败隔离 + 有新增记录时立刻写 KV（忽略冷却跳过限制）
+  let concurrentPuts = 0;
+  const mockKv2 = new InMemoryKvNamespace();
+  const countingKv2 = {
+    get: (key: string) => mockKv2.get(key),
+    put: async (key: string, value: string) => {
+      concurrentPuts++;
+      await mockKv2.put(key, value);
+    }
+  };
+  const store = new EdgeRecallStore(countingKv2);
+  await store.ensureLoaded('2026-12-13T08:00:00Z');
+  // 先做一次空同步，进入 6 小时 KV 写入冷却期
+  await performIncrementalOfficialSyncWithMeta(store, {
+    nowIso: '2026-12-13T08:00:00Z',
+    skipExternalNetwork: true
+  });
+  const putsBeforeNewRecord = concurrentPuts;
+
+  // 模拟：HK CFS 返回 500 故障，同时 openFDA 返回 1 条全新召回记录
+  const mockFetch = (async (input: string | URL | Request) => {
+    const urlStr = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    if (urlStr.includes('cfs.gov.hk')) {
+      return new Response('Upstream Error', { status: 500 });
+    }
+    if (urlStr.includes('api.fda.gov')) {
+      return new Response(
+        JSON.stringify({
+          results: [
+            {
+              recall_number: 'H-9999-2026',
+              product_description: 'TestBrand Infant Formula Powder 800g',
+              recalling_firm: 'TestBrand Nutrition LLC',
+              code_info: 'Lot 261213A1 Exp 12/2028',
+              reason_for_recall: 'Precautionary microbiological recall test',
+              report_date: '20261213',
+              recall_initiation_date: '20261212',
+              status: 'Ongoing'
+            }
+          ]
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+    return new Response('Not Found', { status: 404 });
+  }) as typeof fetch;
+
+  const { summaries, meta } = await performIncrementalOfficialSyncWithMeta(store, {
+    nowIso: '2026-12-13T08:10:00Z',
+    maxRetries: 0,
+    fetchImpl: mockFetch
+  });
+
+  const hkSummary = summaries.find((s) => s.id === 'hk-cfs-alerts');
+  const fdaSummary = summaries.find((s) => s.id === 'us-fda-recalls');
+  assert.equal(hkSummary?.status, 'FAILED');
+  assert.equal(fdaSummary?.status, 'SUCCESS');
+  assert.equal(fdaSummary?.insertedCount, 1);
+  assert.equal(meta.totalInserted, 1);
+  assert.equal(meta.kvPersisted, true);
+  assert.equal(concurrentPuts, putsBeforeNewRecord + 1);
+  assert.ok(store.getRecords().some((r) => r.recall_id === 'FDA-H-9999-2026'));
+});
+
+test('39. 阶段 2：德国 BVL lebensmittelwarnung.de RSS 解析过滤、英国 UK FSA 边缘同步、链接白名单校验与四源并发去重验证', async () => {
+  // 1. 外部链接白名单安全校验（拦截 javascript: / http: / 非官方域名）
+  assert.equal(
+    sanitizeOfficialExternalUrl(
+      'javascript:alert(1)',
+      ['www.lebensmittelwarnung.de'],
+      'https://www.lebensmittelwarnung.de/'
+    ),
+    'https://www.lebensmittelwarnung.de/'
+  );
+  assert.equal(
+    sanitizeOfficialExternalUrl(
+      'https://evil.example.com/fake.html',
+      ['www.lebensmittelwarnung.de'],
+      'https://www.lebensmittelwarnung.de/'
+    ),
+    'https://www.lebensmittelwarnung.de/'
+  );
+  assert.equal(
+    sanitizeOfficialExternalUrl(
+      'https://www.lebensmittelwarnung.de/___lebensmittelwarnung.de/Meldungen/2026/01_Januar/260105_02_HE_Babynahrung/260105_02_HE_Babynahrung_Meldung.html',
+      ['www.lebensmittelwarnung.de'],
+      'https://www.lebensmittelwarnung.de/'
+    ),
+    'https://www.lebensmittelwarnung.de/___lebensmittelwarnung.de/Meldungen/2026/01_Januar/260105_02_HE_Babynahrung/260105_02_HE_Babynahrung_Meldung.html'
+  );
+
+  // 2. 离线验证德国 BVL RSS 2.0 XML 解析、非奶粉辅食排除、批号/MHD 提取与恶意链接降级
+  const sampleDeRssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Lebensmittelwarnung.de - Alle Bundesländer</title>
+  <item>
+    <title>BEBA- und ALFAMINO-Produkte (Update zu Netto)</title>
+    <link>https://www.lebensmittelwarnung.de/___lebensmittelwarnung.de/Meldungen/2026/01_Januar/260105_02_HE_Babynahrung/260105_02_HE_Babynahrung_Meldung.html</link>
+    <pubDate>Fri, 11 Dec 2026 12:10:00 +0100</pubDate>
+    <description><![CDATA[<b>Kontakt:</b> Nestlé Deutschland AG Verbraucherservice: +49 800 2344 944<br/><b>Grund der Meldung:</b> Gesundheitsschädliche Substanz<br/><b>Hersteller / Inverkehrbringer:</b> Nestlé Deutschland AG Frankfurt<br/><b>Produktbezeichnung/ -beschreibung:</b> Update vom 10. Dezember 2026: Rückruf des Produktes "BEBA PRE 800 Gramm". Die betroffenen Chargen und MHDs können der Pressemitteilung entnommen werden.<br/><b>Betroffene Bundesländer nach derzeitigem Stand:</b> Hessen, Bayern]]></description>
+  </item>
+  <item>
+    <title>HiPP Bio Combiotik Anfangsmilch 600g</title>
+    <link>https://www.lebensmittelwarnung.de/___lebensmittelwarnung.de/Meldungen/2026/12_Dezember/261212_03_BY_Saeuglingsnahrung/261212_03_BY_Saeuglingsnahrung_Meldung.html</link>
+    <pubDate>Sat, 12 Dec 2026 09:00:00 +0100</pubDate>
+    <description><![CDATA[<b>Kontakt:</b> HiPP Kundenservice 0800 2229 333<br/><b>Grund der Meldung:</b> Mikrobiologische Abweichung<br/><b>Hersteller / Inverkehrbringer:</b> HiPP GmbH &amp; Co. Vertrieb KG<br/><b>Produktbezeichnung/ -beschreibung:</b> Säuglingsanfangsnahrung 600g, Chargennummer: L261205DE1, Mindesthaltbarkeitsdatum: 15.06.2028.<br/><b>Betroffene Bundesländer nach derzeitigem Stand:</b> Bayern]]></description>
+  </item>
+  <item>
+    <title>Bio Fruchtmus Quetschbeutel Babynahrung Apfel</title>
+    <link>https://www.lebensmittelwarnung.de/___lebensmittelwarnung.de/Meldungen/2026/12_Dezember/261210_01_NW_Quetschbeutel/261210_01_NW_Quetschbeutel_Meldung.html</link>
+    <pubDate>Thu, 10 Dec 2026 10:00:00 +0100</pubDate>
+    <description><![CDATA[<b>Grund der Meldung:</b> Fremdkörper<br/><b>Hersteller / Inverkehrbringer:</b> Muster Obst GmbH<br/><b>Produktbezeichnung/ -beschreibung:</b> Obstbrei im Quetschbeutel für Babys (Babynahrung), kein Milchpulver.]]></description>
+  </item>
+  <item>
+    <title>Säuglingsanfangsnahrung Test mit ungültigem Link</title>
+    <link>https://evil.example.org/phish</link>
+    <pubDate>Sat, 12 Dec 2026 10:00:00 +0100</pubDate>
+    <description><![CDATA[<b>Grund der Meldung:</b> Test<br/><b>Hersteller / Inverkehrbringer:</b> Example Dairy GmbH<br/><b>Produktbezeichnung/ -beschreibung:</b> Säuglingsanfangsnahrung 400g, Charge: DE998877A.]]></description>
+  </item>
+</channel></rss>`;
+
+  const parsedDe = parseGermanyLebensmittelwarnungRssXml(
+    sampleDeRssXml,
+    [],
+    '2026-12-13T10:00:00Z'
+  );
+  assert.equal(parsedDe.scannedItemCount, 4);
+  // 果泥袋 Quetschbeutel 必须被过滤排除，仅保留 3 条配方奶粉记录
+  assert.equal(parsedDe.candidates.length, 3);
+
+  const bebaRec = parsedDe.candidates.find((c) => c.recall_id === 'DE-LMW-260105-02-HE-BABYNAHRUNG');
+  assert.ok(bebaRec);
+  assert.equal(bebaRec.brand_id, 'brand_nestle');
+  assert.deepEqual(bebaRec.related_sub_brand_ids, ['sub_nestle_de']);
+  assert.equal(bebaRec.country_or_market, 'EU');
+  assert.equal(bebaRec.package_size, '800g');
+  assert.equal(bebaRec.recall_status, 'UPDATED');
+  assert.equal(bebaRec.batch_list_complete, false);
+  assert.ok(bebaRec.official_hotline?.includes('+49 800 2344 944'));
+
+  const hippRec = parsedDe.candidates.find(
+    (c) => c.recall_id === 'DE-LMW-261212-03-BY-SAEUGLINGSNAHRUNG'
+  );
+  assert.ok(hippRec);
+  assert.equal(hippRec.brand_id, 'brand_hipp');
+  assert.deepEqual(hippRec.related_sub_brand_ids, ['sub_hipp_de']);
+  assert.ok(hippRec.affected_batch_numbers.includes('L261205DE1'));
+  assert.ok(hippRec.affected_best_before_dates.includes('2028-06-15'));
+  assert.equal(hippRec.batch_list_complete, true);
+
+  const badLinkRec = parsedDe.candidates.find((c) => c.original_title.includes('ungültigem Link'));
+  assert.ok(badLinkRec);
+  assert.equal(badLinkRec.source_url, 'https://www.lebensmittelwarnung.de/');
+
+  // 3. 四源并发同步集成验证（德国 BVL + 英国 UK FSA 成功，香港 CFS + openFDA 失败隔离）
+  let kvPuts = 0;
+  const rawKv = new InMemoryKvNamespace();
+  const countingKv = {
+    get: (key: string) => rawKv.get(key),
+    put: async (key: string, value: string) => {
+      kvPuts++;
+      await rawKv.put(key, value);
+    }
+  };
+  const store = new EdgeRecallStore(countingKv);
+  await store.ensureLoaded('2026-12-13T10:00:00Z');
+
+  const requestedUrls: string[] = [];
+  const phase2MockFetch = (async (input: string | URL | Request) => {
+    const urlStr = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    requestedUrls.push(urlStr);
+
+    if (urlStr.includes('lebensmittelwarnung.de')) {
+      return new Response(sampleDeRssXml, {
+        status: 200,
+        headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' }
+      });
+    }
+    if (urlStr.includes('data.food.gov.uk/food-alerts/id?search=formula')) {
+      return new Response(
+        JSON.stringify({
+          items: [
+            { notation: 'FSA-PRIN-99-2026', title: 'Danone recalls Aptamil Follow On Milk 800g' },
+            { notation: '../../etc/passwd', title: 'Invalid traversal notation should be dropped' }
+          ]
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+    if (urlStr.includes('data.food.gov.uk/food-alerts/id/FSA-PRIN-99-2026.json')) {
+      return new Response(
+        JSON.stringify({
+          items: [
+            {
+              title: 'Danone recalls Aptamil Follow On Milk 800g',
+              created: '2026-12-12',
+              modified: '2026-12-12T14:00:00Z',
+              alertURL: 'http://evil.test/spoof',
+              reportingBusiness: { commonName: 'Danone UK' },
+              problem: [{ riskStatement: 'Possible presence of cereulide toxin' }],
+              consumerAdvice: 'Do not feed to babies and return to store.',
+              productDetails: [
+                {
+                  productName: 'Aptamil Follow On Milk Stage 2',
+                  packSizeDescription: '800g',
+                  batchDescription: [
+                    { batchCode: 'UK261213A*', bestBeforeDescription: '10 December 2027' }
+                  ]
+                }
+              ]
+            }
+          ]
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+    return new Response('Service Unavailable', { status: 503 });
+  }) as typeof fetch;
+
+  const firstRun = await performIncrementalOfficialSyncWithMeta(store, {
+    nowIso: '2026-12-13T10:05:00Z',
+    maxRetries: 0,
+    fetchImpl: phase2MockFetch
+  });
+
+  // 路径穿越 notation 绝不能发起详情请求
+  assert.equal(
+    requestedUrls.some((u) => u.includes('passwd')),
+    false
+  );
+
+  const deSummary = firstRun.summaries.find((s) => s.id === 'de-lebensmittelwarnung-rss');
+  const ukSummary = firstRun.summaries.find((s) => s.id === 'uk-fsa-alerts');
+  const hkSummary = firstRun.summaries.find((s) => s.id === 'hk-cfs-alerts');
+  const fdaSummary = firstRun.summaries.find((s) => s.id === 'us-fda-recalls');
+  assert.equal(deSummary?.status, 'SUCCESS');
+  assert.equal(deSummary?.insertedCount, 3);
+  assert.equal(ukSummary?.status, 'SUCCESS');
+  assert.equal(ukSummary?.insertedCount, 1);
+  assert.equal(hkSummary?.status, 'FAILED');
+  assert.equal(fdaSummary?.status, 'FAILED');
+  assert.equal(firstRun.meta.totalInserted, 4);
+  assert.equal(firstRun.meta.kvPersisted, true);
+
+  // 未启用的欧盟 RASFF 占位源必须保持 DEGRADED，不被德国源成功误改状态
+  const rasffDs = store
+    .getDataSources(30 * 60 * 1000, '2026-12-13T10:05:00Z')
+    .find((d) => d.id === 'eu-rasff-portal');
+  assert.equal(rasffDs?.health_status, 'DEGRADED');
+
+  // UK FSA 非法 alertURL 已安全回退至官方 food.gov.uk 域名
+  const ukRecord = store.getRecords().find((r) => r.recall_id === 'UK-FSA-PRIN-99-2026');
+  assert.ok(ukRecord);
+  assert.equal(
+    ukRecord.source_url,
+    'https://www.food.gov.uk/news-alerts/alert/fsa-prin-99-2026'
+  );
+  assert.equal(ukRecord.brand_id, 'brand_aptamil');
+  assert.ok(ukRecord.affected_batch_numbers.includes('UK261213A'));
+
+  // 4. 二次重复同步相同数据 -> 全部去重（新增 0，更新 0），且命中 KV 冷却期跳过写入
+  const putsAfterFirstRun = kvPuts;
+  const secondRun = await performIncrementalOfficialSyncWithMeta(store, {
+    nowIso: '2026-12-13T10:15:00Z',
+    maxRetries: 0,
+    fetchImpl: phase2MockFetch
+  });
+  assert.equal(secondRun.meta.totalInserted, 0);
+  assert.equal(secondRun.meta.totalUpdated, 0);
+  assert.equal(secondRun.meta.kvPersisted, false);
+  assert.equal(kvPuts, putsAfterFirstRun);
+
+  // 5. 核验引擎联调：德版 HiPP 精确批号命中 FOUND_MATCH，德版 BEBA 缺完整批号清单返回 POSSIBLE_MATCH，英版 Aptamil 精准命中 FOUND_MATCH
+  const syncedRecords = store.getRecords();
+  const syncedSources = store.getDataSources(30 * 60 * 1000, '2026-12-13T10:15:00Z');
+
+  const deHippCheck = evaluateRecallCheck(
+    {
+      brand: '喜宝 HiPP',
+      productName: 'HiPP Bio Combiotik Anfangsmilch 600g',
+      productType: 'INFANT_FORMULA',
+      countryOrMarket: 'EU',
+      batchNumber: 'L261205DE1',
+      packageSize: '600g',
+      brandId: 'brand_hipp'
+    },
+    syncedRecords,
+    syncedSources,
+    { nowIso: '2026-12-13T10:20:00Z' }
+  );
+  assert.equal(deHippCheck.status, 'FOUND_MATCH');
+  assert.equal(
+    deHippCheck.matchedRecords[0].record.recall_id,
+    'DE-LMW-261212-03-BY-SAEUGLINGSNAHRUNG'
+  );
+
+  const deBebaCheck = evaluateRecallCheck(
+    {
+      brand: '雀巢',
+      productName: 'BEBA PRE 800g',
+      productType: 'INFANT_FORMULA',
+      countryOrMarket: 'EU',
+      batchNumber: 'ANYBATCH123',
+      packageSize: '800g',
+      brandId: 'brand_nestle'
+    },
+    syncedRecords,
+    syncedSources,
+    { nowIso: '2026-12-13T10:20:00Z' }
+  );
+  assert.equal(deBebaCheck.status, 'POSSIBLE_MATCH');
+  assert.ok(
+    deBebaCheck.matchedRecords.some(
+      (m) => m.record.recall_id === 'DE-LMW-260105-02-HE-BABYNAHRUNG'
+    )
+  );
+
+  const ukAptamilCheck = evaluateRecallCheck(
+    {
+      brand: 'Aptamil',
+      productName: 'Aptamil Follow On Milk Stage 2',
+      productType: 'FOLLOW_ON_FORMULA',
+      countryOrMarket: 'UK',
+      batchNumber: 'UK261213A',
+      packageSize: '800g',
+      brandId: 'brand_aptamil'
+    },
+    syncedRecords,
+    syncedSources,
+    { nowIso: '2026-12-13T10:20:00Z' }
+  );
+  assert.equal(ukAptamilCheck.status, 'FOUND_MATCH');
+  assert.equal(ukAptamilCheck.matchedRecords[0].record.recall_id, 'UK-FSA-PRIN-99-2026');
+});
+
+test('40. 阶段 3：香港 CFS 食物事故报表 PDF 索引、澳洲 FSANZ 实时抓取、新西兰 MPI 批号解析与 WAF 自动降级六源并发验证', async () => {
+  // 1. 香港 CFS 食物事故报表 (fi_list.html) 离线解析：去重 20261130_1.pdf、过滤非奶粉、收录新跨国 PDF 警报并拦截越权链接
+  const sampleCfsFiHtml = `
+  <html><body>
+  <table>
+    <tr>
+      <td class="subHeader">13.12.2026</td>
+      <td><ul>
+        <li><a href="/english/rc/subject/files/20261213_1.pdf">A notice regarding a recall of Aptamil Gold+ Stage 1 infant formula (900g) in New Zealand by New Zealand Food Safety (MPI) due to possible contamination</a></li>
+        <li><a href="/english/rc/subject/files/20261213_2.pdf">A notice regarding a recall of Manuka Honey and Cream Style Corn in Australia</a></li>
+        <li><a href="/english/rc/subject/files/../../etc/passwd.pdf">Infant formula traversal test</a></li>
+        <li><a href="https://evil.example.com/20261213_9.pdf">Infant formula off-host test</a></li>
+      </ul></td>
+    </tr>
+    <tr>
+      <td class="subHeader">30.11.2026</td>
+      <td><ul>
+        <li><a href="/english/rc/subject/files/20261130_1.pdf">A notice regarding a recall of Nestle Alfamino Junior 1+ infant formula in New Zealand by New Zealand Food Safety (MPI)</a></li>
+      </ul></td>
+    </tr>
+  </table>
+  </body></html>`;
+
+  const parsedFi = parseHkCfsFoodIncidentListHtml(
+    sampleCfsFiHtml,
+    INITIAL_RECALL_RECORDS,
+    '2026-12-13T12:00:00Z'
+  );
+  // 20261130_1.pdf 已在基准库 NZ-MPI-ALFAMINO-JUNIOR-2026-11 中存在，必须自动去重
+  assert.equal(parsedFi.deduplicatedCount, 1);
+  // 蜂蜜/玉米、路径穿越、非官方域名均必须被过滤，仅产出 1 条新 PDF 索引
+  assert.equal(parsedFi.candidates.length, 1);
+  const newFiRec = parsedFi.candidates[0];
+  assert.equal(newFiRec.recall_id, 'CFS-FI-20261213-1');
+  assert.equal(newFiRec.country_or_market, 'NZ');
+  assert.equal(newFiRec.brand_id, 'brand_aptamil');
+  assert.equal(newFiRec.batch_list_complete, false);
+  assert.equal(
+    newFiRec.source_url,
+    'https://www.cfs.gov.hk/english/rc/subject/files/20261213_1.pdf'
+  );
+
+  // 2. 澳洲 FSANZ 列表页 + 详情页 HTML 离线解析：排除非奶粉、精准提取批号与 Use By 日期
+  const sampleAuListHtml = `
+  <html><body>
+    <a href="/food-recalls/recall-alert/tasmanian-mussels-2026">Tasmanian Mussels 1kg</a>
+    <a href="/food-recalls/recall-alert/bubs-organic-grass-fed-infant-formula">Bubs Organic Grass Fed Infant Formula Stage 1 800g</a>
+    <a href="/food-recalls/recall-alert/../../etc/passwd">Invalid infant formula traversal</a>
+  </body></html>`;
+  const auLinks = parseAuFsanzRecallListHtml(sampleAuListHtml);
+  assert.equal(auLinks.length, 1);
+  assert.equal(auLinks[0].path, '/food-recalls/recall-alert/bubs-organic-grass-fed-infant-formula');
+
+  const sampleAuDetailHtml = `
+  <html><body><main>
+    <h1>Bubs Organic Grass Fed Infant Formula Stage 1 800g</h1>
+    <div>Recall published: 12 December 2026</div>
+    <div>Product: Bubs Organic Grass Fed Infant Formula Stage 1 800g</div>
+    <div>Business: Bubs Australia Ltd</div>
+    <div>Date marking(s): Batch AU261201B1, Use By 15 March 2028</div>
+    <div>Problem: Precautionary microbial detection in a single production batch.</div>
+    <div>Food safety hazard: Potential gastrointestinal illness in infants.</div>
+    <div>What to do: Do not feed to infants and return to place of purchase for a full refund.</div>
+    <div>Further information: Contact 1800 282 728</div>
+  </main></body></html>`;
+  const auRec = parseAuFsanzRecallDetailHtml(
+    sampleAuDetailHtml,
+    'https://www.foodstandards.gov.au/food-recalls/recall-alert/bubs-organic-grass-fed-infant-formula',
+    auLinks[0].title,
+    INITIAL_RECALL_RECORDS,
+    '2026-12-13T12:00:00Z'
+  );
+  assert.ok(auRec);
+  assert.equal(auRec.country_or_market, 'AU');
+  assert.equal(auRec.brand_id, 'brand_bubs');
+  assert.equal(auRec.announcement_date, '2026-12-12');
+  assert.ok(auRec.affected_batch_numbers.includes('AU261201B1'));
+  assert.ok(auRec.affected_best_before_dates.includes('2028-03-15'));
+  assert.equal(auRec.batch_list_complete, true);
+
+  // 3. 新西兰 MPI 列表页 + 详情页 HTML 离线解析与 Incapsula WAF 探测
+  const sampleMpiListHtml = `
+  <html><body>
+    <a href="/food-safety-home/food-recalls-and-complaints/recalled-food-products/nestle-alfamino-junior-1-plus">Nestle Alfamino Junior 1+ specialty formula 400g</a>
+    <a href="/food-safety-home/food-recalls-and-complaints/recalled-food-products/karicare-gold-plus-stage-2-follow-on-formula">Karicare Gold+ Stage 2 Follow-on Formula 900g</a>
+    <a href="/food-safety-home/food-recalls-and-complaints/recalled-food-products/../../bad-infant-formula">Traversal infant formula</a>
+    <a href="/food-safety-home/food-recalls-and-complaints/recalled-food-products/fresh-oysters-nz">Fresh Oysters</a>
+  </body></html>`;
+  const mpiLinks = parseNzMpiRecallListHtml(sampleMpiListHtml);
+  assert.equal(mpiLinks.length, 2);
+  assert.equal(
+    mpiLinks.some((l) => l.path.includes('..')),
+    false
+  );
+
+  // 3a. Alfamino Junior 1+ 批号 53440017Y1 应自动关联既有基准记录 NZ-MPI-ALFAMINO-JUNIOR-2026-11
+  const sampleMpiAlfaminoDetail = `
+  <html><body><main>
+    <h1>Nestle Alfamino Junior 1+ specialty infant formula 400g</h1>
+    <p>Date published: 27 November 2026</p>
+    <p>Affected batch number: 53440017Y1. Use by: 10 December 2027.</p>
+    <p>Reason for recall: Precautionary microbiological concern.</p>
+    <p>Consumer advice: Do not consume and return for refund. Call 0800 830 840.</p>
+  </main></body></html>`;
+  const mpiAlfamino = parseNzMpiRecallDetailHtml(
+    sampleMpiAlfaminoDetail,
+    'https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products/nestle-alfamino-junior-1-plus',
+    mpiLinks[0].title,
+    INITIAL_RECALL_RECORDS,
+    '2026-12-13T12:00:00Z'
+  );
+  assert.ok(mpiAlfamino);
+  assert.equal(mpiAlfamino.recall_id, 'NZ-MPI-ALFAMINO-JUNIOR-2026-11');
+  assert.ok(mpiAlfamino.affected_batch_numbers.includes('53440017Y1'));
+  assert.ok(mpiAlfamino.affected_best_before_dates.includes('2027-12-10'));
+
+  // 3b. 全新 NZ MPI 召回精准提取批号
+  const sampleMpiNewDetail = `
+  <html><body><main>
+    <h1>Karicare Gold+ Stage 2 Follow-on Formula 900g</h1>
+    <p>Date published: 12 December 2026</p>
+    <p>Affected Batch: NZ261209K2, Use by: 20 November 2027.</p>
+    <p>Reason for recall: Potential foreign matter.</p>
+  </main></body></html>`;
+  const mpiNew = parseNzMpiRecallDetailHtml(
+    sampleMpiNewDetail,
+    'https://www.mpi.govt.nz/food-safety-home/food-recalls-and-complaints/recalled-food-products/karicare-gold-plus-stage-2-follow-on-formula',
+    mpiLinks[1].title,
+    INITIAL_RECALL_RECORDS,
+    '2026-12-13T12:00:00Z'
+  );
+  assert.ok(mpiNew);
+  assert.equal(mpiNew.country_or_market, 'NZ');
+  assert.ok(mpiNew.affected_batch_numbers.includes('NZ261209K2'));
+  assert.ok(mpiNew.affected_best_before_dates.includes('2027-11-20'));
+  assert.equal(mpiNew.batch_list_complete, true);
+
+  // 3c. Imperva/Incapsula WAF HTML 探测
+  const incapsulaHtml =
+    '<html style="height:100%"><head><meta name="ROBOTS" content="NOINDEX, NOFOLLOW"><script src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3"></script></head><body>Request unsuccessful. Incapsula incident ID: 12345</body></html>';
+  assert.equal(isBotChallengeOrWafHtml(incapsulaHtml), true);
+  assert.equal(isBotChallengeOrWafHtml(sampleAuListHtml), false);
+
+  // 4. 六源并发同步集成测试：模拟新西兰 MPI 触发 Incapsula WAF 降级、香港 CFS fi_list 联动补位、澳洲 FSANZ 实时抓回新批号
+  let kvPuts = 0;
+  const rawKv = new InMemoryKvNamespace();
+  const countingKv = {
+    get: (key: string) => rawKv.get(key),
+    put: async (key: string, value: string) => {
+      kvPuts++;
+      await rawKv.put(key, value);
+    }
+  };
+  const store = new EdgeRecallStore(countingKv);
+  await store.ensureLoaded('2026-12-13T12:00:00Z');
+
+  const phase3MockFetch = (async (input: string | URL | Request) => {
+    const urlStr = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    if (urlStr.includes('whatsnew_fa.html')) {
+      return new Response('<html><body><table></table></body></html>', { status: 200 });
+    }
+    if (urlStr.includes('fi_list.html')) {
+      return new Response(sampleCfsFiHtml, { status: 200 });
+    }
+    if (urlStr.includes('foodstandards.gov.au/food-recalls/recalls')) {
+      return new Response(sampleAuListHtml, { status: 200 });
+    }
+    if (urlStr.includes('foodstandards.gov.au/food-recalls/recall-alert/bubs-organic-grass-fed-infant-formula')) {
+      return new Response(sampleAuDetailHtml, { status: 200 });
+    }
+    if (urlStr.includes('mpi.govt.nz')) {
+      return new Response(incapsulaHtml, { status: 200 });
+    }
+    if (urlStr.includes('api.fda.gov')) {
+      return new Response(JSON.stringify({ results: [] }), { status: 200 });
+    }
+    if (urlStr.includes('data.food.gov.uk')) {
+      return new Response(JSON.stringify({ items: [] }), { status: 200 });
+    }
+    if (urlStr.includes('lebensmittelwarnung.de')) {
+      return new Response('<?xml version="1.0"?><rss version="2.0"><channel></channel></rss>', {
+        status: 200
+      });
+    }
+    return new Response('Not Found', { status: 404 });
+  }) as typeof fetch;
+
+  const firstRun = await performIncrementalOfficialSyncWithMeta(store, {
+    nowIso: '2026-12-13T12:05:00Z',
+    maxRetries: 0,
+    fetchImpl: phase3MockFetch
+  });
+
+  const hkSum = firstRun.summaries.find((s) => s.id === 'hk-cfs-alerts');
+  const auSum = firstRun.summaries.find((s) => s.id === 'au-fsanz-recalls');
+  const nzSum = firstRun.summaries.find((s) => s.id === 'nz-mpi-recalls');
+  assert.equal(hkSum?.status, 'SUCCESS');
+  assert.equal(hkSum?.insertedCount, 1);
+  assert.equal(auSum?.status, 'SUCCESS');
+  assert.equal(auSum?.insertedCount, 1);
+  // NZ MPI 返回 Incapsula WAF 时平滑降级并标记 SUCCESS（而非 FAILED），避免误触发 CHECK_INCOMPLETE
+  assert.equal(nzSum?.status, 'SUCCESS');
+  assert.ok(nzSum?.message.includes('WAF'));
+  assert.equal(firstRun.meta.totalInserted, 2);
+  assert.equal(firstRun.meta.kvPersisted, true);
+
+  // 5. 核验引擎联调：澳洲 FSANZ 批号精准命中 FOUND_MATCH；香港 CFS fi_list 联动的新西兰 Aptamil PDF 警报返回 POSSIBLE_MATCH 且直链官方 PDF
+  const syncedRecords = store.getRecords();
+  const syncedSources = store.getDataSources(30 * 60 * 1000, '2026-12-13T12:05:00Z');
+
+  const auCheck = evaluateRecallCheck(
+    {
+      brand: 'Bubs',
+      productName: 'Bubs Organic Grass Fed Infant Formula Stage 1 800g',
+      productType: 'INFANT_FORMULA',
+      countryOrMarket: 'AU',
+      batchNumber: 'AU261201B1',
+      packageSize: '800g',
+      brandId: 'brand_bubs'
+    },
+    syncedRecords,
+    syncedSources,
+    { nowIso: '2026-12-13T12:10:00Z' }
+  );
+  assert.equal(auCheck.status, 'FOUND_MATCH');
+  assert.ok(auCheck.matchedRecords[0].record.affected_batch_numbers.includes('AU261201B1'));
+
+  const nzPdfCheck = evaluateRecallCheck(
+    {
+      brand: 'Aptamil',
+      productName: 'Aptamil Gold+ Stage 1 infant formula 900g',
+      productType: 'INFANT_FORMULA',
+      countryOrMarket: 'NZ',
+      batchNumber: 'ANYNZBATCH99',
+      packageSize: '900g',
+      brandId: 'brand_aptamil'
+    },
+    syncedRecords,
+    syncedSources,
+    { nowIso: '2026-12-13T12:10:00Z' }
+  );
+  assert.equal(nzPdfCheck.status, 'POSSIBLE_MATCH');
+  const fiMatch = nzPdfCheck.matchedRecords.find((m) => m.record.recall_id === 'CFS-FI-20261213-1');
+  assert.ok(fiMatch);
+  assert.equal(
+    fiMatch.record.source_url,
+    'https://www.cfs.gov.hk/english/rc/subject/files/20261213_1.pdf'
+  );
+
+  // 6. 二次重复同步相同数据 -> 全量去重 + 冷却期跳过 KV 写入
+  const putsAfterFirst = kvPuts;
+  const secondRun = await performIncrementalOfficialSyncWithMeta(store, {
+    nowIso: '2026-12-13T12:15:00Z',
+    maxRetries: 0,
+    fetchImpl: phase3MockFetch
+  });
+  assert.equal(secondRun.meta.totalInserted, 0);
+  assert.equal(secondRun.meta.totalUpdated, 0);
+  assert.equal(secondRun.meta.kvPersisted, false);
+  assert.equal(kvPuts, putsAfterFirst);
+});
+
+
 

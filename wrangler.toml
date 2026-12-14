@@ -21,6 +21,7 @@ pages_build_output_dir = "dist"
 # - GEMINI_API_KEY: 用于「拍罐底识别批号」与「条形码照片识别」，请在 Cloudflare Pages 后台
 #   Settings -> Environment variables 中以 Secret (加密环境变量) 形式添加。
 # - ADMIN_API_TOKEN: （阶段 P2 家里日常维护使用）用于保护增量追加新召回公告的管理接口。
+# - CRON_SECRET: （可选，推荐）用于保护 GitHub Actions 定时调用 /api/cron/sync；不配置时若已设 ADMIN_API_TOKEN 则自动复用之。
 # ============================================================================
 [vars]
 FRESHNESS_THRESHOLD_MS = "1800000"
