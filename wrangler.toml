@@ -10,9 +10,9 @@ pages_build_output_dir = "dist"
 # 名称例如：RECALL_STORE_KV
 # 然后将下方注释取消，并填入生成的 id（或在 Pages 项目后台 Settings -> Functions -> KV namespace bindings 中直接绑定变量名 RECALL_STORE_KV）：
 #
-# [[kv_namespaces]]
-# binding = "RECALL_STORE_KV"
-# id = "在此填入你的_KV_NAMESPACE_ID"
+[[kv_namespaces]]
+binding = "RECALL_STORE_KV"
+id = "a719b16b88db4a29a7c65bf2baeb9ab1"
 # ============================================================================
 
 # ============================================================================
